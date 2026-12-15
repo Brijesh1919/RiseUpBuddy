@@ -1,0 +1,234 @@
+import React from 'react';
+import { Pressable, Share, StyleSheet, Text, View } from 'react-native';
+import { Award, Flame, Settings, Share2, Zap } from 'lucide-react-native';
+import Buddy from '../../components/buddy/Buddy';
+import PastelCard from '../../components/cards/PastelCard';
+import ScreenWrapper from '../../components/common/ScreenWrapper';
+import ProgressBar from '../../components/progress/ProgressBar';
+import COLORS from '../../constants/colors';
+import { ATTRIBUTES } from '../../constants/configuration';
+import { ACHIEVEMENTS_CATALOG } from '../../constants/learningData';
+import { RADIUS, SPACING } from '../../constants/spacing';
+import TYPOGRAPHY from '../../constants/typography';
+import useAppStore from '../../store/useAppStore';
+import { getLevelInfo } from '../../utils/xpCalculator';
+
+export default function ProfileScreen({ navigation }) {
+  const profile = useAppStore((s) => s.profile);
+  const progress = useAppStore((s) => s.progress);
+  const levelInfo = getLevelInfo(progress.totalXp);
+
+  const handleShare = async () => {
+    try {
+      await Share.share({
+        message: `Growing 1% better every day with Buddy! Level ${levelInfo.level} • ${levelInfo.totalXp} XP • ${progress.streak}-day streak!`,
+      });
+    } catch {
+      // Ignore cancel
+    }
+  };
+
+  return (
+    <ScreenWrapper scrollable>
+      <View style={styles.topRow}>
+        <Text style={styles.title}>Profile</Text>
+        <View style={styles.topActions}>
+          <Pressable onPress={handleShare} style={styles.iconBtn} accessibilityLabel="Share profile">
+            <Share2 size={20} color={COLORS.primaryText} />
+          </Pressable>
+          <Pressable
+            onPress={() => navigation.navigate('Settings')}
+            style={styles.iconBtn}
+            accessibilityLabel="Settings"
+          >
+            <Settings size={20} color={COLORS.primaryText} />
+          </Pressable>
+        </View>
+      </View>
+
+      <View style={styles.buddyHeader}>
+        <Buddy
+          expression="happy"
+          animation="idle"
+          size="md"
+          message={`${profile.name || 'Friend'} is Level ${levelInfo.level}!`}
+        />
+        <Text style={styles.username}>{profile.name || 'Learner'}</Text>
+        <Text style={styles.meta}>
+          {progress.completedMissionKeys.length} Missions Completed • {progress.savedWordIds.length} Saved Words
+        </Text>
+      </View>
+
+      {/* Stats Summary */}
+      <View style={styles.statsRow}>
+        <PastelCard backgroundColor={COLORS.softYellow} borderColor="transparent" style={styles.statCard}>
+          <Zap size={20} color={COLORS.yellowAccent} />
+          <Text style={styles.statVal}>{levelInfo.totalXp}</Text>
+          <Text style={styles.statLabel}>Total XP</Text>
+        </PastelCard>
+        <PastelCard backgroundColor={COLORS.softPeach} borderColor="transparent" style={styles.statCard}>
+          <Flame size={20} color={COLORS.peachAccent} />
+          <Text style={styles.statVal}>{progress.streak}</Text>
+          <Text style={styles.statLabel}>Day Streak</Text>
+        </PastelCard>
+        <PastelCard backgroundColor={COLORS.softPurple} borderColor="transparent" style={styles.statCard}>
+          <Award size={20} color={COLORS.purpleAccent} />
+          <Text style={styles.statVal}>{progress.unlockedAchievementIds.length}</Text>
+          <Text style={styles.statLabel}>Badges</Text>
+        </PastelCard>
+      </View>
+
+      {/* Personal Attributes */}
+      <Text style={styles.sectionTitle}>Personal Attributes</Text>
+      <PastelCard backgroundColor={COLORS.secondaryBackground} borderColor={COLORS.border}>
+        <View style={styles.attrList}>
+          {ATTRIBUTES.map((attr) => {
+            const val = progress.attributes?.[attr.key] || 10;
+            return (
+              <View key={attr.key} style={styles.attrItem}>
+                <View style={styles.attrHeader}>
+                  <Text style={styles.attrLabel}>{attr.label}</Text>
+                  <Text style={[styles.attrVal, { color: attr.color }]}>{val} / 100</Text>
+                </View>
+                <ProgressBar
+                  progress={val / 100}
+                  color={attr.color}
+                  trackColor={attr.bg}
+                  height={8}
+                />
+              </View>
+            );
+          })}
+        </View>
+      </PastelCard>
+
+      {/* Achievements */}
+      <Text style={styles.sectionTitle}>Achievements</Text>
+      <View style={styles.achGrid}>
+        {ACHIEVEMENTS_CATALOG.map((ach) => {
+          const unlocked = progress.unlockedAchievementIds.includes(ach.id);
+          return (
+            <PastelCard
+              key={ach.id}
+              backgroundColor={unlocked ? ach.color : COLORS.secondaryBackground}
+              borderColor={unlocked ? 'transparent' : COLORS.border}
+              style={[styles.achCard, !unlocked && styles.achLocked]}
+            >
+              <Award size={22} color={unlocked ? ach.accent : COLORS.mutedText} />
+              <Text style={styles.achTitle}>{ach.title}</Text>
+              <Text style={styles.achDesc}>{ach.description}</Text>
+            </PastelCard>
+          );
+        })}
+      </View>
+    </ScreenWrapper>
+  );
+}
+
+const styles = StyleSheet.create({
+  topRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginTop: SPACING.md,
+  },
+  title: {
+    ...TYPOGRAPHY.h1,
+    color: COLORS.primaryText,
+  },
+  topActions: {
+    flexDirection: 'row',
+    gap: SPACING.sm,
+  },
+  iconBtn: {
+    width: 42,
+    height: 42,
+    borderRadius: RADIUS.full,
+    backgroundColor: COLORS.secondaryBackground,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  buddyHeader: {
+    alignItems: 'center',
+    marginTop: SPACING.lg,
+  },
+  username: {
+    ...TYPOGRAPHY.h2,
+    color: COLORS.primaryText,
+    marginTop: SPACING.sm,
+  },
+  meta: {
+    ...TYPOGRAPHY.caption,
+    color: COLORS.secondaryText,
+    marginTop: 2,
+  },
+  statsRow: {
+    flexDirection: 'row',
+    gap: SPACING.sm,
+    marginTop: SPACING.xl,
+  },
+  statCard: {
+    flex: 1,
+    alignItems: 'center',
+    paddingVertical: SPACING.md,
+  },
+  statVal: {
+    ...TYPOGRAPHY.h3,
+    color: COLORS.primaryText,
+    marginTop: 4,
+  },
+  statLabel: {
+    ...TYPOGRAPHY.small,
+    color: COLORS.secondaryText,
+  },
+  sectionTitle: {
+    ...TYPOGRAPHY.h3,
+    color: COLORS.primaryText,
+    marginTop: SPACING.xxl,
+    marginBottom: SPACING.md,
+  },
+  attrList: {
+    gap: SPACING.md,
+  },
+  attrItem: {
+    gap: 6,
+  },
+  attrHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  attrLabel: {
+    ...TYPOGRAPHY.bodyMedium,
+    color: COLORS.primaryText,
+  },
+  attrVal: {
+    ...TYPOGRAPHY.caption,
+    fontWeight: '700',
+  },
+  achGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    gap: SPACING.sm,
+  },
+  achCard: {
+    width: '48.5%',
+    padding: SPACING.md,
+    gap: 4,
+  },
+  achLocked: {
+    opacity: 0.55,
+  },
+  achTitle: {
+    ...TYPOGRAPHY.title,
+    color: COLORS.primaryText,
+    marginTop: 4,
+  },
+  achDesc: {
+    ...TYPOGRAPHY.small,
+    color: COLORS.secondaryText,
+    fontWeight: '400',
+  },
+});
