@@ -48,6 +48,7 @@ export default function ProfileScreen({ navigation }) {
 
       <View style={styles.buddyHeader}>
         <Buddy
+          scene="profile"
           expression="happy"
           animation="idle"
           size="md"

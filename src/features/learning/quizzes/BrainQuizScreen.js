@@ -131,9 +131,10 @@ export default function BrainQuizScreen({ navigation }) {
 
       <View style={styles.buddyWrap}>
         <Buddy
+          scene="quiz"
           expression={!isAnswered ? 'thinking' : isCorrect ? 'excited' : 'encouraging'}
           animation={!isAnswered ? 'idle' : isCorrect ? 'celebrate' : 'encourage'}
-          size="sm"
+          size="md"
           message={
             !isAnswered
               ? isMatching

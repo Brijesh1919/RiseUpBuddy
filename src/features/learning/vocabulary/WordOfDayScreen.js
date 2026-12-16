@@ -104,6 +104,7 @@ export default function WordOfDayScreen({ navigation }) {
 
         <View style={styles.buddyCenter}>
           <Buddy
+            scene="quiz"
             expression={!isAnswered ? 'thinking' : isCorrect ? 'excited' : 'encouraging'}
             animation={!isAnswered ? 'idle' : isCorrect ? 'celebrate' : 'encourage'}
             size="sm"
@@ -165,6 +166,7 @@ export default function WordOfDayScreen({ navigation }) {
 
       <View style={styles.buddyCenter}>
         <Buddy
+          scene="learning"
           expression="teaching"
           animation="idle"
           size="sm"

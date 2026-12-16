@@ -123,6 +123,7 @@ export default function DailyDiscoveriesScreen({ navigation }) {
 
       <View style={styles.quizSection}>
         <Buddy
+          scene="quiz"
           expression={!isAnswered ? 'thinking' : isCorrect ? 'excited' : 'encouraging'}
           animation={!isAnswered ? 'idle' : isCorrect ? 'celebrate' : 'encourage'}
           size="sm"

@@ -202,6 +202,21 @@ export default function ChallengesScreen() {
             color={activeChallenge.accent}
             trackColor={activeChallenge.color}
           />
+          <Buddy
+            scene="exercise"
+            expression={timerRunning ? 'excited' : 'encouraging'}
+            animation={
+              timerRunning
+                ? ['shoulder_rolls', 'squats', 'pushups', 'march'][workoutStep] || 'idle'
+                : 'idle'
+            }
+            size="md"
+            message={
+              timerRunning
+                ? `Let’s do ${activeChallenge.steps[workoutStep].name} together!`
+                : 'Tap Start when you’re ready — I’ll do it with you!'
+            }
+          />
           <PastelCard backgroundColor={activeChallenge.color} borderColor="transparent" style={styles.timerCard}>
             <Text style={styles.exerciseName}>{activeChallenge.steps[workoutStep].name}</Text>
             <Text style={styles.clockText}>{formatClock(secondsLeft)}</Text>
@@ -239,13 +254,14 @@ export default function ChallengesScreen() {
               </Pressable>
             ))}
           </View>
+          <Buddy
+            scene="focus"
+            expression="thinking"
+            animation={timerRunning ? 'idle' : 'none'}
+            size="md"
+            message={timerRunning ? 'Stay focused — I’m guarding your streak!' : 'Pick a duration and press Start!'}
+          />
           <PastelCard backgroundColor={activeChallenge.color} borderColor="transparent" style={styles.timerCard}>
-            <Buddy
-              expression="thinking"
-              animation={timerRunning ? 'idle' : 'none'}
-              size="sm"
-              message={timerRunning ? 'Stay focused — I’m guarding your streak!' : 'Pick a duration and press Start!'}
-            />
             <Text style={styles.clockText}>{formatClock(secondsLeft)}</Text>
           </PastelCard>
           {!canClaim && (
@@ -262,13 +278,14 @@ export default function ChallengesScreen() {
           <Text style={styles.stepCounter}>
             Cycle {breathCycle} of {activeChallenge.cycles}
           </Text>
+          <Buddy
+            scene="breathing"
+            expression={timerRunning ? 'happy' : 'encouraging'}
+            animation={timerRunning ? 'breathing' : 'idle'}
+            size="md"
+            message={`${breathPhase} slowly...`}
+          />
           <PastelCard backgroundColor={activeChallenge.color} borderColor="transparent" style={styles.timerCard}>
-            <Buddy
-              expression={timerRunning ? 'happy' : 'encouraging'}
-              animation="idle"
-              size="sm"
-              message={`${breathPhase} slowly...`}
-            />
             <Text style={styles.breathPhase}>{breathPhase}</Text>
             <Text style={styles.clockText}>{secondsLeft}s</Text>
           </PastelCard>

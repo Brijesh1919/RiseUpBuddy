@@ -17,10 +17,10 @@ import { RADIUS, SHADOWS, SPACING } from '../../constants/spacing';
 import TYPOGRAPHY from '../../constants/typography';
 
 const SIZE_MAP = {
-  sm: 82,
-  md: 124,
-  lg: 164,
-  xl: 210,
+  sm: 86,
+  md: 128,
+  lg: 168,
+  xl: 212,
 };
 
 const FUR_MAIN = '#E3842B';
@@ -37,10 +37,10 @@ const TONGUE_PINK = '#EC6880';
 
 /**
  * Real-time rigged Buddy mascot built with layered SVG + React Native Reanimated.
- * Independently animates breathing, blinking, tail wagging, ear twitching,
- * paw waving, head tilting, and celebration jumps at 60fps.
+ * Supports full-body activity animations: breathing (seated), shoulder_rolls,
+ * squats, pushups, march, thinking, welcome, celebrate, levelUp, and sleeping.
  */
-export default function Buddy({
+export default function Buddy2D({
   expression = 'happy',
   animation = 'idle',
   size = 'md',
@@ -72,10 +72,13 @@ export default function Buddy({
   const bodyY = useSharedValue(0);
   const bodyScaleY = useSharedValue(1);
   const bodyScaleX = useSharedValue(1);
+  const bodyRotate = useSharedValue(0);
   const headRotate = useSharedValue(0);
-  const headY = useSharedValue(0);
   const tailRotate = useSharedValue(0);
-  const pawRotate = useSharedValue(0);
+  const rightPawRotate = useSharedValue(0);
+  const leftPawRotate = useSharedValue(0);
+  const leftLegY = useSharedValue(0);
+  const rightLegY = useSharedValue(0);
   const earRotate = useSharedValue(0);
   const blinkScaleY = useSharedValue(1);
   const sparkleOpacity = useSharedValue(0);
@@ -90,36 +93,36 @@ export default function Buddy({
       return;
     }
 
-    if (expression === 'sleeping') {
+    if (expression === 'sleeping' || animation === 'breathing') {
       blinkScaleY.value = 1;
       tailRotate.value = withRepeat(
         withSequence(
-          withTiming(4, { duration: 1400, easing: Easing.inOut(Easing.sin) }),
-          withTiming(-2, { duration: 1400, easing: Easing.inOut(Easing.sin) })
+          withTiming(8, { duration: 900, easing: Easing.inOut(Easing.sin) }),
+          withTiming(-6, { duration: 900, easing: Easing.inOut(Easing.sin) })
         ),
         -1,
         false
       );
+      earRotate.value = withTiming(0, { duration: 200 });
       return;
     }
 
     // Natural eye blink every ~3 seconds
     blinkScaleY.value = withRepeat(
       withSequence(
-        withDelay(2800, withTiming(0.08, { duration: 90 })),
-        withTiming(1, { duration: 110 })
+        withDelay(2700, withTiming(0.08, { duration: 85 })),
+        withTiming(1, { duration: 105 })
       ),
       -1,
       false
     );
 
-    // Tail wag speed adapts to mood
     const wagDuration =
       expression === 'excited' || animation === 'celebrate' || animation === 'levelUp'
-        ? 180
+        ? 170
         : expression === 'thinking'
-        ? 650
-        : 340;
+        ? 550
+        : 320;
     const wagAngle = expression === 'excited' ? 18 : 11;
 
     tailRotate.value = withRepeat(
@@ -131,27 +134,31 @@ export default function Buddy({
       false
     );
 
-    // Subtle ear twitch
     earRotate.value = withRepeat(
       withSequence(
-        withDelay(2200, withTiming(-4, { duration: 140 })),
-        withTiming(3, { duration: 140 }),
-        withTiming(0, { duration: 160 })
+        withDelay(2000, withTiming(-4, { duration: 130 })),
+        withTiming(3, { duration: 130 }),
+        withTiming(0, { duration: 150 })
       ),
       -1,
       false
     );
   }, [reduceMotion, expression, animation, blinkScaleY, tailRotate, earRotate]);
 
-  // Main state & one-shot choreography
+  // Main state & activity choreography
   useEffect(() => {
+    // Reset secondary transforms cleanly on mode switch
+    bodyRotate.value = withTiming(0, { duration: 180 });
+    leftLegY.value = withTiming(0, { duration: 180 });
+    rightLegY.value = withTiming(0, { duration: 180 });
+
     if (reduceMotion) {
-      bodyY.value = 0;
+      bodyY.value = animation === 'breathing' ? 10 : 0;
       bodyScaleY.value = 1;
       bodyScaleX.value = 1;
-      headRotate.value = expression === 'thinking' ? -6 : 0;
-      headY.value = 0;
-      pawRotate.value = 0;
+      headRotate.value = expression === 'thinking' ? -7 : 0;
+      rightPawRotate.value = 0;
+      leftPawRotate.value = 0;
       sparkleOpacity.value = 0;
       return;
     }
@@ -160,9 +167,159 @@ export default function Buddy({
       if (onAnimationComplete) onAnimationComplete();
     };
 
-    if (expression === 'sleeping') {
+    if (animation === 'breathing') {
+      // Seated calm breathing: sits lower, chest expands & contracts slowly
+      bodyY.value = withTiming(10, { duration: 350 });
+      headRotate.value = withRepeat(
+        withSequence(
+          withTiming(-3, { duration: 2000, easing: Easing.inOut(Easing.sin) }),
+          withTiming(2, { duration: 2000, easing: Easing.inOut(Easing.sin) })
+        ),
+        -1,
+        false
+      );
+      bodyScaleX.value = withRepeat(
+        withSequence(
+          withTiming(1.06, { duration: 2000, easing: Easing.inOut(Easing.sin) }),
+          withTiming(0.97, { duration: 2000, easing: Easing.inOut(Easing.sin) })
+        ),
+        -1,
+        false
+      );
+      bodyScaleY.value = withRepeat(
+        withSequence(
+          withTiming(1.05, { duration: 2000, easing: Easing.inOut(Easing.sin) }),
+          withTiming(0.98, { duration: 2000, easing: Easing.inOut(Easing.sin) })
+        ),
+        -1,
+        false
+      );
+      rightPawRotate.value = withTiming(18, { duration: 400 });
+      leftPawRotate.value = withTiming(-18, { duration: 400 });
+      sparkleOpacity.value = withTiming(0, { duration: 200 });
+    } else if (animation === 'shoulder_rolls') {
+      // Shoulder rolls & overhead reach
+      bodyY.value = withRepeat(
+        withSequence(
+          withTiming(-5, { duration: 750, easing: Easing.inOut(Easing.sin) }),
+          withTiming(0, { duration: 750, easing: Easing.inOut(Easing.sin) })
+        ),
+        -1,
+        false
+      );
+      headRotate.value = withRepeat(
+        withSequence(
+          withTiming(-4, { duration: 750 }),
+          withTiming(4, { duration: 750 })
+        ),
+        -1,
+        false
+      );
+      rightPawRotate.value = withRepeat(
+        withSequence(
+          withTiming(-28, { duration: 750, easing: Easing.inOut(Easing.sin) }),
+          withTiming(12, { duration: 750, easing: Easing.inOut(Easing.sin) })
+        ),
+        -1,
+        false
+      );
+      leftPawRotate.value = withRepeat(
+        withSequence(
+          withTiming(28, { duration: 750, easing: Easing.inOut(Easing.sin) }),
+          withTiming(-12, { duration: 750, easing: Easing.inOut(Easing.sin) })
+        ),
+        -1,
+        false
+      );
+    } else if (animation === 'squats') {
+      // Bodyweight squats: drop down & squash, stand tall
+      bodyY.value = withRepeat(
+        withSequence(
+          withTiming(16, { duration: 700, easing: Easing.inOut(Easing.quad) }),
+          withTiming(-2, { duration: 700, easing: Easing.inOut(Easing.quad) })
+        ),
+        -1,
+        false
+      );
+      bodyScaleY.value = withRepeat(
+        withSequence(
+          withTiming(0.84, { duration: 700, easing: Easing.inOut(Easing.quad) }),
+          withTiming(1.03, { duration: 700, easing: Easing.inOut(Easing.quad) })
+        ),
+        -1,
+        false
+      );
+      bodyScaleX.value = withRepeat(
+        withSequence(
+          withTiming(1.12, { duration: 700, easing: Easing.inOut(Easing.quad) }),
+          withTiming(0.98, { duration: 700, easing: Easing.inOut(Easing.quad) })
+        ),
+        -1,
+        false
+      );
+      rightPawRotate.value = withRepeat(
+        withSequence(withTiming(-15, { duration: 700 }), withTiming(10, { duration: 700 })),
+        -1,
+        false
+      );
+      leftPawRotate.value = withRepeat(
+        withSequence(withTiming(15, { duration: 700 }), withTiming(-10, { duration: 700 })),
+        -1,
+        false
+      );
+    } else if (animation === 'pushups') {
+      // Push-ups: lean forward & pump up/down
+      bodyRotate.value = withTiming(-24, { duration: 300 });
+      bodyY.value = withRepeat(
+        withSequence(
+          withTiming(14, { duration: 550, easing: Easing.inOut(Easing.sin) }),
+          withTiming(0, { duration: 550, easing: Easing.inOut(Easing.sin) })
+        ),
+        -1,
+        false
+      );
+      rightPawRotate.value = withRepeat(
+        withSequence(withTiming(18, { duration: 550 }), withTiming(-8, { duration: 550 })),
+        -1,
+        false
+      );
+      leftPawRotate.value = withRepeat(
+        withSequence(withTiming(-18, { duration: 550 }), withTiming(8, { duration: 550 })),
+        -1,
+        false
+      );
+    } else if (animation === 'march') {
+      // March in place: alternating leg lifts & arm swings
+      bodyY.value = withRepeat(
+        withSequence(withTiming(-5, { duration: 260 }), withTiming(0, { duration: 260 })),
+        -1,
+        false
+      );
+      leftLegY.value = withRepeat(
+        withSequence(withTiming(-12, { duration: 260 }), withTiming(0, { duration: 260 })),
+        -1,
+        false
+      );
+      rightLegY.value = withRepeat(
+        withSequence(withTiming(0, { duration: 260 }), withTiming(-12, { duration: 260 })),
+        -1,
+        false
+      );
+      rightPawRotate.value = withRepeat(
+        withSequence(withTiming(-20, { duration: 260 }), withTiming(14, { duration: 260 })),
+        -1,
+        false
+      );
+      leftPawRotate.value = withRepeat(
+        withSequence(withTiming(-14, { duration: 260 }), withTiming(20, { duration: 260 })),
+        -1,
+        false
+      );
+    } else if (expression === 'sleeping') {
       headRotate.value = withTiming(4, { duration: 400 });
-      pawRotate.value = withTiming(0, { duration: 300 });
+      rightPawRotate.value = withTiming(0, { duration: 300 });
+      leftPawRotate.value = withTiming(0, { duration: 300 });
+      bodyY.value = withTiming(8, { duration: 300 });
       bodyScaleY.value = withRepeat(
         withSequence(
           withTiming(1.03, { duration: 1600, easing: Easing.inOut(Easing.sin) }),
@@ -171,10 +328,7 @@ export default function Buddy({
         -1,
         false
       );
-      return;
-    }
-
-    if (animation === 'idle') {
+    } else if (animation === 'idle') {
       headRotate.value = withTiming(expression === 'thinking' ? -7 : 0, { duration: 300 });
       bodyY.value = withRepeat(
         withSequence(
@@ -192,26 +346,34 @@ export default function Buddy({
         -1,
         false
       );
-      pawRotate.value = withRepeat(
+      rightPawRotate.value = withRepeat(
         withSequence(
-          withTiming(-6, { duration: 900, easing: Easing.inOut(Easing.sin) }),
-          withTiming(6, { duration: 900, easing: Easing.inOut(Easing.sin) })
+          withTiming(-8, { duration: 850, easing: Easing.inOut(Easing.sin) }),
+          withTiming(8, { duration: 850, easing: Easing.inOut(Easing.sin) })
+        ),
+        -1,
+        false
+      );
+      leftPawRotate.value = withRepeat(
+        withSequence(
+          withTiming(6, { duration: 850, easing: Easing.inOut(Easing.sin) }),
+          withTiming(-6, { duration: 850, easing: Easing.inOut(Easing.sin) })
         ),
         -1,
         false
       );
       sparkleOpacity.value = withTiming(0, { duration: 200 });
     } else if (animation === 'welcome') {
+      bodyY.value = withSequence(
+        withSpring(-8, { damping: 10 }),
+        withSpring(0, { damping: 12 })
+      );
       headRotate.value = withSequence(
         withTiming(-5, { duration: 200 }),
         withTiming(4, { duration: 220 }),
         withTiming(0, { duration: 200 })
       );
-      bodyY.value = withSequence(
-        withSpring(-8, { damping: 10 }),
-        withSpring(0, { damping: 12 })
-      );
-      pawRotate.value = withSequence(
+      rightPawRotate.value = withSequence(
         withTiming(-22, { duration: 140 }),
         withTiming(16, { duration: 150 }),
         withTiming(-22, { duration: 140 }),
@@ -219,6 +381,10 @@ export default function Buddy({
         withTiming(0, { duration: 160 }, (finished) => {
           if (finished) runOnJS(notifyComplete)();
         })
+      );
+      leftPawRotate.value = withSequence(
+        withTiming(12, { duration: 200 }),
+        withTiming(0, { duration: 250 })
       );
     } else if (animation === 'celebrate' || animation === 'levelUp') {
       const jump = animation === 'levelUp' ? -18 : -13;
@@ -233,12 +399,18 @@ export default function Buddy({
       bodyScaleY.value = withSequence(
         withTiming(0.92, { duration: 90 }),
         withTiming(1.07, { duration: 160 }),
-        withTiming(1, { duration: 200 })
+        withTiming(1, { duration: 220 })
       );
-      pawRotate.value = withSequence(
+      rightPawRotate.value = withSequence(
         withTiming(-26, { duration: 150 }),
         withTiming(12, { duration: 150 }),
         withTiming(-24, { duration: 150 }),
+        withTiming(0, { duration: 180 })
+      );
+      leftPawRotate.value = withSequence(
+        withTiming(26, { duration: 150 }),
+        withTiming(-12, { duration: 150 }),
+        withTiming(24, { duration: 150 }),
         withTiming(0, { duration: 180 })
       );
       sparkleOpacity.value = withSequence(
@@ -269,10 +441,8 @@ export default function Buddy({
           if (finished) runOnJS(notifyComplete)();
         })
       );
-      pawRotate.value = withSequence(
-        withTiming(-18, { duration: 180 }),
-        withTiming(0, { duration: 200 })
-      );
+      rightPawRotate.value = withSequence(withTiming(-18, { duration: 180 }), withTiming(0, { duration: 200 }));
+      leftPawRotate.value = withSequence(withTiming(14, { duration: 180 }), withTiming(0, { duration: 200 }));
     } else if (animation === 'loading') {
       headRotate.value = withRepeat(
         withSequence(
@@ -283,10 +453,7 @@ export default function Buddy({
         false
       );
       bodyY.value = withRepeat(
-        withSequence(
-          withTiming(-4, { duration: 550 }),
-          withTiming(0, { duration: 550 })
-        ),
+        withSequence(withTiming(-4, { duration: 550 }), withTiming(0, { duration: 550 })),
         -1,
         false
       );
@@ -299,9 +466,12 @@ export default function Buddy({
     bodyY,
     bodyScaleX,
     bodyScaleY,
+    bodyRotate,
     headRotate,
-    headY,
-    pawRotate,
+    rightPawRotate,
+    leftPawRotate,
+    leftLegY,
+    rightLegY,
     sparkleOpacity,
     sparkleScale,
   ]);
@@ -309,24 +479,34 @@ export default function Buddy({
   const bodyAnimStyle = useAnimatedStyle(() => ({
     transform: [
       { translateY: bodyY.value },
+      { rotate: `${bodyRotate.value}deg` },
       { scaleX: bodyScaleX.value },
       { scaleY: bodyScaleY.value },
     ],
   }));
 
   const headAnimStyle = useAnimatedStyle(() => ({
-    transform: [
-      { translateY: headY.value },
-      { rotate: `${headRotate.value}deg` },
-    ],
+    transform: [{ rotate: `${headRotate.value}deg` }],
   }));
 
   const tailAnimStyle = useAnimatedStyle(() => ({
     transform: [{ rotate: `${tailRotate.value}deg` }],
   }));
 
-  const pawAnimStyle = useAnimatedStyle(() => ({
-    transform: [{ rotate: `${pawRotate.value}deg` }],
+  const rightPawAnimStyle = useAnimatedStyle(() => ({
+    transform: [{ rotate: `${rightPawRotate.value}deg` }],
+  }));
+
+  const leftPawAnimStyle = useAnimatedStyle(() => ({
+    transform: [{ rotate: `${leftPawRotate.value}deg` }],
+  }));
+
+  const leftLegAnimStyle = useAnimatedStyle(() => ({
+    transform: [{ translateY: leftLegY.value }],
+  }));
+
+  const rightLegAnimStyle = useAnimatedStyle(() => ({
+    transform: [{ translateY: rightLegY.value }],
   }));
 
   const earAnimStyle = useAnimatedStyle(() => ({
@@ -342,9 +522,14 @@ export default function Buddy({
     transform: [{ scale: sparkleScale.value }],
   }));
 
-  const isSleeping = expression === 'sleeping';
+  const isClosedEyes = expression === 'sleeping' || animation === 'breathing';
+  const isSitting = animation === 'breathing' || expression === 'sleeping';
   const isThinking = expression === 'thinking';
-  const isExcited = expression === 'excited' || animation === 'celebrate' || animation === 'levelUp';
+  const isExcited =
+    expression === 'excited' ||
+    animation === 'celebrate' ||
+    animation === 'levelUp' ||
+    animation === 'shoulder_rolls';
   const isTeaching = expression === 'teaching';
   const isEncouraging = expression === 'encouraging';
 
@@ -357,7 +542,6 @@ export default function Buddy({
       )}
 
       <View style={[styles.stage, { width: pixelSize, height: pixelSize }]}>
-        {/* Ground shadow */}
         <View style={[styles.groundShadow, { width: pixelSize * 0.56 }]} />
 
         {/* Celebration sparkles */}
@@ -380,44 +564,52 @@ export default function Buddy({
                 stroke={FUR_DARK}
                 strokeWidth="2"
               />
-              {/* Cream tail tip */}
-              <Path
-                d="M168 122 Q173 136 158 144 Q152 135 156 124 Z"
-                fill={FUR_CREAM}
-              />
+              <Path d="M168 122 Q173 136 158 144 Q152 135 156 124 Z" fill={FUR_CREAM} />
             </Svg>
           </Animated.View>
 
-          {/* Layer 2: Torso, Legs, Cream Belly & Red Neckerchief */}
-          <Svg width={pixelSize} height={pixelSize} viewBox="0 0 200 220" style={StyleSheet.absoluteFill}>
-            {/* Left & Right Hind Feet */}
-            <Ellipse cx="78" cy="196" rx="18" ry="10" fill={FUR_CREAM} stroke={FUR_CREAM_SHADE} strokeWidth="2" />
-            <Ellipse cx="122" cy="196" rx="18" ry="10" fill={FUR_CREAM} stroke={FUR_CREAM_SHADE} strokeWidth="2" />
-            <Path d="M72 192 L72 201 M80 192 L80 201" stroke={FUR_CREAM_SHADE} strokeWidth="1.8" strokeLinecap="round" />
-            <Path d="M120 192 L120 201 M128 192 L128 201" stroke={FUR_CREAM_SHADE} strokeWidth="1.8" strokeLinecap="round" />
+          {/* Layer 2: Legs / Seated Feet */}
+          <Animated.View style={[StyleSheet.absoluteFill, leftLegAnimStyle]}>
+            <Svg width={pixelSize} height={pixelSize} viewBox="0 0 200 220">
+              {isSitting ? (
+                <G>
+                  <Ellipse cx="68" cy="190" rx="20" ry="11" fill={FUR_CREAM} stroke={FUR_CREAM_SHADE} strokeWidth="2" transform="rotate(-18 68 190)" />
+                  <Ellipse cx="64" cy="190" rx="5" ry="4" fill={PAW_PAD} />
+                </G>
+              ) : (
+                <G>
+                  <Ellipse cx="78" cy="196" rx="18" ry="10" fill={FUR_CREAM} stroke={FUR_CREAM_SHADE} strokeWidth="2" />
+                  <Path d="M72 192 L72 201 M80 192 L80 201" stroke={FUR_CREAM_SHADE} strokeWidth="1.8" strokeLinecap="round" />
+                </G>
+              )}
+            </Svg>
+          </Animated.View>
 
-            {/* Torso */}
+          <Animated.View style={[StyleSheet.absoluteFill, rightLegAnimStyle]}>
+            <Svg width={pixelSize} height={pixelSize} viewBox="0 0 200 220">
+              {isSitting ? (
+                <G>
+                  <Ellipse cx="132" cy="190" rx="20" ry="11" fill={FUR_CREAM} stroke={FUR_CREAM_SHADE} strokeWidth="2" transform="rotate(18 132 190)" />
+                  <Ellipse cx="136" cy="190" rx="5" ry="4" fill={PAW_PAD} />
+                </G>
+              ) : (
+                <G>
+                  <Ellipse cx="122" cy="196" rx="18" ry="10" fill={FUR_CREAM} stroke={FUR_CREAM_SHADE} strokeWidth="2" />
+                  <Path d="M120 192 L120 201 M128 192 L128 201" stroke={FUR_CREAM_SHADE} strokeWidth="1.8" strokeLinecap="round" />
+                </G>
+              )}
+            </Svg>
+          </Animated.View>
+
+          {/* Layer 3: Torso, Cream Belly & Red Neckerchief */}
+          <Svg width={pixelSize} height={pixelSize} viewBox="0 0 200 220" style={StyleSheet.absoluteFill}>
             <Path
               d="M64 134 C58 166 64 192 100 192 C136 192 142 166 136 134 Z"
               fill={FUR_MAIN}
               stroke={FUR_DARK}
               strokeWidth="2"
             />
-            {/* Cream Belly */}
             <Ellipse cx="100" cy="164" rx="23" ry="24" fill={FUR_CREAM} />
-
-            {/* Left Arm (resting on hip or raised when excited) */}
-            {isExcited ? (
-              <G>
-                <Path d="M134 142 Q160 120 156 102" stroke={FUR_MAIN} strokeWidth="18" strokeLinecap="round" fill="none" />
-                <Circle cx="156" cy="100" r="11" fill={FUR_CREAM} stroke={FUR_CREAM_SHADE} strokeWidth="1.5" />
-              </G>
-            ) : (
-              <G>
-                <Path d="M134 140 Q148 154 136 164" stroke={FUR_MAIN} strokeWidth="17" strokeLinecap="round" fill="none" />
-                <Circle cx="134" cy="164" r="10" fill={FUR_CREAM} stroke={FUR_CREAM_SHADE} strokeWidth="1.5" />
-              </G>
-            )}
 
             {/* Red Neckerchief */}
             <Path
@@ -431,19 +623,45 @@ export default function Buddy({
             <Circle cx="100" cy="138" r="8" fill={SCARF_RED} stroke={SCARF_DARK} strokeWidth="1.5" />
           </Svg>
 
-          {/* Layer 3: Waving / Expressive Right Paw */}
-          <Animated.View style={[StyleSheet.absoluteFill, pawAnimStyle]}>
+          {/* Layer 4: Left Arm (animated independently!) */}
+          <Animated.View style={[StyleSheet.absoluteFill, leftPawAnimStyle]}>
+            <Svg width={pixelSize} height={pixelSize} viewBox="0 0 200 220">
+              {isExcited ? (
+                <G>
+                  <Path d="M134 142 Q160 116 156 94" stroke={FUR_MAIN} strokeWidth="18" strokeLinecap="round" fill="none" />
+                  <Circle cx="156" cy="92" r="11.5" fill={FUR_CREAM} stroke={FUR_CREAM_SHADE} strokeWidth="1.5" />
+                </G>
+              ) : isSitting ? (
+                <G>
+                  <Path d="M132 142 Q144 160 124 170" stroke={FUR_MAIN} strokeWidth="17" strokeLinecap="round" fill="none" />
+                  <Circle cx="122" cy="170" r="10" fill={FUR_CREAM} stroke={FUR_CREAM_SHADE} strokeWidth="1.5" />
+                </G>
+              ) : (
+                <G>
+                  <Path d="M134 140 Q152 150 144 166" stroke={FUR_MAIN} strokeWidth="17" strokeLinecap="round" fill="none" />
+                  <Circle cx="142" cy="166" r="10.5" fill={FUR_CREAM} stroke={FUR_CREAM_SHADE} strokeWidth="1.5" />
+                </G>
+              )}
+            </Svg>
+          </Animated.View>
+
+          {/* Layer 5: Right Arm / Paw */}
+          <Animated.View style={[StyleSheet.absoluteFill, rightPawAnimStyle]}>
             <Svg width={pixelSize} height={pixelSize} viewBox="0 0 200 220">
               {isThinking ? (
                 <G>
                   <Path d="M68 142 Q46 126 68 108" stroke={FUR_MAIN} strokeWidth="17" strokeLinecap="round" fill="none" />
                   <Circle cx="70" cy="108" r="10.5" fill={FUR_CREAM} stroke={FUR_CREAM_SHADE} strokeWidth="1.5" />
                 </G>
+              ) : isSitting ? (
+                <G>
+                  <Path d="M68 142 Q56 160 76 170" stroke={FUR_MAIN} strokeWidth="17" strokeLinecap="round" fill="none" />
+                  <Circle cx="78" cy="170" r="10" fill={FUR_CREAM} stroke={FUR_CREAM_SHADE} strokeWidth="1.5" />
+                </G>
               ) : (
                 <G>
                   <Path d="M68 142 Q40 124 44 100" stroke={FUR_MAIN} strokeWidth="18" strokeLinecap="round" fill="none" />
                   <Circle cx="44" cy="96" r="12.5" fill={FUR_CREAM} stroke={FUR_CREAM_SHADE} strokeWidth="1.5" />
-                  {/* Cute Brown Paw Pads */}
                   <Ellipse cx="44" cy="99" rx="4.8" ry="3.8" fill={PAW_PAD} />
                   <Circle cx="38" cy="92" r="2" fill={PAW_PAD} />
                   <Circle cx="44" cy="90" r="2" fill={PAW_PAD} />
@@ -453,9 +671,8 @@ export default function Buddy({
             </Svg>
           </Animated.View>
 
-          {/* Layer 4: Head, Floppy Ears, Blinking Eyes, Nose & Mouth */}
+          {/* Layer 6: Head, Floppy Ears, Blinking Eyes, Nose & Mouth */}
           <Animated.View style={[StyleSheet.absoluteFill, headAnimStyle]}>
-            {/* Floppy Ears */}
             <Animated.View style={[StyleSheet.absoluteFill, earAnimStyle]}>
               <Svg width={pixelSize} height={pixelSize} viewBox="0 0 200 220">
                 <Path
@@ -473,35 +690,43 @@ export default function Buddy({
               </Svg>
             </Animated.View>
 
-            {/* Head Base, Tuft, Cheeks, Eyebrows, Nose, Mouth */}
             <Svg width={pixelSize} height={pixelSize} viewBox="0 0 200 220" style={StyleSheet.absoluteFill}>
-              {/* Head */}
               <Ellipse cx="100" cy="78" rx="52" ry="46" fill={FUR_MAIN} stroke={FUR_DARK} strokeWidth="2" />
-              {/* Top fur tuft */}
               <Path d="M92 33 Q98 22 104 32 Q110 24 112 34" fill={FUR_MAIN} stroke={FUR_DARK} strokeWidth="1.5" strokeLinecap="round" />
 
-              {/* Cream Eyebrow Spots */}
-              <Ellipse cx="76" cy="48" rx="7" ry="4" fill={FUR_CREAM} transform="rotate(-10 76 48)" />
-              <Ellipse cx="124" cy="48" rx="7" ry="4" fill={FUR_CREAM} transform="rotate(10 124 48)" />
+              {/* Eyebrow Spots (curious tilt when thinking!) */}
+              <Ellipse
+                cx="76"
+                cy={isThinking ? '45' : '48'}
+                rx="7"
+                ry="4"
+                fill={FUR_CREAM}
+                transform={`rotate(${isThinking ? -16 : -10} 76 48)`}
+              />
+              <Ellipse
+                cx="124"
+                cy={isThinking ? '50' : '48'}
+                rx="7"
+                ry="4"
+                fill={FUR_CREAM}
+                transform={`rotate(${isThinking ? 4 : 10} 124 48)`}
+              />
 
-              {/* Cream Eye Patches */}
               <Ellipse cx="76" cy="74" rx="18" ry="20" fill={FUR_CREAM} />
               <Ellipse cx="124" cy="74" rx="18" ry="20" fill={FUR_CREAM} />
 
-              {/* Cream Cheeks & Muzzle */}
               <Ellipse cx="68" cy="96" rx="22" ry="16" fill={FUR_CREAM} />
               <Ellipse cx="132" cy="96" rx="22" ry="16" fill={FUR_CREAM} />
               <Ellipse cx="100" cy="98" rx="34" ry="24" fill={FUR_CREAM} />
 
-              {/* Cute Black Nose */}
               <Ellipse cx="100" cy="88" rx="10" ry="7" fill={NOSE_BLACK} />
               <Ellipse cx="97" cy="86" rx="3" ry="1.5" fill="#FFFFFF" opacity="0.45" />
 
               {/* Mouth & Tongue */}
-              {isSleeping ? (
-                <Path d="M92 104 Q100 109 108 104" stroke={EYE_DARK} strokeWidth="2.5" strokeLinecap="round" fill="none" />
+              {isClosedEyes ? (
+                <Path d="M91 104 Q100 110 109 104" stroke={EYE_DARK} strokeWidth="2.5" strokeLinecap="round" fill="none" />
               ) : isThinking ? (
-                <Path d="M93 105 Q100 103 107 106" stroke={EYE_DARK} strokeWidth="2.5" strokeLinecap="round" fill="none" />
+                <Path d="M93 106 Q100 103 107 107" stroke={EYE_DARK} strokeWidth="2.5" strokeLinecap="round" fill="none" />
               ) : (
                 <G>
                   <Path
@@ -514,7 +739,6 @@ export default function Buddy({
                 </G>
               )}
 
-              {/* Teaching Glasses */}
               {isTeaching && (
                 <G>
                   <Circle cx="76" cy="74" r="18" stroke="#3D8736" strokeWidth="2.6" fill="rgba(255,255,255,0.16)" />
@@ -524,23 +748,20 @@ export default function Buddy({
               )}
             </Svg>
 
-            {/* Blinking Eyes Layer */}
             <Animated.View style={[StyleSheet.absoluteFill, eyeBlinkStyle]}>
               <Svg width={pixelSize} height={pixelSize} viewBox="0 0 200 220">
-                {isSleeping ? (
+                {isClosedEyes ? (
                   <G>
                     <Path d="M64 76 Q76 84 88 76" stroke={EYE_DARK} strokeWidth="3.2" strokeLinecap="round" fill="none" />
                     <Path d="M112 76 Q124 84 136 76" stroke={EYE_DARK} strokeWidth="3.2" strokeLinecap="round" fill="none" />
                   </G>
                 ) : (
                   <G>
-                    {/* Left Eye */}
                     <Circle cx="76" cy="74" r="13.5" fill={EYE_AMBER} />
                     <Circle cx="76" cy="73" r="11" fill={EYE_DARK} />
                     <Circle cx="72" cy="68" r="4" fill="#FFFFFF" />
                     <Circle cx="81" cy="78" r="1.8" fill="#FFFFFF" opacity="0.85" />
 
-                    {/* Right Eye */}
                     <Circle cx="124" cy="74" r="13.5" fill={EYE_AMBER} />
                     <Circle cx="124" cy="73" r="11" fill={EYE_DARK} />
                     <Circle cx="120" cy="68" r="4" fill="#FFFFFF" />
@@ -552,13 +773,12 @@ export default function Buddy({
           </Animated.View>
         </Animated.View>
 
-        {/* Expression Corner Badges */}
         {isThinking && (
           <View style={[styles.badge, { backgroundColor: COLORS.softPurple }]}>
             <Text style={[styles.badgeText, { color: COLORS.purpleAccent }]}>•••</Text>
           </View>
         )}
-        {isSleeping && (
+        {expression === 'sleeping' && (
           <View style={[styles.badge, { backgroundColor: COLORS.softBlue }]}>
             <Text style={[styles.badgeText, { color: COLORS.blueAccent }]}>Zzz</Text>
           </View>
@@ -613,12 +833,12 @@ const styles = StyleSheet.create({
     fontWeight: '800',
   },
   speechBubble: {
-    backgroundColor: COLORS.secondaryBackground,
+    backgroundColor: COLORS.white,
     borderColor: COLORS.border,
     borderWidth: 1.5,
     borderRadius: RADIUS.lg,
     paddingHorizontal: SPACING.lg,
-    paddingVertical: SPACING.md,
+    paddingVertical: SPACING.sm,
     marginBottom: SPACING.sm,
     maxWidth: 300,
     ...SHADOWS.card,

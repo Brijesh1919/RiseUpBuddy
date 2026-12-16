@@ -79,6 +79,7 @@ export default function RevisionArenaScreen({ navigation }) {
 
       <View style={styles.buddyWrap}>
         <Buddy
+          scene="learning"
           expression="teaching"
           animation="idle"
           size="sm"

@@ -148,6 +148,7 @@ export default function HomeScreen({ navigation }) {
       {/* Buddy Welcome Section */}
       <View style={styles.buddySection}>
         <Buddy
+          scene="home"
           expression={completedToday >= dailyGoal ? 'excited' : 'happy'}
           animation="welcome"
           size="md"
