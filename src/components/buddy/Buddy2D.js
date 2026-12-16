@@ -86,6 +86,7 @@ export default function Buddy2D({
   const bodyY = useSharedValue(0);
   const bodyScaleY = useSharedValue(1);
   const bodyScaleX = useSharedValue(1);
+  const pushupAngle = useSharedValue(0);
   const headRotate = useSharedValue(0);
   const tailRotate = useSharedValue(0);
   const rightPawRotate = useSharedValue(0);
@@ -180,25 +181,26 @@ export default function Buddy2D({
     };
 
     if (animation === 'pushups') {
-      // Side-profile horizontal push-up pump
-      bodyY.value = withRepeat(
+      // Pivot chest & head around hip anchor (hips stay locked to hind legs!)
+      bodyY.value = withTiming(0, { duration: 150 });
+      pushupAngle.value = withRepeat(
         withSequence(
-          withTiming(16, { duration: 550, easing: Easing.inOut(Easing.sin) }),
-          withTiming(0, { duration: 550, easing: Easing.inOut(Easing.sin) })
+          withTiming(-11, { duration: 600, easing: Easing.inOut(Easing.sin) }),
+          withTiming(4, { duration: 600, easing: Easing.inOut(Easing.sin) })
         ),
         -1,
         false
       );
       headRotate.value = withRepeat(
         withSequence(
-          withTiming(-5, { duration: 550 }),
-          withTiming(3, { duration: 550 })
+          withTiming(-4, { duration: 600 }),
+          withTiming(3, { duration: 600 })
         ),
         -1,
         false
       );
       shadowScale.value = withRepeat(
-        withSequence(withTiming(1.1, { duration: 550 }), withTiming(0.95, { duration: 550 })),
+        withSequence(withTiming(0.92, { duration: 600 }), withTiming(1.1, { duration: 600 })),
         -1,
         false
       );
@@ -263,68 +265,96 @@ export default function Buddy2D({
         false
       );
     } else if (animation === 'squats') {
+      const squatEase = Easing.inOut(Easing.quad);
+      const squatDur = 750;
       bodyY.value = withRepeat(
         withSequence(
-          withTiming(18, { duration: 700, easing: Easing.inOut(Easing.quad) }),
-          withTiming(-2, { duration: 700, easing: Easing.inOut(Easing.quad) })
+          withTiming(16, { duration: squatDur, easing: squatEase }),
+          withTiming(-2, { duration: squatDur, easing: squatEase })
         ),
         -1,
         false
       );
       bodyScaleY.value = withRepeat(
         withSequence(
-          withTiming(0.84, { duration: 700, easing: Easing.inOut(Easing.quad) }),
-          withTiming(1.03, { duration: 700, easing: Easing.inOut(Easing.quad) })
+          withTiming(0.86, { duration: squatDur, easing: squatEase }),
+          withTiming(1.02, { duration: squatDur, easing: squatEase })
         ),
         -1,
         false
       );
       bodyScaleX.value = withRepeat(
         withSequence(
-          withTiming(1.1, { duration: 700, easing: Easing.inOut(Easing.quad) }),
-          withTiming(0.98, { duration: 700, easing: Easing.inOut(Easing.quad) })
+          withTiming(1.08, { duration: squatDur, easing: squatEase }),
+          withTiming(0.98, { duration: squatDur, easing: squatEase })
         ),
         -1,
         false
       );
       shadowScale.value = withRepeat(
-        withSequence(withTiming(1.16, { duration: 700 }), withTiming(0.95, { duration: 700 })),
+        withSequence(
+          withTiming(1.14, { duration: squatDur, easing: squatEase }),
+          withTiming(0.96, { duration: squatDur, easing: squatEase })
+        ),
         -1,
         false
       );
       rightPawRotate.value = withRepeat(
-        withSequence(withTiming(-14, { duration: 700 }), withTiming(10, { duration: 700 })),
+        withSequence(
+          withTiming(-12, { duration: squatDur, easing: squatEase }),
+          withTiming(8, { duration: squatDur, easing: squatEase })
+        ),
         -1,
         false
       );
       leftPawRotate.value = withRepeat(
-        withSequence(withTiming(14, { duration: 700 }), withTiming(-10, { duration: 700 })),
+        withSequence(
+          withTiming(12, { duration: squatDur, easing: squatEase }),
+          withTiming(-8, { duration: squatDur, easing: squatEase })
+        ),
         -1,
         false
       );
     } else if (animation === 'march') {
+      const marchEase = Easing.inOut(Easing.sin);
+      const marchDur = 480;
       bodyY.value = withRepeat(
-        withSequence(withTiming(-5, { duration: 260 }), withTiming(0, { duration: 260 })),
+        withSequence(
+          withTiming(-4, { duration: marchDur, easing: marchEase }),
+          withTiming(0, { duration: marchDur, easing: marchEase })
+        ),
         -1,
         false
       );
       leftLegY.value = withRepeat(
-        withSequence(withTiming(-16, { duration: 260 }), withTiming(0, { duration: 260 })),
+        withSequence(
+          withTiming(-15, { duration: marchDur, easing: marchEase }),
+          withTiming(0, { duration: marchDur, easing: marchEase })
+        ),
         -1,
         false
       );
       rightLegY.value = withRepeat(
-        withSequence(withTiming(0, { duration: 260 }), withTiming(-16, { duration: 260 })),
+        withSequence(
+          withTiming(0, { duration: marchDur, easing: marchEase }),
+          withTiming(-15, { duration: marchDur, easing: marchEase })
+        ),
         -1,
         false
       );
       rightPawRotate.value = withRepeat(
-        withSequence(withTiming(-20, { duration: 260 }), withTiming(14, { duration: 260 })),
+        withSequence(
+          withTiming(-18, { duration: marchDur, easing: marchEase }),
+          withTiming(12, { duration: marchDur, easing: marchEase })
+        ),
         -1,
         false
       );
       leftPawRotate.value = withRepeat(
-        withSequence(withTiming(-14, { duration: 260 }), withTiming(20, { duration: 260 })),
+        withSequence(
+          withTiming(-12, { duration: marchDur, easing: marchEase }),
+          withTiming(18, { duration: marchDur, easing: marchEase })
+        ),
         -1,
         false
       );
@@ -485,6 +515,7 @@ export default function Buddy2D({
     bodyY,
     bodyScaleX,
     bodyScaleY,
+    pushupAngle,
     headRotate,
     rightPawRotate,
     leftPawRotate,
@@ -502,6 +533,33 @@ export default function Buddy2D({
       { scaleY: bodyScaleY.value },
     ],
   }));
+
+  const pushupBodyStyle = useAnimatedStyle(() => {
+    const ax = -0.3 * (pixelSize * 1.18);
+    const ay = 0.155 * pixelSize;
+    return {
+      transform: [
+        { translateX: ax },
+        { translateY: ay },
+        { rotate: `${pushupAngle.value}deg` },
+        { translateX: -ax },
+        { translateY: -ay },
+      ],
+    };
+  });
+
+  const pushupArmStyle = useAnimatedStyle(() => {
+    // Stretch front arm from planted paw (y=184, +0.336*H from center) up to rising shoulder
+    const tNorm = (4 - pushupAngle.value) / 15; // 0 at bottom (+4deg), 1 at top (-11deg)
+    const sy = 0.8 + tNorm * 0.65;
+    const pawAnchorY = 0.336 * pixelSize;
+    return {
+      transform: [
+        { translateY: pawAnchorY * (1 - sy) },
+        { scaleY: sy },
+      ],
+    };
+  });
 
   const headAnimStyle = useAnimatedStyle(() => ({
     transform: [{ rotate: `${headRotate.value}deg` }],
@@ -532,7 +590,10 @@ export default function Buddy2D({
   }));
 
   const eyeBlinkStyle = useAnimatedStyle(() => ({
-    transform: [{ scaleY: blinkScaleY.value }],
+    transform: [
+      { translateY: (blinkScaleY.value - 1) * 0.2 * pixelSize },
+      { scaleY: blinkScaleY.value },
+    ],
   }));
 
   const shadowAnimStyle = useAnimatedStyle(() => ({
@@ -547,64 +608,16 @@ export default function Buddy2D({
   const isClosedEyes = expression === 'sleeping' || animation === 'breathing';
   const isSitting = animation === 'breathing' || expression === 'sleeping';
   const isPushups = animation === 'pushups';
+  const isSquats = animation === 'squats';
+  const isShoulderRolls = animation === 'shoulder_rolls';
   const isThinking = expression === 'thinking';
   const isExcited =
     expression === 'excited' ||
     animation === 'celebrate' ||
     animation === 'levelUp' ||
-    animation === 'shoulder_rolls';
+    isShoulderRolls;
   const isTeaching = expression === 'teaching';
   const isEncouraging = expression === 'encouraging';
-
-  // Side-profile horizontal push-up pose
-  if (isPushups) {
-    return (
-      <View style={[styles.wrapper, style]}>
-        {Boolean(message) && (
-          <View style={styles.speechBubble}>
-            <Text style={styles.speechText}>{message}</Text>
-          </View>
-        )}
-        <View style={[styles.stage, { width: pixelSize * 1.15, height: pixelSize }]}>
-          <Animated.View style={[styles.groundShadow, { width: pixelSize * 0.88 }, shadowAnimStyle]} />
-          <Animated.View style={[StyleSheet.absoluteFill, bodyAnimStyle]}>
-            <Svg width={pixelSize * 1.15} height={pixelSize} viewBox="0 0 260 220">
-              <Defs>
-                <LinearGradient id="furPush" x1="0" y1="0" x2="0" y2="1">
-                  <Stop offset="0" stopColor="#F49A3E" />
-                  <Stop offset="1" stopColor="#D6721A" />
-                </LinearGradient>
-              </Defs>
-              {/* Wagging tail on left */}
-              <Path d="M40 128 Q16 112 22 92 Q32 88 42 104 Q48 118 52 126 Z" fill="url(#furPush)" stroke={FUR_OUTLINE} strokeWidth="2.5" />
-              {/* Extended back legs */}
-              <Path d="M46 142 L26 176" stroke={FUR_DARK} strokeWidth="18" strokeLinecap="round" />
-              <Ellipse cx="24" cy="182" rx="14" ry="8" fill={FUR_CREAM} stroke={FUR_OUTLINE} strokeWidth="2.2" />
-              {/* Horizontal torso */}
-              <Ellipse cx="106" cy="134" rx="60" ry="28" fill="url(#furPush)" stroke={FUR_OUTLINE} strokeWidth="2.5" transform="rotate(6 106 134)" />
-              <Ellipse cx="110" cy="146" rx="44" ry="15" fill={FUR_CREAM} transform="rotate(6 110 146)" />
-              {/* Front supporting arms */}
-              <Path d="M148 144 L152 184" stroke={FUR_MAIN} strokeWidth="17" strokeLinecap="round" />
-              <Ellipse cx="154" cy="186" rx="14" ry="8" fill={FUR_CREAM} stroke={FUR_OUTLINE} strokeWidth="2.2" />
-              {/* Red scarf */}
-              <Path d="M150 112 Q168 128 156 146 L142 140 Q152 126 140 114 Z" fill={SCARF_RED} stroke={SCARF_DARK} strokeWidth="2" />
-              {/* Side-profile head */}
-              <Circle cx="182" cy="108" r="34" fill="url(#furPush)" stroke={FUR_OUTLINE} strokeWidth="2.5" />
-              {/* Muzzle facing right */}
-              <Ellipse cx="208" cy="116" rx="18" ry="13" fill={FUR_CREAM} stroke={FUR_OUTLINE} strokeWidth="2" />
-              <Ellipse cx="222" cy="111" rx="6" ry="4.5" fill={NOSE_BLACK} />
-              <Path d="M202 122 Q212 126 218 121" stroke={EYE_DARK} strokeWidth="2.2" strokeLinecap="round" fill="none" />
-              {/* Floppy ear */}
-              <Path d="M168 84 C150 90 148 114 162 122 C172 124 178 106 176 90 Z" fill={FUR_DARK} stroke={FUR_OUTLINE} strokeWidth="2.2" />
-              {/* Eye */}
-              <Circle cx="194" cy="102" r="8" fill={EYE_DARK} />
-              <Circle cx="192" cy="99" r="3" fill="#FFFFFF" />
-            </Svg>
-          </Animated.View>
-        </View>
-      </View>
-    );
-  }
 
   return (
     <View style={[styles.wrapper, style]}>
@@ -614,20 +627,146 @@ export default function Buddy2D({
         </View>
       )}
 
-      <View style={[styles.stage, { width: pixelSize, height: pixelSize }]}>
-        <Animated.View style={[styles.groundShadow, { width: pixelSize * 0.58 }, shadowAnimStyle]} />
+      <View
+        style={[
+          styles.stage,
+          { width: isPushups ? pixelSize * 1.18 : pixelSize, height: pixelSize },
+        ]}
+      >
+        <Animated.View
+          style={[
+            styles.groundShadow,
+            { width: isPushups ? pixelSize * 0.88 : pixelSize * 0.58 },
+            shadowAnimStyle,
+          ]}
+        />
 
-        {/* Celebration sparkles */}
-        <Animated.View style={[StyleSheet.absoluteFill, sparkleStyle]} pointerEvents="none">
-          <Svg width={pixelSize} height={pixelSize} viewBox="0 0 220 250">
-            <Path d="M30 42 L34 52 L44 56 L34 60 L30 70 L26 60 L16 56 L26 52 Z" fill="#F59E0B" />
-            <Path d="M188 36 L191 44 L199 47 L191 50 L188 58 L185 50 L177 47 L185 44 Z" fill="#75C94A" />
-            <Circle cx="184" cy="92" r="5" fill="#7C3AED" />
-            <Circle cx="36" cy="102" r="4" fill="#2563EB" />
-          </Svg>
-        </Animated.View>
+        {!isPushups && (
+          <Animated.View style={[StyleSheet.absoluteFill, sparkleStyle]} pointerEvents="none">
+            <Svg width={pixelSize} height={pixelSize} viewBox="0 0 220 250">
+              <Path d="M30 42 L34 52 L44 56 L34 60 L30 70 L26 60 L16 56 L26 52 Z" fill="#F59E0B" />
+              <Path d="M188 36 L191 44 L199 47 L191 50 L188 58 L185 50 L177 47 L185 44 Z" fill="#75C94A" />
+              <Circle cx="184" cy="92" r="5" fill="#7C3AED" />
+              <Circle cx="36" cy="102" r="4" fill="#2563EB" />
+            </Svg>
+          </Animated.View>
+        )}
 
-        <Animated.View style={[StyleSheet.absoluteFill, bodyAnimStyle]}>
+        {isPushups ? (
+          <View style={StyleSheet.absoluteFill}>
+            {/* Fixed Layer (Back): Hind leg & foot planted firmly on the mat */}
+            <Svg width={pixelSize * 1.18} height={pixelSize} viewBox="0 0 260 220" style={StyleSheet.absoluteFill}>
+              <Path
+                d="M52 148 L34 176 L20 180"
+                stroke={FUR_OUTLINE}
+                strokeWidth="22"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                fill="none"
+              />
+              <Path
+                d="M52 148 L34 176 L20 180"
+                stroke={FUR_DARK}
+                strokeWidth="17"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                fill="none"
+              />
+              <Ellipse cx="18" cy="182" rx="13" ry="8" fill={FUR_CREAM} stroke={FUR_OUTLINE} strokeWidth="2.2" />
+            </Svg>
+
+            {/* Far-side stretching front arm (behind torso/chest for 3/4 depth) */}
+            <Animated.View style={[StyleSheet.absoluteFill, pushupArmStyle]}>
+              <Svg width={pixelSize * 1.18} height={pixelSize} viewBox="0 0 260 220">
+                <Path d="M168 136 L172 178" stroke={FUR_OUTLINE} strokeWidth="20" strokeLinecap="round" />
+                <Path d="M168 136 L172 178" stroke={FUR_DARK} strokeWidth="15" strokeLinecap="round" />
+              </Svg>
+            </Animated.View>
+
+            {/* Far-side planted front paw (on top of far arm bottom, behind torso) */}
+            <Svg width={pixelSize * 1.18} height={pixelSize} viewBox="0 0 260 220" style={StyleSheet.absoluteFill}>
+              <Ellipse cx="174" cy="180" rx="12" ry="7" fill={FUR_CREAM_SHADE} stroke={FUR_OUTLINE} strokeWidth="2.2" />
+            </Svg>
+
+            {/* Animated Layer: Torso & head pivot up/down around hip anchor */}
+            <Animated.View style={[StyleSheet.absoluteFill, pushupBodyStyle]}>
+              <Svg width={pixelSize * 1.18} height={pixelSize} viewBox="0 0 260 220">
+                <Defs>
+                  <LinearGradient id="furPush" x1="0" y1="0" x2="0" y2="1">
+                    <Stop offset="0" stopColor="#F29638" />
+                    <Stop offset="1" stopColor="#DC781C" />
+                  </LinearGradient>
+                </Defs>
+                {/* Curled puppy tail */}
+                <Path
+                  d="M44 134 C22 128 14 106 26 94 C36 86 50 96 48 114 C48 124 52 130 56 134 Z"
+                  fill="url(#furPush)"
+                  stroke={FUR_OUTLINE}
+                  strokeWidth="2.4"
+                />
+                {/* Inclined puppy torso */}
+                <Ellipse
+                  cx="108"
+                  cy="132"
+                  rx="58"
+                  ry="27"
+                  fill="url(#furPush)"
+                  stroke={FUR_OUTLINE}
+                  strokeWidth="2.5"
+                  transform="rotate(8 108 132)"
+                />
+                <Ellipse
+                  cx="112"
+                  cy="144"
+                  rx="42"
+                  ry="14"
+                  fill={FUR_CREAM}
+                  transform="rotate(8 112 144)"
+                />
+                {/* Red scarf */}
+                <Path
+                  d="M150 108 Q168 124 156 144 L142 138 Q152 124 140 112 Z"
+                  fill={SCARF_RED}
+                  stroke={SCARF_DARK}
+                  strokeWidth="2"
+                />
+                {/* Side-profile puppy head */}
+                <Circle cx="184" cy="106" r="35" fill="url(#furPush)" stroke={FUR_OUTLINE} strokeWidth="2.5" />
+                <Path
+                  d="M188 104 C202 100 222 106 224 118 C224 128 208 134 190 130 C180 126 180 112 188 104 Z"
+                  fill={FUR_CREAM}
+                />
+                <Ellipse cx="221" cy="112" rx="6.5" ry="4.8" fill={NOSE_BLACK} />
+                <Path d="M202 122 Q212 126 218 121" stroke={EYE_DARK} strokeWidth="2.4" strokeLinecap="round" fill="none" />
+                {/* Dark brown floppy puppy ear */}
+                <Path
+                  d="M172 78 C152 82 146 108 158 118 C168 122 178 104 176 86 Z"
+                  fill={EAR_DARK}
+                  stroke={EAR_OUTLINE}
+                  strokeWidth="2.4"
+                />
+                {/* Puppy eye */}
+                <Circle cx="196" cy="99" r="8.5" fill={EYE_DARK} />
+                <Circle cx="194" cy="96" r="3" fill="#FFFFFF" />
+              </Svg>
+            </Animated.View>
+
+            {/* Near-side stretching front arm (in front of torso, seamless shoulder cap) */}
+            <Animated.View style={[StyleSheet.absoluteFill, pushupArmStyle]}>
+              <Svg width={pixelSize * 1.18} height={pixelSize} viewBox="0 0 260 220">
+                <Path d="M148 140 L154 182" stroke={FUR_OUTLINE} strokeWidth="22" strokeLinecap="round" />
+                <Path d="M148 140 L154 182" stroke={FUR_MAIN} strokeWidth="17" strokeLinecap="round" />
+                <Circle cx="148" cy="140" r="8.5" fill={FUR_MAIN} />
+              </Svg>
+            </Animated.View>
+
+            {/* Near-side planted front paw (cleanly on top of near arm bottom) */}
+            <Svg width={pixelSize * 1.18} height={pixelSize} viewBox="0 0 260 220" style={StyleSheet.absoluteFill}>
+              <Ellipse cx="156" cy="184" rx="14" ry="8" fill={FUR_CREAM} stroke={FUR_OUTLINE} strokeWidth="2.2" />
+            </Svg>
+          </View>
+        ) : (
+          <Animated.View style={[StyleSheet.absoluteFill, bodyAnimStyle]}>
           {/* Layer 1: Fluffy Curled Puppy Tail (inspired by Image 1) */}
           <Animated.View style={[StyleSheet.absoluteFill, tailAnimStyle]}>
             <Svg width={pixelSize} height={pixelSize} viewBox="0 0 220 250">
@@ -653,6 +792,11 @@ export default function Buddy2D({
                   <Ellipse cx="74" cy="214" rx="21" ry="11.5" fill={FUR_CREAM} stroke={FUR_OUTLINE} strokeWidth="2.4" transform="rotate(-16 74 214)" />
                   <Ellipse cx="68" cy="214" rx="5" ry="3.8" fill={PAW_PAD} />
                 </G>
+              ) : isSquats ? (
+                <G>
+                  <Path d="M74 184 Q54 202 64 222 L84 222 Q78 204 92 188 Z" fill={FUR_MAIN} stroke={FUR_OUTLINE} strokeWidth="2.3" />
+                  <Ellipse cx="72" cy="226" rx="20" ry="11" fill={FUR_CREAM} stroke={FUR_OUTLINE} strokeWidth="2.4" />
+                </G>
               ) : (
                 <G>
                   <Path d="M74 184 Q72 206 74 224 L94 224 Q96 204 96 184 Z" fill={FUR_MAIN} stroke={FUR_OUTLINE} strokeWidth="2.3" />
@@ -670,6 +814,11 @@ export default function Buddy2D({
                   <Path d="M134 186 Q158 194 150 212 L132 210 Q136 196 124 190 Z" fill={FUR_MAIN} stroke={FUR_OUTLINE} strokeWidth="2.3" />
                   <Ellipse cx="146" cy="214" rx="21" ry="11.5" fill={FUR_CREAM} stroke={FUR_OUTLINE} strokeWidth="2.4" transform="rotate(16 146 214)" />
                   <Ellipse cx="152" cy="214" rx="5" ry="3.8" fill={PAW_PAD} />
+                </G>
+              ) : isSquats ? (
+                <G>
+                  <Path d="M146 184 Q166 202 156 222 L136 222 Q142 204 128 188 Z" fill={FUR_MAIN} stroke={FUR_OUTLINE} strokeWidth="2.3" />
+                  <Ellipse cx="148" cy="226" rx="20" ry="11" fill={FUR_CREAM} stroke={FUR_OUTLINE} strokeWidth="2.4" />
                 </G>
               ) : (
                 <G>
@@ -953,6 +1102,7 @@ export default function Buddy2D({
             </Svg>
           </Animated.View>
         </Animated.View>
+        )}
 
         {isThinking && (
           <View style={[styles.badge, { backgroundColor: COLORS.softPurple }]}>

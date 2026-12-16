@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 import * as Speech from 'expo-speech';
 import { Bookmark, CheckCircle2, Volume2 } from 'lucide-react-native';
 import Buddy from '../../../components/buddy/Buddy';
@@ -15,6 +15,7 @@ import useAppStore from '../../../store/useAppStore';
 
 export default function WordOfDayScreen({ navigation }) {
   const savedWordIds = useAppStore((s) => s.progress.savedWordIds);
+  const soundEnabled = useAppStore((s) => s.settings.soundEnabled);
   const toggleSaveWord = useAppStore((s) => s.toggleSaveWord);
   const setUnfinishedActivity = useAppStore((s) => s.setUnfinishedActivity);
   const awardActivityCompletion = useAppStore((s) => s.awardActivityCompletion);
@@ -27,6 +28,7 @@ export default function WordOfDayScreen({ navigation }) {
   const [quizIndex, setQuizIndex] = useState(0);
   const [selectedOption, setSelectedOption] = useState(null);
   const [quizCorrectCount, setQuizCorrectCount] = useState(0);
+  const [isSpeaking, setIsSpeaking] = useState(false);
 
   const quizQuestions = useMemo(() => {
     return words.slice(0, 3).map((target, idx) => {
@@ -42,15 +44,52 @@ export default function WordOfDayScreen({ navigation }) {
   }, [words]);
 
   useEffect(() => {
+    // Pre-warm Android TextToSpeech engine so it is already bound when user taps Listen
+    Speech.getAvailableVoicesAsync().catch(() => {});
     setUnfinishedActivity({
       screen: 'WordOfDay',
       title: `Word of the Day: ${pack.title}`,
     });
   }, [pack.title, setUnfinishedActivity]);
 
-  const speakWord = (text) => {
-    Speech.stop();
-    Speech.speak(text, { language: 'en-US', rate: 0.9 });
+  const speakWord = async (text) => {
+    if (!soundEnabled) {
+      Alert.alert('Sound Muted', 'Enable Sound & Pronunciation in Settings to hear word audio.');
+      return;
+    }
+    try {
+      setIsSpeaking(true);
+
+      const safetyTimer = setTimeout(() => {
+        setIsSpeaking(false);
+      }, 3000);
+
+      Speech.speak(text, {
+        language: 'en-US',
+        rate: 0.9,
+        pitch: 1.0,
+        onDone: () => {
+          clearTimeout(safetyTimer);
+          setIsSpeaking(false);
+        },
+        onStopped: () => {
+          clearTimeout(safetyTimer);
+          setIsSpeaking(false);
+        },
+        onError: (err) => {
+          clearTimeout(safetyTimer);
+          setIsSpeaking(false);
+          console.warn('[WordOfDay] Speech error:', err);
+          Alert.alert(
+            'Audio Unavailable',
+            'Text-to-Speech could not play on this device. Check device media volume or Android TTS settings.'
+          );
+        },
+      });
+    } catch (err) {
+      console.warn('[WordOfDay] Speak failed:', err?.message);
+      setIsSpeaking(false);
+    }
   };
 
   const currentWord = words[wordIndex];
@@ -86,7 +125,11 @@ export default function WordOfDayScreen({ navigation }) {
         subtitle: `You scored ${quizCorrectCount}/${quizQuestions.length} on the Word Quiz!`,
         achievementHint: 'ach-word-collector',
       });
-      navigation.goBack();
+      if (navigation.canGoBack()) {
+        navigation.goBack();
+      } else {
+        navigation.navigate('LearningHub');
+      }
     }
   };
 
@@ -205,7 +248,7 @@ export default function WordOfDayScreen({ navigation }) {
             accessibilityLabel="Listen to pronunciation"
           >
             <Volume2 size={18} color={COLORS.white} />
-            <Text style={styles.speakText}>Listen</Text>
+            <Text style={styles.speakText}>{isSpeaking ? 'Speaking...' : 'Listen'}</Text>
           </Pressable>
         </View>
 

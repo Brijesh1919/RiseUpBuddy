@@ -61,7 +61,7 @@ function HomeNavigator() {
 
 function LearnNavigator() {
   return (
-    <LearnStack.Navigator screenOptions={STACK_HEADER_OPTS}>
+    <LearnStack.Navigator initialRouteName="LearningHub" screenOptions={STACK_HEADER_OPTS}>
       <LearnStack.Screen
         name="LearningHub"
         component={LearningHubScreen}
@@ -145,7 +145,17 @@ function MainTabs() {
       })}
     >
       <Tab.Screen name="HomeTab" component={HomeNavigator} options={{ title: 'HOME' }} />
-      <Tab.Screen name="LearnTab" component={LearnNavigator} options={{ title: 'LEARN' }} />
+      <Tab.Screen
+        name="LearnTab"
+        component={LearnNavigator}
+        options={{ title: 'LEARN' }}
+        listeners={({ navigation }) => ({
+          tabPress: (e) => {
+            e.preventDefault();
+            navigation.navigate('LearnTab', { screen: 'LearningHub' });
+          },
+        })}
+      />
       <Tab.Screen
         name="ChallengesTab"
         component={ChallengesScreen}

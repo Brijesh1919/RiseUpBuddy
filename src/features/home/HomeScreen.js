@@ -93,7 +93,7 @@ export default function HomeScreen({ navigation }) {
       : 'Ready to discover something interesting today?';
 
   const navigateToMission = (screenName) => {
-    navigation.navigate('LearnTab', { screen: screenName });
+    navigation.navigate('LearnTab', { screen: screenName, initial: false });
   };
 
   return (
@@ -149,7 +149,7 @@ export default function HomeScreen({ navigation }) {
       <View style={styles.buddySection}>
         <Buddy
           scene="home"
-          expression={completedToday >= dailyGoal ? 'excited' : 'happy'}
+          expression="happy"
           animation="welcome"
           size="md"
           message={buddyMessage}
