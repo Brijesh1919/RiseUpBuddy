@@ -256,10 +256,14 @@ export default function ChallengesScreen() {
           </View>
           <Buddy
             scene="focus"
-            expression="thinking"
-            animation={timerRunning ? 'idle' : 'none'}
+            expression={timerRunning ? 'teaching' : 'encouraging'}
+            animation={timerRunning ? 'idle' : 'welcome'}
             size="md"
-            message={timerRunning ? 'Stay focused — I’m guarding your streak!' : 'Pick a duration and press Start!'}
+            message={
+              timerRunning
+                ? 'Deep focus mode ON — I’m studying right alongside you!'
+                : 'Pick a duration and press Start!'
+            }
           />
           <PastelCard backgroundColor={activeChallenge.color} borderColor="transparent" style={styles.timerCard}>
             <Text style={styles.clockText}>{formatClock(secondsLeft)}</Text>
@@ -283,7 +287,13 @@ export default function ChallengesScreen() {
             expression={timerRunning ? 'happy' : 'encouraging'}
             animation={timerRunning ? 'breathing' : 'idle'}
             size="md"
-            message={`${breathPhase} slowly...`}
+            message={
+              !timerRunning
+                ? 'Sit with me and tap Begin when ready!'
+                : breathPhase === 'Hold'
+                ? 'Hold gently...'
+                : `${breathPhase} slowly...`
+            }
           />
           <PastelCard backgroundColor={activeChallenge.color} borderColor="transparent" style={styles.timerCard}>
             <Text style={styles.breathPhase}>{breathPhase}</Text>

@@ -1,7 +1,14 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
-import Svg, { Circle, Ellipse, Path, Rect } from 'react-native-svg';
-import COLORS from '../../constants/colors';
+import Svg, {
+  Circle,
+  Defs,
+  Ellipse,
+  LinearGradient,
+  Path,
+  Rect,
+  Stop,
+} from 'react-native-svg';
 import { RADIUS, SHADOWS, SPACING } from '../../constants/spacing';
 
 const SCENE_THEMES = {
@@ -17,87 +24,187 @@ const SCENE_THEMES = {
 function SceneBackdrop({ scene }) {
   if (scene === 'exercise') {
     return (
-      <Svg width="100%" height="100%" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" style={StyleSheet.absoluteFill}>
-        {/* Warm sunbeams & gym floor */}
-        <Circle cx="275" cy="34" r="32" fill="#FFD9C2" opacity="0.7" />
-        <Circle cx="45" cy="40" r="18" fill="#FFE0CC" opacity="0.6" />
-        <Rect x="0" y="132" width="320" height="48" fill="#F9D8C4" />
+      <Svg
+        width="100%"
+        height="100%"
+        viewBox="0 0 340 200"
+        preserveAspectRatio="xMidYMid slice"
+        style={StyleSheet.absoluteFill}
+      >
+        <Defs>
+          <LinearGradient id="exSky" x1="0" y1="0" x2="0" y2="1">
+            <Stop offset="0" stopColor="#FFF5EE" />
+            <Stop offset="1" stopColor="#FFE4D4" />
+          </LinearGradient>
+        </Defs>
+        <Rect width="340" height="200" fill="url(#exSky)" />
+        {/* Soft backdrop blob & sun */}
+        <Circle cx="290" cy="40" r="36" fill="#FFD1B3" opacity="0.7" />
+        <Path d="M40 140 Q100 40 210 55 Q290 68 295 145 Z" fill="#FFE0CC" opacity="0.55" />
+        {/* Gym floor */}
+        <Rect x="0" y="146" width="340" height="54" fill="#F8D2BA" />
         {/* Exercise mat */}
-        <Ellipse cx="160" cy="150" rx="108" ry="16" fill="#EA580C" opacity="0.22" />
-        <Ellipse cx="160" cy="148" rx="92" ry="12" fill="#FF9E6D" opacity="0.45" />
+        <Ellipse cx="170" cy="166" rx="112" ry="17" fill="#EA580C" opacity="0.2" />
+        <Ellipse cx="170" cy="163" rx="98" ry="13" fill="#FF9861" opacity="0.55" />
+        {/* Left Dumbbell prop */}
+        <Rect x="28" y="146" width="28" height="7" rx="3" fill="#64748B" />
+        <Rect x="24" y="140" width="8" height="19" rx="3" fill="#334155" />
+        <Rect x="52" y="140" width="8" height="19" rx="3" fill="#334155" />
+        {/* Right Water bottle prop */}
+        <Rect x="288" y="126" width="16" height="32" rx="5" fill="#60A5FA" />
+        <Rect x="292" y="120" width="8" height="7" rx="2" fill="#2563EB" />
+        <Rect x="290" y="138" width="12" height="8" fill="#DBEAFE" opacity="0.75" />
       </Svg>
     );
   }
 
   if (scene === 'breathing') {
     return (
-      <Svg width="100%" height="100%" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" style={StyleSheet.absoluteFill}>
-        {/* Serene zen sky, soft clouds & cushion */}
-        <Circle cx="160" cy="70" r="64" fill="#FFF2B2" opacity="0.55" />
-        <Circle cx="160" cy="70" r="44" fill="#FFE885" opacity="0.4" />
-        <Ellipse cx="62" cy="42" rx="28" ry="12" fill="#FFFFFF" opacity="0.75" />
-        <Ellipse cx="262" cy="52" rx="32" ry="13" fill="#FFFFFF" opacity="0.75" />
-        <Rect x="0" y="134" width="320" height="46" fill="#E8F5D9" />
-        {/* Zen sitting cushion */}
-        <Ellipse cx="160" cy="150" rx="68" ry="14" fill="#D97706" opacity="0.24" />
-        <Ellipse cx="160" cy="147" rx="56" ry="10" fill="#FBBF24" opacity="0.45" />
+      <Svg
+        width="100%"
+        height="100%"
+        viewBox="0 0 340 200"
+        preserveAspectRatio="xMidYMid slice"
+        style={StyleSheet.absoluteFill}
+      >
+        <Defs>
+          <LinearGradient id="zenSky" x1="0" y1="0" x2="0" y2="1">
+            <Stop offset="0" stopColor="#FFFDF2" />
+            <Stop offset="1" stopColor="#FFF2C6" />
+          </LinearGradient>
+        </Defs>
+        <Rect width="340" height="200" fill="url(#zenSky)" />
+        {/* Warm aura */}
+        <Circle cx="170" cy="86" r="72" fill="#FFEBA3" opacity="0.5" />
+        <Circle cx="170" cy="86" r="48" fill="#FFE07D" opacity="0.4" />
+        {/* Soft clouds */}
+        <Ellipse cx="64" cy="44" rx="32" ry="13" fill="#FFFFFF" opacity="0.8" />
+        <Ellipse cx="276" cy="54" rx="34" ry="14" fill="#FFFFFF" opacity="0.8" />
+        {/* Calm grass */}
+        <Rect x="0" y="146" width="340" height="54" fill="#E4F4D4" />
+        {/* Calm ripples & zen cushion */}
+        <Ellipse cx="170" cy="166" rx="96" ry="16" fill="#75C94A" opacity="0.14" />
+        <Ellipse cx="170" cy="164" rx="68" ry="13" fill="#D97706" opacity="0.22" />
+        <Ellipse cx="170" cy="161" rx="56" ry="9" fill="#FBBF24" opacity="0.55" />
       </Svg>
     );
   }
 
   if (scene === 'quiz') {
     return (
-      <Svg width="100%" height="100%" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" style={StyleSheet.absoluteFill}>
-        {/* Study corner with floating stars & desk mat */}
-        <Circle cx="46" cy="42" r="22" fill="#E2D6FF" />
-        <Circle cx="276" cy="46" r="26" fill="#FFF3CC" />
-        <Path d="M46 30 L49 38 L57 41 L49 44 L46 52 L43 44 L35 41 L43 38 Z" fill="#7C3AED" opacity="0.45" />
-        <Path d="M276 34 L279 41 L286 44 L279 47 L276 54 L273 47 L266 44 L273 41 Z" fill="#F59E0B" opacity="0.6" />
-        <Rect x="0" y="136" width="320" height="44" fill="#E4DBFF" />
-        <Ellipse cx="160" cy="152" rx="84" ry="12" fill="#7C3AED" opacity="0.16" />
+      <Svg
+        width="100%"
+        height="100%"
+        viewBox="0 0 340 200"
+        preserveAspectRatio="xMidYMid slice"
+        style={StyleSheet.absoluteFill}
+      >
+        <Rect width="340" height="200" fill="#F3EEFF" />
+        <Path d="M46 146 Q70 42 175 40 Q278 38 296 146 Z" fill="#E7DFFF" opacity="0.85" />
+        {/* Floating stars & lightbulb accent */}
+        <Path d="M48 38 L52 47 L61 50 L52 53 L48 62 L44 53 L35 50 L44 47 Z" fill="#7C3AED" opacity="0.45" />
+        <Circle cx="284" cy="50" r="18" fill="#FFE680" opacity="0.8" />
+        <Circle cx="284" cy="50" r="11" fill="#FBBF24" opacity="0.9" />
+        <Rect x="279" y="64" width="10" height="7" rx="2" fill="#94A3B8" />
+        {/* Floor */}
+        <Rect x="0" y="148" width="340" height="52" fill="#E3D9FF" />
+        <Ellipse cx="170" cy="167" rx="84" ry="13" fill="#7C3AED" opacity="0.16" />
       </Svg>
     );
   }
 
   if (scene === 'learning' || scene === 'focus') {
     return (
-      <Svg width="100%" height="100%" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" style={StyleSheet.absoluteFill}>
-        {/* Bookshelf / study backdrop */}
-        <Rect x="22" y="34" width="44" height="84" rx="8" fill="#D4E9FC" />
-        <Rect x="28" y="46" width="10" height="28" rx="3" fill="#75C94A" opacity="0.7" />
-        <Rect x="41" y="50" width="10" height="24" rx="3" fill="#2563EB" opacity="0.55" />
-        <Rect x="28" y="84" width="28" height="10" rx="3" fill="#F59E0B" opacity="0.6" />
-        <Circle cx="272" cy="48" r="22" fill="#FFF3CC" opacity="0.85" />
-        <Rect x="0" y="136" width="320" height="44" fill="#D4E8FA" />
-        <Ellipse cx="160" cy="152" rx="86" ry="12" fill="#2563EB" opacity="0.14" />
+      <Svg
+        width="100%"
+        height="100%"
+        viewBox="0 0 340 200"
+        preserveAspectRatio="xMidYMid slice"
+        style={StyleSheet.absoluteFill}
+      >
+        <Rect width="340" height="200" fill="#EAF4FF" />
+        <Path d="M48 148 Q64 42 170 38 Q276 34 294 148 Z" fill="#DCEBFB" />
+        {/* Cozy bookshelf (inspired by reference) */}
+        <Rect x="22" y="28" width="66" height="118" rx="8" fill="#C9DDF4" stroke="#A7C7EA" strokeWidth="2" />
+        <Rect x="26" y="64" width="58" height="5" fill="#9EBCE0" />
+        <Rect x="26" y="104" width="58" height="5" fill="#9EBCE0" />
+        {/* Books on shelves */}
+        <Rect x="30" y="38" width="9" height="26" rx="2" fill="#75C94A" />
+        <Rect x="41" y="42" width="10" height="22" rx="2" fill="#F59E0B" />
+        <Rect x="53" y="36" width="9" height="28" rx="2" fill="#3B82F6" />
+        <Rect x="64" y="44" width="12" height="20" rx="2" fill="#EC4899" />
+        <Rect x="32" y="76" width="11" height="28" rx="2" fill="#8B5CF6" />
+        <Rect x="45" y="80" width="10" height="24" rx="2" fill="#EF4444" />
+        <Rect x="57" y="74" width="12" height="30" rx="2" fill="#10B981" />
+        {/* Warm desk mug on right */}
+        <Rect x="278" y="124" width="22" height="22" rx="5" fill="#F97316" />
+        <Circle cx="301" cy="135" r="5" stroke="#F97316" strokeWidth="3" fill="none" />
+        {/* Floor */}
+        <Rect x="0" y="146" width="340" height="54" fill="#D2E6FA" />
+        <Ellipse cx="170" cy="166" rx="88" ry="13" fill="#2563EB" opacity="0.14" />
       </Svg>
     );
   }
 
   if (scene === 'profile') {
     return (
-      <Svg width="100%" height="100%" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" style={StyleSheet.absoluteFill}>
-        {/* Cozy garden & corridor with bean-bag cushion & potted plant */}
-        <Circle cx="268" cy="36" r="24" fill="#FFF3CC" />
-        <Path d="M0 124 Q80 104 160 120 Q240 136 320 116 L320 180 L0 180 Z" fill="#D2EEBF" />
-        {/* Potted plant on left */}
-        <Rect x="32" y="114" width="22" height="20" rx="4" fill="#EA580C" opacity="0.75" />
-        <Ellipse cx="43" cy="106" rx="14" ry="10" fill="#3D8736" opacity="0.75" />
-        <Ellipse cx="34" cy="110" rx="9" ry="7" fill="#75C94A" opacity="0.85" />
-        {/* Buddy's cozy sitting bean-bag */}
-        <Ellipse cx="160" cy="148" rx="72" ry="18" fill="#7C3AED" opacity="0.22" />
-        <Ellipse cx="160" cy="144" rx="60" ry="13" fill="#A78BFA" opacity="0.4" />
+      <Svg
+        width="100%"
+        height="100%"
+        viewBox="0 0 340 200"
+        preserveAspectRatio="xMidYMid slice"
+        style={StyleSheet.absoluteFill}
+      >
+        <Defs>
+          <LinearGradient id="profSky" x1="0" y1="0" x2="0" y2="1">
+            <Stop offset="0" stopColor="#F4FBF0" />
+            <Stop offset="1" stopColor="#E1F5D6" />
+          </LinearGradient>
+        </Defs>
+        <Rect width="340" height="200" fill="url(#profSky)" />
+        {/* Cozy window / sunbeam */}
+        <Rect x="252" y="24" width="56" height="68" rx="10" fill="#FFFDF0" stroke="#CBE8BA" strokeWidth="3" />
+        <Rect x="278" y="24" width="3" height="68" fill="#CBE8BA" />
+        <Rect x="252" y="56" width="56" height="3" fill="#CBE8BA" />
+        {/* Garden hills */}
+        <Path d="M0 132 Q85 110 170 128 Q255 144 340 124 L340 200 L0 200 Z" fill="#CBEBB7" />
+        {/* Potted plant */}
+        <Rect x="32" y="122" width="24" height="22" rx="5" fill="#EA580C" />
+        <Rect x="29" y="118" width="30" height="6" rx="3" fill="#C2410C" />
+        <Ellipse cx="44" cy="108" rx="16" ry="11" fill="#3D8736" />
+        <Ellipse cx="34" cy="112" rx="10" ry="8" fill="#75C94A" />
+        <Ellipse cx="54" cy="112" rx="10" ry="8" fill="#75C94A" />
+        {/* Buddy's plush sitting bean-bag */}
+        <Ellipse cx="170" cy="162" rx="74" ry="20" fill="#7C3AED" opacity="0.22" />
+        <Ellipse cx="170" cy="158" rx="64" ry="15" fill="#A78BFA" opacity="0.45" />
       </Svg>
     );
   }
 
   // Default 'home' sunny meadow
   return (
-    <Svg width="100%" height="100%" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" style={StyleSheet.absoluteFill}>
-      <Circle cx="270" cy="38" r="24" fill="#FFF3CC" />
-      <Ellipse cx="62" cy="40" rx="28" ry="12" fill="#FFFFFF" opacity="0.85" />
-      <Path d="M0 132 Q90 112 180 128 Q260 140 320 122 L320 180 L0 180 Z" fill="#D5ECC8" />
-      <Ellipse cx="160" cy="152" rx="76" ry="12" fill="#75C94A" opacity="0.22" />
+    <Svg
+      width="100%"
+      height="100%"
+      viewBox="0 0 340 200"
+      preserveAspectRatio="xMidYMid slice"
+      style={StyleSheet.absoluteFill}
+    >
+      <Defs>
+        <LinearGradient id="homeSky" x1="0" y1="0" x2="0" y2="1">
+          <Stop offset="0" stopColor="#F5FCF1" />
+          <Stop offset="1" stopColor="#E3F5D9" />
+        </LinearGradient>
+      </Defs>
+      <Rect width="340" height="200" fill="url(#homeSky)" />
+      <Circle cx="284" cy="40" r="26" fill="#FFE89E" />
+      <Ellipse cx="68" cy="42" rx="30" ry="12" fill="#FFFFFF" opacity="0.88" />
+      <Ellipse cx="92" cy="46" rx="20" ry="9" fill="#FFFFFF" opacity="0.88" />
+      <Path d="M0 138 Q95 114 190 134 Q270 148 340 128 L340 200 L0 200 Z" fill="#CEEBB9" />
+      {/* Little meadow flowers */}
+      <Circle cx="46" cy="156" r="4" fill="#FBBF24" />
+      <Circle cx="294" cy="154" r="4" fill="#F472B6" />
+      <Ellipse cx="170" cy="166" rx="80" ry="13" fill="#75C94A" opacity="0.22" />
     </Svg>
   );
 }
@@ -113,7 +220,9 @@ export default function BuddySceneCard({ scene = 'home', children, style }) {
         style,
       ]}
     >
-      <SceneBackdrop scene={scene} />
+      <View style={StyleSheet.absoluteFill} pointerEvents="none">
+        <SceneBackdrop scene={scene} />
+      </View>
       <View style={styles.content}>{children}</View>
     </View>
   );
