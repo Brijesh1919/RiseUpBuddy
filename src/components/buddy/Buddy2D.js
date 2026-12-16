@@ -63,6 +63,13 @@ const BREATHING_PET_LINES = [
   'Hehe, stop! Deep breaths only!',
 ];
 
+const WORKOUT_PET_LINES = [
+  'Hey! No slacking—keep moving!',
+  'Don’t distract the coach, hehe!',
+  'Hands off, eyes on the reps!',
+  'One more rep together—go!',
+];
+
 /**
  * Flagship rigged 2D SVG Buddy with longer articulated legs, rich gradients,
  * dynamic ground shadow, and true multi-angle poses (front, thinking, seated
@@ -679,10 +686,21 @@ export default function Buddy2D({
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => { });
     setPetTrigger((c) => c + 1);
 
+    const isExerciseAnim =
+      animation === 'shoulder_rolls' ||
+      animation === 'squats' ||
+      animation === 'pushups' ||
+      animation === 'march';
+
     setIsPetted(true);
     if (animation === 'breathing' && message) {
       const nextLine =
         BREATHING_PET_LINES[petLineIndexRef.current % BREATHING_PET_LINES.length];
+      petLineIndexRef.current += 1;
+      setPetLine(nextLine);
+    } else if (isExerciseAnim && message) {
+      const nextLine =
+        WORKOUT_PET_LINES[petLineIndexRef.current % WORKOUT_PET_LINES.length];
       petLineIndexRef.current += 1;
       setPetLine(nextLine);
     } else if (enableTapLines && message) {
@@ -717,7 +735,14 @@ export default function Buddy2D({
     <View style={[styles.wrapper, style]}>
       {Boolean(displayMessage) && (
         <View style={styles.speechBubble}>
-          <Text style={styles.speechText}>{displayMessage}</Text>
+          <Text
+            style={styles.speechText}
+            numberOfLines={2}
+            adjustsFontSizeToFit
+            minimumFontScale={0.85}
+          >
+            {displayMessage}
+          </Text>
         </View>
       )}
 
@@ -836,7 +861,16 @@ export default function Buddy2D({
                     fill={FUR_CREAM}
                   />
                   <Ellipse cx="221" cy="112" rx="6.5" ry="4.8" fill={NOSE_BLACK} />
-                  <Path d="M202 122 Q212 126 218 121" stroke={EYE_DARK} strokeWidth="2.4" strokeLinecap="round" fill="none" />
+                  {isPetted ? (
+                    <Path
+                      d="M201 120 Q211 130 220 120 Q211 122 201 120 Z"
+                      fill="#6E2323"
+                      stroke={EYE_DARK}
+                      strokeWidth="2"
+                    />
+                  ) : (
+                    <Path d="M202 122 Q212 126 218 121" stroke={EYE_DARK} strokeWidth="2.4" strokeLinecap="round" fill="none" />
+                  )}
                   {/* Dark brown floppy puppy ear */}
                   <Path
                     d="M172 78 C152 82 146 108 158 118 C168 122 178 104 176 86 Z"
@@ -1247,6 +1281,7 @@ export default function Buddy2D({
 const styles = StyleSheet.create({
   wrapper: {
     alignItems: 'center',
+    width: '100%',
   },
   stage: {
     position: 'relative',
@@ -1284,10 +1319,11 @@ const styles = StyleSheet.create({
     borderWidth: 1.5,
     borderRadius: RADIUS.lg,
     paddingHorizontal: SPACING.lg,
-    paddingVertical: SPACING.sm,
+    paddingVertical: SPACING.xs,
     marginBottom: SPACING.sm,
+    width: '92%',
     maxWidth: 300,
-    minHeight: 58,
+    height: 62,
     justifyContent: 'center',
     ...SHADOWS.card,
   },
