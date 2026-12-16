@@ -118,7 +118,7 @@ export const useAppStore = create((set, get) => ({
   signIn: async ({ email, name }) => {
     const userObj = {
       id: `user-${Date.now()}`,
-      email: email || 'learner@onepercentbetter.app',
+      email: email || 'learner@riseupbuddy.app',
     };
     const nextProfile = {
       ...get().profile,

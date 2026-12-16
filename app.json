@@ -1,27 +1,27 @@
 {
   "expo": {
-    "name": "1% Better",
-    "slug": "one-percent-better",
-    "scheme": "onepercentbetter",
+    "name": "RiseUpBuddy",
+    "slug": "rise-up-buddy",
+    "scheme": "riseupbuddy",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/riseupbuddy-logo.png",
     "userInterfaceStyle": "light",
     "splash": {
-      "image": "./assets/images/buddy/buddy-happy.png",
+      "image": "./assets/riseupbuddy-splash.png",
       "resizeMode": "contain",
       "backgroundColor": "#FFFFFF"
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.onepercentbetter.app",
+      "bundleIdentifier": "com.riseupbuddy.app",
       "usesAppleSignIn": true
     },
     "android": {
-      "package": "com.onepercentbetter.app",
+      "package": "com.riseupbuddy.app",
       "adaptiveIcon": {
         "backgroundColor": "#EAF7E3",
-        "foregroundImage": "./assets/android-icon-foreground.png",
+        "foregroundImage": "./assets/riseupbuddy-logo.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },

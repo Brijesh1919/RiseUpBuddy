@@ -231,26 +231,6 @@ export default function ChallengesScreen() {
               icon={<Play size={18} color={COLORS.white} />}
             />
           )}
-          {__DEV__ && !canClaim && (
-            <PrimaryButton
-              title={
-                workoutStep < activeChallenge.steps.length - 1
-                  ? '[DEV] Skip to Next Exercise →'
-                  : '[DEV] Finish Workout →'
-              }
-              variant="ghost"
-              onPress={() => {
-                if (workoutStep < activeChallenge.steps.length - 1) {
-                  const nextStep = workoutStep + 1;
-                  setWorkoutStep(nextStep);
-                  setSecondsLeft(activeChallenge.steps[nextStep].durationSec);
-                } else {
-                  setTimerRunning(false);
-                  setSecondsLeft(0);
-                }
-              }}
-            />
-          )}
         </View>
       )}
 
@@ -294,16 +274,6 @@ export default function ChallengesScreen() {
               onPress={() => setTimerRunning(!timerRunning)}
             />
           )}
-          {__DEV__ && !canClaim && (
-            <PrimaryButton
-              title="[DEV] Skip Focus Timer →"
-              variant="ghost"
-              onPress={() => {
-                setTimerRunning(false);
-                setSecondsLeft(0);
-              }}
-            />
-          )}
         </View>
       )}
 
@@ -333,18 +303,6 @@ export default function ChallengesScreen() {
             <PrimaryButton
               title={timerRunning ? 'Pause Breathing' : 'Begin Guided Breathing'}
               onPress={() => setTimerRunning(!timerRunning)}
-            />
-          )}
-          {__DEV__ && !canClaim && (
-            <PrimaryButton
-              title="[DEV] Skip Breathing →"
-              variant="ghost"
-              onPress={() => {
-                setTimerRunning(false);
-                setBreathCycle(activeChallenge.cycles);
-                setBreathPhase('Exhale');
-                setSecondsLeft(0);
-              }}
             />
           )}
         </View>

@@ -1,5 +1,5 @@
 export const APP_CONFIG = {
-  appName: '1% Better',
+  appName: 'RiseUpBuddy',
   tagline: 'Learn something new. Grow a little every day.',
   mascotName: 'Buddy',
   dailyGoalActivities: 3,

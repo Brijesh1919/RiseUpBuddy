@@ -21,7 +21,7 @@ export default function ProfileScreen({ navigation }) {
   const handleShare = async () => {
     try {
       await Share.share({
-        message: `Growing 1% better every day with Buddy! Level ${levelInfo.level} • ${levelInfo.totalXp} XP • ${progress.streak}-day streak!`,
+        message: `Growing every day on RiseUpBuddy! Level ${levelInfo.level} • ${levelInfo.totalXp} XP • ${progress.streak}-day streak!`,
       });
     } catch {
       // Ignore cancel

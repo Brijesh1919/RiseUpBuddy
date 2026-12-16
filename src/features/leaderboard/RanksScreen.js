@@ -61,7 +61,7 @@ export default function RanksScreen() {
   const handleShareRank = async () => {
     try {
       await Share.share({
-        message: `I'm Level ${myLevel} with ${progress.totalXp} XP and a ${progress.streak}-day streak on 1% Better with Buddy!`,
+        message: `I'm Level ${myLevel} with ${progress.totalXp} XP and a ${progress.streak}-day streak on RiseUpBuddy!`,
       });
     } catch {
       // Ignore user cancel

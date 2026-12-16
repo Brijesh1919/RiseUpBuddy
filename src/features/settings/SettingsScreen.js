@@ -91,11 +91,11 @@ export default function SettingsScreen() {
 
       <View style={styles.actions}>
         <PrimaryButton
-          title="Help & About 1% Better"
+          title="Help & About RiseUpBuddy"
           variant="secondary"
           onPress={() =>
             Alert.alert(
-              '1% Better',
+              'RiseUpBuddy',
               'Learn something new. Grow a little every day.\nBuddy is here to make daily self-improvement joyful, calm, and rewarding.'
             )
           }

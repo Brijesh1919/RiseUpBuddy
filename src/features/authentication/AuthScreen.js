@@ -100,7 +100,7 @@ export default function AuthScreen() {
     }
     // Local demo mode when Supabase env vars are not yet configured
     await signIn({
-      email: `${provider}.learner@onepercentbetter.app`,
+      email: `${provider}.learner@riseupbuddy.app`,
       name: 'Alex',
     });
   };
@@ -118,7 +118,9 @@ export default function AuthScreen() {
               : 'Hi! I’m Buddy. Ready to grow 1% better together?'
           }
         />
-        <Text style={styles.brand}>1% Better</Text>
+        <Text style={styles.brand}>
+          RiseUp<Text style={styles.brandAccent}>Buddy</Text>
+        </Text>
         <Text style={styles.tagline}>Learn something new. Grow a little every day.</Text>
       </View>
 
@@ -211,7 +213,7 @@ export default function AuthScreen() {
         <PrimaryButton
           title="Quick Guest Start"
           variant="ghost"
-          onPress={() => signIn({ email: 'guest@onepercentbetter.app', name: 'Alex' })}
+          onPress={() => signIn({ email: 'guest@riseupbuddy.app', name: 'Alex' })}
           style={styles.guestBtn}
         />
 
@@ -221,7 +223,7 @@ export default function AuthScreen() {
         >
           <Text style={styles.switchText}>
             {mode === 'signin'
-              ? 'New to 1% Better? Create an account'
+              ? 'New to RiseUpBuddy? Create an account'
               : 'Already have an account? Sign in'}
           </Text>
         </Pressable>
@@ -237,9 +239,16 @@ const styles = StyleSheet.create({
     marginBottom: SPACING.xxl,
   },
   brand: {
-    ...TYPOGRAPHY.h1,
-    color: COLORS.darkGreen,
+    fontSize: 32,
+    lineHeight: 38,
+    fontWeight: '900',
+    fontFamily: Platform.select({ ios: 'AvenirNext-Heavy', android: 'sans-serif-black' }),
+    letterSpacing: -0.6,
+    color: COLORS.primaryText,
     marginTop: SPACING.sm,
+  },
+  brandAccent: {
+    color: COLORS.darkGreen,
   },
   tagline: {
     ...TYPOGRAPHY.body,

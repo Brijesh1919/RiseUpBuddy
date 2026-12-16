@@ -1,4 +1,4 @@
-# 1% Better
+# RiseUpBuddy
 
 **Learn something new. Grow a little every day.**
 
