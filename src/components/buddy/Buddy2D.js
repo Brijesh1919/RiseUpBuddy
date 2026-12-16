@@ -675,17 +675,17 @@ export default function Buddy2D({
               <Ellipse cx="18" cy="182" rx="13" ry="8" fill={FUR_CREAM} stroke={FUR_OUTLINE} strokeWidth="2.2" />
             </Svg>
 
-            {/* Far-side stretching front arm (behind torso/chest for 3/4 depth) */}
+            {/* Far-side stretching front arm (half-visible behind near arm & chest) */}
             <Animated.View style={[StyleSheet.absoluteFill, pushupArmStyle]}>
               <Svg width={pixelSize * 1.18} height={pixelSize} viewBox="0 0 260 220">
-                <Path d="M168 136 L172 178" stroke={FUR_OUTLINE} strokeWidth="20" strokeLinecap="round" />
-                <Path d="M168 136 L172 178" stroke={FUR_DARK} strokeWidth="15" strokeLinecap="round" />
+                <Path d="M159 138 L163 173" stroke={FUR_OUTLINE} strokeWidth="20" strokeLinecap="round" />
+                <Path d="M159 138 L163 173" stroke={FUR_DARK} strokeWidth="15" strokeLinecap="round" />
               </Svg>
             </Animated.View>
 
             {/* Far-side planted front paw (on top of far arm bottom, behind torso) */}
             <Svg width={pixelSize * 1.18} height={pixelSize} viewBox="0 0 260 220" style={StyleSheet.absoluteFill}>
-              <Ellipse cx="174" cy="180" rx="12" ry="7" fill={FUR_CREAM_SHADE} stroke={FUR_OUTLINE} strokeWidth="2.2" />
+              <Ellipse cx="165" cy="180" rx="12" ry="7.5" fill={FUR_CREAM_SHADE} stroke={FUR_OUTLINE} strokeWidth="2.2" />
             </Svg>
 
             {/* Animated Layer: Torso & head pivot up/down around hip anchor */}
@@ -754,354 +754,354 @@ export default function Buddy2D({
             {/* Near-side stretching front arm (in front of torso, seamless shoulder cap) */}
             <Animated.View style={[StyleSheet.absoluteFill, pushupArmStyle]}>
               <Svg width={pixelSize * 1.18} height={pixelSize} viewBox="0 0 260 220">
-                <Path d="M148 140 L154 182" stroke={FUR_OUTLINE} strokeWidth="22" strokeLinecap="round" />
-                <Path d="M148 140 L154 182" stroke={FUR_MAIN} strokeWidth="17" strokeLinecap="round" />
+                <Path d="M148 140 L154 176" stroke={FUR_OUTLINE} strokeWidth="22" strokeLinecap="round" />
+                <Path d="M148 140 L154 176" stroke={FUR_MAIN} strokeWidth="17" strokeLinecap="round" />
                 <Circle cx="148" cy="140" r="8.5" fill={FUR_MAIN} />
               </Svg>
             </Animated.View>
 
             {/* Near-side planted front paw (cleanly on top of near arm bottom) */}
             <Svg width={pixelSize * 1.18} height={pixelSize} viewBox="0 0 260 220" style={StyleSheet.absoluteFill}>
-              <Ellipse cx="156" cy="184" rx="14" ry="8" fill={FUR_CREAM} stroke={FUR_OUTLINE} strokeWidth="2.2" />
+              <Ellipse cx="156" cy="185" rx="14" ry="8.5" fill={FUR_CREAM} stroke={FUR_OUTLINE} strokeWidth="2.2" />
             </Svg>
           </View>
         ) : (
           <Animated.View style={[StyleSheet.absoluteFill, bodyAnimStyle]}>
-          {/* Layer 1: Fluffy Curled Puppy Tail (inspired by Image 1) */}
-          <Animated.View style={[StyleSheet.absoluteFill, tailAnimStyle]}>
-            <Svg width={pixelSize} height={pixelSize} viewBox="0 0 220 250">
-              <Path
-                d="M148 184 C186 184 206 154 192 128 C180 110 156 120 162 142 C166 156 156 168 144 170 Z"
-                fill={FUR_MAIN}
-                stroke={FUR_OUTLINE}
-                strokeWidth="2.5"
-              />
-              <Path
-                d="M192 128 C184 116 168 118 164 132 C172 136 182 142 186 152 C194 146 196 136 192 128 Z"
-                fill={FUR_CREAM}
-              />
-            </Svg>
-          </Animated.View>
-
-          {/* Layer 2: Longer Articulated Legs & Feet */}
-          <Animated.View style={[StyleSheet.absoluteFill, leftLegAnimStyle]}>
-            <Svg width={pixelSize} height={pixelSize} viewBox="0 0 220 250">
-              {isSitting ? (
-                <G>
-                  <Path d="M86 186 Q62 194 70 212 L88 210 Q84 196 96 190 Z" fill={FUR_MAIN} stroke={FUR_OUTLINE} strokeWidth="2.3" />
-                  <Ellipse cx="74" cy="214" rx="21" ry="11.5" fill={FUR_CREAM} stroke={FUR_OUTLINE} strokeWidth="2.4" transform="rotate(-16 74 214)" />
-                  <Ellipse cx="68" cy="214" rx="5" ry="3.8" fill={PAW_PAD} />
-                </G>
-              ) : isSquats ? (
-                <G>
-                  <Path d="M74 184 Q54 202 64 222 L84 222 Q78 204 92 188 Z" fill={FUR_MAIN} stroke={FUR_OUTLINE} strokeWidth="2.3" />
-                  <Ellipse cx="72" cy="226" rx="20" ry="11" fill={FUR_CREAM} stroke={FUR_OUTLINE} strokeWidth="2.4" />
-                </G>
-              ) : (
-                <G>
-                  <Path d="M74 184 Q72 206 74 224 L94 224 Q96 204 96 184 Z" fill={FUR_MAIN} stroke={FUR_OUTLINE} strokeWidth="2.3" />
-                  <Ellipse cx="82" cy="227" rx="20" ry="11" fill={FUR_CREAM} stroke={FUR_OUTLINE} strokeWidth="2.4" />
-                  <Path d="M74 222 L74 232 M82 222 L82 232" stroke={FUR_CREAM_SHADE} strokeWidth="2" strokeLinecap="round" />
-                </G>
-              )}
-            </Svg>
-          </Animated.View>
-
-          <Animated.View style={[StyleSheet.absoluteFill, rightLegAnimStyle]}>
-            <Svg width={pixelSize} height={pixelSize} viewBox="0 0 220 250">
-              {isSitting ? (
-                <G>
-                  <Path d="M134 186 Q158 194 150 212 L132 210 Q136 196 124 190 Z" fill={FUR_MAIN} stroke={FUR_OUTLINE} strokeWidth="2.3" />
-                  <Ellipse cx="146" cy="214" rx="21" ry="11.5" fill={FUR_CREAM} stroke={FUR_OUTLINE} strokeWidth="2.4" transform="rotate(16 146 214)" />
-                  <Ellipse cx="152" cy="214" rx="5" ry="3.8" fill={PAW_PAD} />
-                </G>
-              ) : isSquats ? (
-                <G>
-                  <Path d="M146 184 Q166 202 156 222 L136 222 Q142 204 128 188 Z" fill={FUR_MAIN} stroke={FUR_OUTLINE} strokeWidth="2.3" />
-                  <Ellipse cx="148" cy="226" rx="20" ry="11" fill={FUR_CREAM} stroke={FUR_OUTLINE} strokeWidth="2.4" />
-                </G>
-              ) : (
-                <G>
-                  <Path d="M124 184 Q124 204 126 224 L146 224 Q148 206 146 184 Z" fill={FUR_MAIN} stroke={FUR_OUTLINE} strokeWidth="2.3" />
-                  <Ellipse cx="138" cy="227" rx="20" ry="11" fill={FUR_CREAM} stroke={FUR_OUTLINE} strokeWidth="2.4" />
-                  <Path d="M138 222 L138 232 M146 222 L146 232" stroke={FUR_CREAM_SHADE} strokeWidth="2" strokeLinecap="round" />
-                </G>
-              )}
-            </Svg>
-          </Animated.View>
-
-          {/* Layer 3: Shaded Torso, Solid Neck, Cream Belly & Red Neckerchief */}
-          <Svg width={pixelSize} height={pixelSize} viewBox="0 0 220 250" style={StyleSheet.absoluteFill}>
-            <Defs>
-              <LinearGradient id="torsoGrad" x1="0" y1="0" x2="0" y2="1">
-                <Stop offset="0" stopColor="#F49A3E" />
-                <Stop offset="1" stopColor="#D6721A" />
-              </LinearGradient>
-              <LinearGradient id="bellyGrad" x1="0" y1="0" x2="0" y2="1">
-                <Stop offset="0" stopColor="#FFF9EC" />
-                <Stop offset="1" stopColor="#F5DEB8" />
-              </LinearGradient>
-            </Defs>
-            {/* Solid Neck so head never floats */}
-            <Rect x="86" y="108" width="48" height="32" rx="14" fill={FUR_MAIN} stroke={FUR_OUTLINE} strokeWidth="2.3" />
-            <Path
-              d="M70 130 C62 168 68 202 110 202 C152 202 158 168 150 130 Z"
-              fill="url(#torsoGrad)"
-              stroke={FUR_OUTLINE}
-              strokeWidth="2.5"
-            />
-            {/* Seamless hip-joint blends so legs flow naturally from torso */}
-            <Ellipse cx="85" cy="192" rx="11" ry="8" fill="#DE791E" />
-            <Ellipse cx="135" cy="192" rx="11" ry="8" fill="#DE791E" />
-            <Ellipse cx="110" cy="168" rx="26" ry="27" fill="url(#bellyGrad)" />
-
-            {/* Red Neckerchief */}
-            <Path
-              d="M70 124 Q110 144 150 124 Q145 140 110 146 Q75 140 70 124 Z"
-              fill={SCARF_RED}
-              stroke={SCARF_DARK}
-              strokeWidth="2"
-            />
-            <Path d="M101 140 L90 166 L106 164 L110 144 Z" fill={SCARF_RED} stroke={SCARF_DARK} strokeWidth="1.6" />
-            <Path d="M119 140 L130 166 L114 164 L110 144 Z" fill={SCARF_RED} stroke={SCARF_DARK} strokeWidth="1.6" />
-            <Circle cx="110" cy="140" r="8.5" fill={SCARF_RED} stroke={SCARF_DARK} strokeWidth="2" />
-          </Svg>
-
-          {/* Layer 4: Unmistakable Puppy Head & Face (inspired by Image 3 + Image 1) */}
-          <Animated.View style={[StyleSheet.absoluteFill, headAnimStyle]}>
-            {/* Dark Brown Floppy Puppy Ears (Image 3 style — no monkey inner ovals) */}
-            <Animated.View style={[StyleSheet.absoluteFill, earAnimStyle]}>
+            {/* Layer 1: Fluffy Curled Puppy Tail (inspired by Image 1) */}
+            <Animated.View style={[StyleSheet.absoluteFill, tailAnimStyle]}>
               <Svg width={pixelSize} height={pixelSize} viewBox="0 0 220 250">
                 <Path
-                  d="M78 36 C54 22 22 42 26 70 C28 84 46 84 58 66 C64 56 72 46 78 36 Z"
-                  fill={EAR_DARK}
-                  stroke={EAR_OUTLINE}
+                  d="M148 184 C186 184 206 154 192 128 C180 110 156 120 162 142 C166 156 156 168 144 170 Z"
+                  fill={FUR_MAIN}
+                  stroke={FUR_OUTLINE}
                   strokeWidth="2.5"
                 />
                 <Path
-                  d="M142 36 C166 22 198 42 194 70 C192 84 174 84 162 66 C156 56 148 46 142 36 Z"
-                  fill={EAR_DARK}
-                  stroke={EAR_OUTLINE}
-                  strokeWidth="2.5"
+                  d="M192 128 C184 116 168 118 164 132 C172 136 182 142 186 152 C194 146 196 136 192 128 Z"
+                  fill={FUR_CREAM}
                 />
               </Svg>
             </Animated.View>
 
-            <Svg width={pixelSize} height={pixelSize} viewBox="0 0 220 250" style={StyleSheet.absoluteFill}>
-              <Defs>
-                <LinearGradient id="headGrad" x1="0" y1="0" x2="0" y2="1">
-                  <Stop offset="0" stopColor="#F29638" />
-                  <Stop offset="1" stopColor="#DC781C" />
-                </LinearGradient>
-              </Defs>
-              {/* Pear-shaped puppy head: gently tapered forehead, fuller lower cheeks */}
-              <Path
-                d="M54 90 C54 48 78 30 110 30 C142 30 166 48 166 90 C166 122 142 134 110 134 C78 134 54 122 54 90 Z"
-                fill="url(#headGrad)"
-                stroke={FUR_OUTLINE}
-                strokeWidth="2.5"
-              />
-              {/* Top puppy fur tuft */}
-              <Path d="M103 31 Q109 20 114 30 Q119 22 121 32" fill={FUR_MAIN} stroke={FUR_OUTLINE} strokeWidth="2" strokeLinecap="round" />
-
-              {/* Warm Darker Eye Patches (instead of cream monkey circles!) */}
-              <Ellipse cx="82" cy="74" rx="20" ry="22" fill={EYE_PATCH} opacity="0.55" />
-              <Ellipse cx="138" cy="74" rx="20" ry="22" fill={EYE_PATCH} opacity="0.55" />
-
-              {/* Eyebrow Spots */}
-              <Ellipse
-                cx="82"
-                cy={isThinking ? '47' : '50'}
-                rx="8.5"
-                ry="4.5"
-                fill={FUR_CREAM}
-                transform={`rotate(${isThinking ? -16 : -8} 82 50)`}
-              />
-              <Ellipse
-                cx="138"
-                cy={isThinking ? '52' : '50'}
-                rx="8.5"
-                ry="4.5"
-                fill={FUR_CREAM}
-                transform={`rotate(${isThinking ? 4 : 8} 138 50)`}
-              />
-
-              {/* Lower Cream Puppy Muzzle & Chin (Image 3 + Image 1) */}
-              <Path
-                d="M56 96 C64 88 80 94 92 84 C100 78 120 78 128 84 C140 94 156 88 164 96 C162 122 140 133 110 133 C80 133 58 122 56 96 Z"
-                fill={FUR_CREAM}
-              />
-              {/* Soft muzzle center highlight */}
-              <Ellipse cx="110" cy="104" rx="26" ry="20" fill="#FFFBF2" opacity="0.7" />
-
-              {/* Rosy Cheek Blushes */}
-              <Ellipse cx="68" cy="103" rx="7.5" ry="4" fill={BLUSH_PINK} opacity="0.5" />
-              <Ellipse cx="152" cy="103" rx="7.5" ry="4" fill={BLUSH_PINK} opacity="0.5" />
-
-              {/* Puppy Nose + Philtrum */}
-              <Path
-                d="M98 88 Q110 83 122 88 Q123 97 110 101 Q97 97 98 88 Z"
-                fill={NOSE_BLACK}
-              />
-              <Ellipse cx="105" cy="89" rx="3.5" ry="1.8" fill="#FFFFFF" opacity="0.5" />
-              <Path d="M110 101 L110 107" stroke={EYE_DARK} strokeWidth="2.4" strokeLinecap="round" />
-
-              {/* Puppy Mouth (:3 smile, open excited smile, or curious thinking line) */}
-              {isClosedEyes ? (
-                <Path d="M97 109 Q110 116 123 109" stroke={EYE_DARK} strokeWidth="2.8" strokeLinecap="round" fill="none" />
-              ) : isThinking ? (
-                <Path d="M103 110 Q111 113 120 107" stroke={EYE_DARK} strokeWidth="2.8" strokeLinecap="round" fill="none" />
-              ) : isExcited || animation === 'welcome' ? (
-                <G>
-                  <Path
-                    d="M94 106 Q110 124 126 106 Q110 110 94 106 Z"
-                    fill="#6E2323"
-                    stroke={EYE_DARK}
-                    strokeWidth="2.2"
-                  />
-                  <Ellipse cx="110" cy="115" rx="8" ry="5" fill={TONGUE_PINK} />
-                </G>
-              ) : (
-                <Path
-                  d="M96 107 Q103 115 110 107 Q117 115 124 107"
-                  stroke={EYE_DARK}
-                  strokeWidth="2.8"
-                  strokeLinecap="round"
-                  fill="none"
-                />
-              )}
-
-              {isTeaching && (
-                <G>
-                  <Circle cx="82" cy="75" r="19" stroke="#24120B" strokeWidth="3" fill="rgba(255,255,255,0.16)" />
-                  <Circle cx="138" cy="75" r="19" stroke="#24120B" strokeWidth="3" fill="rgba(255,255,255,0.16)" />
-                  <Path d="M101 75 L119 75" stroke="#24120B" strokeWidth="3" />
-                </G>
-              )}
-            </Svg>
-
-            <Animated.View style={[StyleSheet.absoluteFill, eyeBlinkStyle]}>
+            {/* Layer 2: Longer Articulated Legs & Feet */}
+            <Animated.View style={[StyleSheet.absoluteFill, leftLegAnimStyle]}>
               <Svg width={pixelSize} height={pixelSize} viewBox="0 0 220 250">
-                {isClosedEyes ? (
+                {isSitting ? (
                   <G>
-                    <Path d="M69 76 Q82 85 95 76" stroke={EYE_DARK} strokeWidth="3.4" strokeLinecap="round" fill="none" />
-                    <Path d="M125 76 Q138 85 151 76" stroke={EYE_DARK} strokeWidth="3.4" strokeLinecap="round" fill="none" />
+                    <Path d="M86 186 Q62 194 70 212 L88 210 Q84 196 96 190 Z" fill={FUR_MAIN} stroke={FUR_OUTLINE} strokeWidth="2.3" />
+                    <Ellipse cx="74" cy="214" rx="21" ry="11.5" fill={FUR_CREAM} stroke={FUR_OUTLINE} strokeWidth="2.4" transform="rotate(-16 74 214)" />
+                    <Ellipse cx="68" cy="214" rx="5" ry="3.8" fill={PAW_PAD} />
+                  </G>
+                ) : isSquats ? (
+                  <G>
+                    <Path d="M74 184 Q54 202 64 222 L84 222 Q78 204 92 188 Z" fill={FUR_MAIN} stroke={FUR_OUTLINE} strokeWidth="2.3" />
+                    <Ellipse cx="72" cy="226" rx="20" ry="11" fill={FUR_CREAM} stroke={FUR_OUTLINE} strokeWidth="2.4" />
                   </G>
                 ) : (
                   <G>
-                    <Circle cx="82" cy="75" r="13.5" fill={EYE_AMBER} />
-                    <Circle cx="82" cy="74" r="11.2" fill={EYE_DARK} />
-                    <Circle cx="77" cy="69" r="4.2" fill="#FFFFFF" />
-                    <Circle cx="88" cy="79" r="1.9" fill="#FFFFFF" opacity="0.88" />
+                    <Path d="M74 184 Q72 206 74 224 L94 224 Q96 204 96 184 Z" fill={FUR_MAIN} stroke={FUR_OUTLINE} strokeWidth="2.3" />
+                    <Ellipse cx="82" cy="227" rx="20" ry="11" fill={FUR_CREAM} stroke={FUR_OUTLINE} strokeWidth="2.4" />
+                    <Path d="M74 222 L74 232 M82 222 L82 232" stroke={FUR_CREAM_SHADE} strokeWidth="2" strokeLinecap="round" />
+                  </G>
+                )}
+              </Svg>
+            </Animated.View>
 
-                    <Circle cx="138" cy="75" r="13.5" fill={EYE_AMBER} />
-                    <Circle cx="138" cy="74" r="11.2" fill={EYE_DARK} />
-                    <Circle cx="133" cy="69" r="4.2" fill="#FFFFFF" />
-                    <Circle cx="144" cy="79" r="1.9" fill="#FFFFFF" opacity="0.88" />
-                    {isThinking && (
-                      <Path
-                        d="M68 68 Q82 74 96 68 L96 58 L68 58 Z"
-                        fill="#E6882C"
-                      />
-                    )}
-                    {isThinking && (
-                      <Path
-                        d="M69 68 Q82 74 95 68"
-                        stroke={EYE_DARK}
-                        strokeWidth="2.6"
-                        strokeLinecap="round"
-                        fill="none"
-                      />
-                    )}
+            <Animated.View style={[StyleSheet.absoluteFill, rightLegAnimStyle]}>
+              <Svg width={pixelSize} height={pixelSize} viewBox="0 0 220 250">
+                {isSitting ? (
+                  <G>
+                    <Path d="M134 186 Q158 194 150 212 L132 210 Q136 196 124 190 Z" fill={FUR_MAIN} stroke={FUR_OUTLINE} strokeWidth="2.3" />
+                    <Ellipse cx="146" cy="214" rx="21" ry="11.5" fill={FUR_CREAM} stroke={FUR_OUTLINE} strokeWidth="2.4" transform="rotate(16 146 214)" />
+                    <Ellipse cx="152" cy="214" rx="5" ry="3.8" fill={PAW_PAD} />
+                  </G>
+                ) : isSquats ? (
+                  <G>
+                    <Path d="M146 184 Q166 202 156 222 L136 222 Q142 204 128 188 Z" fill={FUR_MAIN} stroke={FUR_OUTLINE} strokeWidth="2.3" />
+                    <Ellipse cx="148" cy="226" rx="20" ry="11" fill={FUR_CREAM} stroke={FUR_OUTLINE} strokeWidth="2.4" />
+                  </G>
+                ) : (
+                  <G>
+                    <Path d="M124 184 Q124 204 126 224 L146 224 Q148 206 146 184 Z" fill={FUR_MAIN} stroke={FUR_OUTLINE} strokeWidth="2.3" />
+                    <Ellipse cx="138" cy="227" rx="20" ry="11" fill={FUR_CREAM} stroke={FUR_OUTLINE} strokeWidth="2.4" />
+                    <Path d="M138 222 L138 232 M146 222 L146 232" stroke={FUR_CREAM_SHADE} strokeWidth="2" strokeLinecap="round" />
+                  </G>
+                )}
+              </Svg>
+            </Animated.View>
+
+            {/* Layer 3: Shaded Torso, Solid Neck, Cream Belly & Red Neckerchief */}
+            <Svg width={pixelSize} height={pixelSize} viewBox="0 0 220 250" style={StyleSheet.absoluteFill}>
+              <Defs>
+                <LinearGradient id="torsoGrad" x1="0" y1="0" x2="0" y2="1">
+                  <Stop offset="0" stopColor="#F49A3E" />
+                  <Stop offset="1" stopColor="#D6721A" />
+                </LinearGradient>
+                <LinearGradient id="bellyGrad" x1="0" y1="0" x2="0" y2="1">
+                  <Stop offset="0" stopColor="#FFF9EC" />
+                  <Stop offset="1" stopColor="#F5DEB8" />
+                </LinearGradient>
+              </Defs>
+              {/* Solid Neck so head never floats */}
+              <Rect x="86" y="108" width="48" height="32" rx="14" fill={FUR_MAIN} stroke={FUR_OUTLINE} strokeWidth="2.3" />
+              <Path
+                d="M70 130 C62 168 68 202 110 202 C152 202 158 168 150 130 Z"
+                fill="url(#torsoGrad)"
+                stroke={FUR_OUTLINE}
+                strokeWidth="2.5"
+              />
+              {/* Seamless hip-joint blends so legs flow naturally from torso */}
+              <Ellipse cx="85" cy="192" rx="11" ry="8" fill="#DE791E" />
+              <Ellipse cx="135" cy="192" rx="11" ry="8" fill="#DE791E" />
+              <Ellipse cx="110" cy="168" rx="26" ry="27" fill="url(#bellyGrad)" />
+
+              {/* Red Neckerchief */}
+              <Path
+                d="M70 124 Q110 144 150 124 Q145 140 110 146 Q75 140 70 124 Z"
+                fill={SCARF_RED}
+                stroke={SCARF_DARK}
+                strokeWidth="2"
+              />
+              <Path d="M101 140 L90 166 L106 164 L110 144 Z" fill={SCARF_RED} stroke={SCARF_DARK} strokeWidth="1.6" />
+              <Path d="M119 140 L130 166 L114 164 L110 144 Z" fill={SCARF_RED} stroke={SCARF_DARK} strokeWidth="1.6" />
+              <Circle cx="110" cy="140" r="8.5" fill={SCARF_RED} stroke={SCARF_DARK} strokeWidth="2" />
+            </Svg>
+
+            {/* Layer 4: Unmistakable Puppy Head & Face (inspired by Image 3 + Image 1) */}
+            <Animated.View style={[StyleSheet.absoluteFill, headAnimStyle]}>
+              {/* Dark Brown Floppy Puppy Ears (Image 3 style — no monkey inner ovals) */}
+              <Animated.View style={[StyleSheet.absoluteFill, earAnimStyle]}>
+                <Svg width={pixelSize} height={pixelSize} viewBox="0 0 220 250">
+                  <Path
+                    d="M78 36 C54 22 22 42 26 70 C28 84 46 84 58 66 C64 56 72 46 78 36 Z"
+                    fill={EAR_DARK}
+                    stroke={EAR_OUTLINE}
+                    strokeWidth="2.5"
+                  />
+                  <Path
+                    d="M142 36 C166 22 198 42 194 70 C192 84 174 84 162 66 C156 56 148 46 142 36 Z"
+                    fill={EAR_DARK}
+                    stroke={EAR_OUTLINE}
+                    strokeWidth="2.5"
+                  />
+                </Svg>
+              </Animated.View>
+
+              <Svg width={pixelSize} height={pixelSize} viewBox="0 0 220 250" style={StyleSheet.absoluteFill}>
+                <Defs>
+                  <LinearGradient id="headGrad" x1="0" y1="0" x2="0" y2="1">
+                    <Stop offset="0" stopColor="#F29638" />
+                    <Stop offset="1" stopColor="#DC781C" />
+                  </LinearGradient>
+                </Defs>
+                {/* Pear-shaped puppy head: gently tapered forehead, fuller lower cheeks */}
+                <Path
+                  d="M54 90 C54 48 78 30 110 30 C142 30 166 48 166 90 C166 122 142 134 110 134 C78 134 54 122 54 90 Z"
+                  fill="url(#headGrad)"
+                  stroke={FUR_OUTLINE}
+                  strokeWidth="2.5"
+                />
+                {/* Top puppy fur tuft */}
+                <Path d="M103 31 Q109 20 114 30 Q119 22 121 32" fill={FUR_MAIN} stroke={FUR_OUTLINE} strokeWidth="2" strokeLinecap="round" />
+
+                {/* Warm Darker Eye Patches (instead of cream monkey circles!) */}
+                <Ellipse cx="82" cy="74" rx="20" ry="22" fill={EYE_PATCH} opacity="0.55" />
+                <Ellipse cx="138" cy="74" rx="20" ry="22" fill={EYE_PATCH} opacity="0.55" />
+
+                {/* Eyebrow Spots */}
+                <Ellipse
+                  cx="82"
+                  cy={isThinking ? '47' : '50'}
+                  rx="8.5"
+                  ry="4.5"
+                  fill={FUR_CREAM}
+                  transform={`rotate(${isThinking ? -16 : -8} 82 50)`}
+                />
+                <Ellipse
+                  cx="138"
+                  cy={isThinking ? '52' : '50'}
+                  rx="8.5"
+                  ry="4.5"
+                  fill={FUR_CREAM}
+                  transform={`rotate(${isThinking ? 4 : 8} 138 50)`}
+                />
+
+                {/* Lower Cream Puppy Muzzle & Chin (Image 3 + Image 1) */}
+                <Path
+                  d="M56 96 C64 88 80 94 92 84 C100 78 120 78 128 84 C140 94 156 88 164 96 C162 122 140 133 110 133 C80 133 58 122 56 96 Z"
+                  fill={FUR_CREAM}
+                />
+                {/* Soft muzzle center highlight */}
+                <Ellipse cx="110" cy="104" rx="26" ry="20" fill="#FFFBF2" opacity="0.7" />
+
+                {/* Rosy Cheek Blushes */}
+                <Ellipse cx="68" cy="103" rx="7.5" ry="4" fill={BLUSH_PINK} opacity="0.5" />
+                <Ellipse cx="152" cy="103" rx="7.5" ry="4" fill={BLUSH_PINK} opacity="0.5" />
+
+                {/* Puppy Nose + Philtrum */}
+                <Path
+                  d="M98 88 Q110 83 122 88 Q123 97 110 101 Q97 97 98 88 Z"
+                  fill={NOSE_BLACK}
+                />
+                <Ellipse cx="105" cy="89" rx="3.5" ry="1.8" fill="#FFFFFF" opacity="0.5" />
+                <Path d="M110 101 L110 107" stroke={EYE_DARK} strokeWidth="2.4" strokeLinecap="round" />
+
+                {/* Puppy Mouth (:3 smile, open excited smile, or curious thinking line) */}
+                {isClosedEyes ? (
+                  <Path d="M97 109 Q110 116 123 109" stroke={EYE_DARK} strokeWidth="2.8" strokeLinecap="round" fill="none" />
+                ) : isThinking ? (
+                  <Path d="M103 110 Q111 113 120 107" stroke={EYE_DARK} strokeWidth="2.8" strokeLinecap="round" fill="none" />
+                ) : isExcited || animation === 'welcome' ? (
+                  <G>
+                    <Path
+                      d="M94 106 Q110 124 126 106 Q110 110 94 106 Z"
+                      fill="#6E2323"
+                      stroke={EYE_DARK}
+                      strokeWidth="2.2"
+                    />
+                    <Ellipse cx="110" cy="115" rx="8" ry="5" fill={TONGUE_PINK} />
+                  </G>
+                ) : (
+                  <Path
+                    d="M96 107 Q103 115 110 107 Q117 115 124 107"
+                    stroke={EYE_DARK}
+                    strokeWidth="2.8"
+                    strokeLinecap="round"
+                    fill="none"
+                  />
+                )}
+
+                {isTeaching && (
+                  <G>
+                    <Circle cx="82" cy="75" r="19" stroke="#24120B" strokeWidth="3" fill="rgba(255,255,255,0.16)" />
+                    <Circle cx="138" cy="75" r="19" stroke="#24120B" strokeWidth="3" fill="rgba(255,255,255,0.16)" />
+                    <Path d="M101 75 L119 75" stroke="#24120B" strokeWidth="3" />
+                  </G>
+                )}
+              </Svg>
+
+              <Animated.View style={[StyleSheet.absoluteFill, eyeBlinkStyle]}>
+                <Svg width={pixelSize} height={pixelSize} viewBox="0 0 220 250">
+                  {isClosedEyes ? (
+                    <G>
+                      <Path d="M69 76 Q82 85 95 76" stroke={EYE_DARK} strokeWidth="3.4" strokeLinecap="round" fill="none" />
+                      <Path d="M125 76 Q138 85 151 76" stroke={EYE_DARK} strokeWidth="3.4" strokeLinecap="round" fill="none" />
+                    </G>
+                  ) : (
+                    <G>
+                      <Circle cx="82" cy="75" r="13.5" fill={EYE_AMBER} />
+                      <Circle cx="82" cy="74" r="11.2" fill={EYE_DARK} />
+                      <Circle cx="77" cy="69" r="4.2" fill="#FFFFFF" />
+                      <Circle cx="88" cy="79" r="1.9" fill="#FFFFFF" opacity="0.88" />
+
+                      <Circle cx="138" cy="75" r="13.5" fill={EYE_AMBER} />
+                      <Circle cx="138" cy="74" r="11.2" fill={EYE_DARK} />
+                      <Circle cx="133" cy="69" r="4.2" fill="#FFFFFF" />
+                      <Circle cx="144" cy="79" r="1.9" fill="#FFFFFF" opacity="0.88" />
+                      {isThinking && (
+                        <Path
+                          d="M68 68 Q82 74 96 68 L96 58 L68 58 Z"
+                          fill="#E6882C"
+                        />
+                      )}
+                      {isThinking && (
+                        <Path
+                          d="M69 68 Q82 74 95 68"
+                          stroke={EYE_DARK}
+                          strokeWidth="2.6"
+                          strokeLinecap="round"
+                          fill="none"
+                        />
+                      )}
+                    </G>
+                  )}
+                </Svg>
+              </Animated.View>
+            </Animated.View>
+
+            {/* Layer 5: Left Arm (outlined + matching paw pads + clear of tail) */}
+            <Animated.View style={[StyleSheet.absoluteFill, leftPawAnimStyle]}>
+              <Svg width={pixelSize} height={pixelSize} viewBox="0 0 220 250">
+                {isExcited ? (
+                  <G>
+                    <Path d="M150 140 Q186 112 188 82" stroke={FUR_OUTLINE} strokeWidth="23.5" strokeLinecap="round" fill="none" />
+                    <Path d="M150 140 Q186 112 188 82" stroke={FUR_MAIN} strokeWidth="18.5" strokeLinecap="round" fill="none" />
+                    <Circle cx="148" cy="140" r="10.5" fill={FUR_MAIN} />
+                    <Circle cx="188" cy="78" r="12.5" fill={FUR_CREAM} stroke={FUR_OUTLINE} strokeWidth="2.2" />
+                    <Ellipse cx="188" cy="81" rx="4.6" ry="3.6" fill={PAW_PAD} />
+                    <Circle cx="182" cy="74" r="2" fill={PAW_PAD} />
+                    <Circle cx="188" cy="72" r="2" fill={PAW_PAD} />
+                    <Circle cx="194" cy="74" r="2" fill={PAW_PAD} />
+                  </G>
+                ) : isSitting ? (
+                  <G>
+                    <Path d="M146 144 Q158 166 136 178" stroke={FUR_OUTLINE} strokeWidth="22.5" strokeLinecap="round" fill="none" />
+                    <Path d="M146 144 Q158 166 136 178" stroke={FUR_MAIN} strokeWidth="17.5" strokeLinecap="round" fill="none" />
+                    <Circle cx="144" cy="144" r="10.5" fill={FUR_MAIN} />
+                    <Circle cx="134" cy="178" r="11" fill={FUR_CREAM} stroke={FUR_OUTLINE} strokeWidth="2.2" />
+                  </G>
+                ) : isTeaching ? (
+                  <G>
+                    <Path d="M146 144 Q166 152 154 170" stroke={FUR_OUTLINE} strokeWidth="22.5" strokeLinecap="round" fill="none" />
+                    <Path d="M146 144 Q166 152 154 170" stroke={FUR_MAIN} strokeWidth="17.5" strokeLinecap="round" fill="none" />
+                    <Circle cx="144" cy="144" r="10.5" fill={FUR_MAIN} />
+                    <Rect x="136" y="156" width="28" height="20" rx="4" fill="#3B82F6" stroke="#1D4ED8" strokeWidth="1.8" />
+                    <Rect x="140" y="159" width="20" height="14" rx="2" fill="#FFFFFF" />
+                  </G>
+                ) : (
+                  <G>
+                    <Path d="M146 142 Q160 158 144 172" stroke={FUR_OUTLINE} strokeWidth="22.5" strokeLinecap="round" fill="none" />
+                    <Path d="M146 142 Q160 158 144 172" stroke={FUR_MAIN} strokeWidth="17.5" strokeLinecap="round" fill="none" />
+                    <Circle cx="144" cy="142" r="10.5" fill={FUR_MAIN} />
+                    <Circle cx="142" cy="172" r="11" fill={FUR_CREAM} stroke={FUR_OUTLINE} strokeWidth="2.2" />
+                  </G>
+                )}
+              </Svg>
+            </Animated.View>
+
+            {/* Layer 6: Right Arm / Paw (outlined + matching paw pads) */}
+            <Animated.View style={[StyleSheet.absoluteFill, rightPawAnimStyle]}>
+              <Svg width={pixelSize} height={pixelSize} viewBox="0 0 220 250">
+                {isThinking ? (
+                  <G>
+                    <Path d="M74 144 Q52 134 86 122" stroke={FUR_OUTLINE} strokeWidth="22.5" strokeLinecap="round" fill="none" />
+                    <Path d="M74 144 Q52 134 86 122" stroke={FUR_MAIN} strokeWidth="17.5" strokeLinecap="round" fill="none" />
+                    <Circle cx="76" cy="144" r="10.5" fill={FUR_MAIN} />
+                    <Circle cx="90" cy="120" r="11.5" fill={FUR_CREAM} stroke={FUR_OUTLINE} strokeWidth="2.2" />
+                  </G>
+                ) : isSitting ? (
+                  <G>
+                    <Path d="M74 144 Q62 166 84 178" stroke={FUR_OUTLINE} strokeWidth="22.5" strokeLinecap="round" fill="none" />
+                    <Path d="M74 144 Q62 166 84 178" stroke={FUR_MAIN} strokeWidth="17.5" strokeLinecap="round" fill="none" />
+                    <Circle cx="76" cy="144" r="10.5" fill={FUR_MAIN} />
+                    <Circle cx="86" cy="178" r="11" fill={FUR_CREAM} stroke={FUR_OUTLINE} strokeWidth="2.2" />
+                  </G>
+                ) : isExcited ? (
+                  <G>
+                    <Path d="M70 140 Q34 112 32 82" stroke={FUR_OUTLINE} strokeWidth="23.5" strokeLinecap="round" fill="none" />
+                    <Path d="M70 140 Q34 112 32 82" stroke={FUR_MAIN} strokeWidth="18.5" strokeLinecap="round" fill="none" />
+                    <Circle cx="72" cy="140" r="10.5" fill={FUR_MAIN} />
+                    <Circle cx="32" cy="78" r="12.5" fill={FUR_CREAM} stroke={FUR_OUTLINE} strokeWidth="2.2" />
+                    <Ellipse cx="32" cy="81" rx="4.6" ry="3.6" fill={PAW_PAD} />
+                    <Circle cx="26" cy="74" r="2" fill={PAW_PAD} />
+                    <Circle cx="32" cy="72" r="2" fill={PAW_PAD} />
+                    <Circle cx="38" cy="74" r="2" fill={PAW_PAD} />
+                  </G>
+                ) : (
+                  <G>
+                    <Path d="M74 142 Q34 124 38 96" stroke={FUR_OUTLINE} strokeWidth="23.5" strokeLinecap="round" fill="none" />
+                    <Path d="M74 142 Q34 124 38 96" stroke={FUR_MAIN} strokeWidth="18.5" strokeLinecap="round" fill="none" />
+                    <Circle cx="76" cy="142" r="10.5" fill={FUR_MAIN} />
+                    <Circle cx="38" cy="92" r="13.5" fill={FUR_CREAM} stroke={FUR_OUTLINE} strokeWidth="2.2" />
+                    <Ellipse cx="38" cy="95" rx="5" ry="4" fill={PAW_PAD} />
+                    <Circle cx="31" cy="88" r="2.2" fill={PAW_PAD} />
+                    <Circle cx="38" cy="86" r="2.2" fill={PAW_PAD} />
+                    <Circle cx="45" cy="88" r="2.2" fill={PAW_PAD} />
                   </G>
                 )}
               </Svg>
             </Animated.View>
           </Animated.View>
-
-          {/* Layer 5: Left Arm (outlined + matching paw pads + clear of tail) */}
-          <Animated.View style={[StyleSheet.absoluteFill, leftPawAnimStyle]}>
-            <Svg width={pixelSize} height={pixelSize} viewBox="0 0 220 250">
-              {isExcited ? (
-                <G>
-                  <Path d="M150 140 Q186 112 188 82" stroke={FUR_OUTLINE} strokeWidth="23.5" strokeLinecap="round" fill="none" />
-                  <Path d="M150 140 Q186 112 188 82" stroke={FUR_MAIN} strokeWidth="18.5" strokeLinecap="round" fill="none" />
-                  <Circle cx="148" cy="140" r="10.5" fill={FUR_MAIN} />
-                  <Circle cx="188" cy="78" r="12.5" fill={FUR_CREAM} stroke={FUR_OUTLINE} strokeWidth="2.2" />
-                  <Ellipse cx="188" cy="81" rx="4.6" ry="3.6" fill={PAW_PAD} />
-                  <Circle cx="182" cy="74" r="2" fill={PAW_PAD} />
-                  <Circle cx="188" cy="72" r="2" fill={PAW_PAD} />
-                  <Circle cx="194" cy="74" r="2" fill={PAW_PAD} />
-                </G>
-              ) : isSitting ? (
-                <G>
-                  <Path d="M146 144 Q158 166 136 178" stroke={FUR_OUTLINE} strokeWidth="22.5" strokeLinecap="round" fill="none" />
-                  <Path d="M146 144 Q158 166 136 178" stroke={FUR_MAIN} strokeWidth="17.5" strokeLinecap="round" fill="none" />
-                  <Circle cx="144" cy="144" r="10.5" fill={FUR_MAIN} />
-                  <Circle cx="134" cy="178" r="11" fill={FUR_CREAM} stroke={FUR_OUTLINE} strokeWidth="2.2" />
-                </G>
-              ) : isTeaching ? (
-                <G>
-                  <Path d="M146 144 Q166 152 154 170" stroke={FUR_OUTLINE} strokeWidth="22.5" strokeLinecap="round" fill="none" />
-                  <Path d="M146 144 Q166 152 154 170" stroke={FUR_MAIN} strokeWidth="17.5" strokeLinecap="round" fill="none" />
-                  <Circle cx="144" cy="144" r="10.5" fill={FUR_MAIN} />
-                  <Rect x="136" y="156" width="28" height="20" rx="4" fill="#3B82F6" stroke="#1D4ED8" strokeWidth="1.8" />
-                  <Rect x="140" y="159" width="20" height="14" rx="2" fill="#FFFFFF" />
-                </G>
-              ) : (
-                <G>
-                  <Path d="M146 142 Q160 158 144 172" stroke={FUR_OUTLINE} strokeWidth="22.5" strokeLinecap="round" fill="none" />
-                  <Path d="M146 142 Q160 158 144 172" stroke={FUR_MAIN} strokeWidth="17.5" strokeLinecap="round" fill="none" />
-                  <Circle cx="144" cy="142" r="10.5" fill={FUR_MAIN} />
-                  <Circle cx="142" cy="172" r="11" fill={FUR_CREAM} stroke={FUR_OUTLINE} strokeWidth="2.2" />
-                </G>
-              )}
-            </Svg>
-          </Animated.View>
-
-          {/* Layer 6: Right Arm / Paw (outlined + matching paw pads) */}
-          <Animated.View style={[StyleSheet.absoluteFill, rightPawAnimStyle]}>
-            <Svg width={pixelSize} height={pixelSize} viewBox="0 0 220 250">
-              {isThinking ? (
-                <G>
-                  <Path d="M74 144 Q52 134 86 122" stroke={FUR_OUTLINE} strokeWidth="22.5" strokeLinecap="round" fill="none" />
-                  <Path d="M74 144 Q52 134 86 122" stroke={FUR_MAIN} strokeWidth="17.5" strokeLinecap="round" fill="none" />
-                  <Circle cx="76" cy="144" r="10.5" fill={FUR_MAIN} />
-                  <Circle cx="90" cy="120" r="11.5" fill={FUR_CREAM} stroke={FUR_OUTLINE} strokeWidth="2.2" />
-                </G>
-              ) : isSitting ? (
-                <G>
-                  <Path d="M74 144 Q62 166 84 178" stroke={FUR_OUTLINE} strokeWidth="22.5" strokeLinecap="round" fill="none" />
-                  <Path d="M74 144 Q62 166 84 178" stroke={FUR_MAIN} strokeWidth="17.5" strokeLinecap="round" fill="none" />
-                  <Circle cx="76" cy="144" r="10.5" fill={FUR_MAIN} />
-                  <Circle cx="86" cy="178" r="11" fill={FUR_CREAM} stroke={FUR_OUTLINE} strokeWidth="2.2" />
-                </G>
-              ) : isExcited ? (
-                <G>
-                  <Path d="M70 140 Q34 112 32 82" stroke={FUR_OUTLINE} strokeWidth="23.5" strokeLinecap="round" fill="none" />
-                  <Path d="M70 140 Q34 112 32 82" stroke={FUR_MAIN} strokeWidth="18.5" strokeLinecap="round" fill="none" />
-                  <Circle cx="72" cy="140" r="10.5" fill={FUR_MAIN} />
-                  <Circle cx="32" cy="78" r="12.5" fill={FUR_CREAM} stroke={FUR_OUTLINE} strokeWidth="2.2" />
-                  <Ellipse cx="32" cy="81" rx="4.6" ry="3.6" fill={PAW_PAD} />
-                  <Circle cx="26" cy="74" r="2" fill={PAW_PAD} />
-                  <Circle cx="32" cy="72" r="2" fill={PAW_PAD} />
-                  <Circle cx="38" cy="74" r="2" fill={PAW_PAD} />
-                </G>
-              ) : (
-                <G>
-                  <Path d="M74 142 Q34 124 38 96" stroke={FUR_OUTLINE} strokeWidth="23.5" strokeLinecap="round" fill="none" />
-                  <Path d="M74 142 Q34 124 38 96" stroke={FUR_MAIN} strokeWidth="18.5" strokeLinecap="round" fill="none" />
-                  <Circle cx="76" cy="142" r="10.5" fill={FUR_MAIN} />
-                  <Circle cx="38" cy="92" r="13.5" fill={FUR_CREAM} stroke={FUR_OUTLINE} strokeWidth="2.2" />
-                  <Ellipse cx="38" cy="95" rx="5" ry="4" fill={PAW_PAD} />
-                  <Circle cx="31" cy="88" r="2.2" fill={PAW_PAD} />
-                  <Circle cx="38" cy="86" r="2.2" fill={PAW_PAD} />
-                  <Circle cx="45" cy="88" r="2.2" fill={PAW_PAD} />
-                </G>
-              )}
-            </Svg>
-          </Animated.View>
-        </Animated.View>
         )}
 
         {isThinking && (
