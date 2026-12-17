@@ -9,10 +9,21 @@ import COLORS from '../../../constants/colors';
 import { BRAIN_QUIZ_SETS } from '../../../constants/learningData';
 import { SPACING } from '../../../constants/spacing';
 import TYPOGRAPHY from '../../../constants/typography';
+import { playSound } from '../../../services/sound/soundEffects';
 import useAppStore from '../../../store/useAppStore';
+import { generateEndlessQuizSet } from '../../../utils/proceduralGenerators';
+import { getLevelInfo, getMissionDisplayXp } from '../../../utils/xpCalculator';
 
 export default function BrainQuizScreen({ navigation }) {
+  const progress = useAppStore((s) => s.progress);
+  const totalXp = progress.totalXp;
   const awardActivityCompletion = useAppStore((s) => s.awardActivityCompletion);
+  const playerLevel = getLevelInfo(totalXp).level;
+  const endlessInfo = getMissionDisplayXp({
+    missionKeys: 'quiz-endless-mix',
+    baseXp: 45,
+    progress,
+  });
 
   const [selectedSet, setSelectedSet] = useState(null);
   const [qIndex, setQIndex] = useState(0);
@@ -45,27 +56,53 @@ export default function BrainQuizScreen({ navigation }) {
         </View>
 
         <View style={styles.setList}>
-          {BRAIN_QUIZ_SETS.map((qSet) => (
-            <PastelCard
-              key={qSet.id}
-              backgroundColor={COLORS.softYellow}
-              borderColor="#F5E1A4"
-              onPress={() => {
-                setSelectedSet(qSet);
-                setQIndex(0);
-                setSelectedOption(null);
-                setCorrectCount(0);
-                setSelectedLeft(null);
-                setMatchedLefts([]);
-              }}
-            >
-              <Text style={styles.catLabel}>{qSet.category.toUpperCase()}</Text>
-              <Text style={styles.setTitle}>{qSet.title}</Text>
-              <Text style={styles.setMeta}>
-                {qSet.questions.length} Questions • +{qSet.xpReward} XP
-              </Text>
-            </PastelCard>
-          ))}
+          <PastelCard
+            backgroundColor={COLORS.softGreen}
+            borderColor={COLORS.primaryGreen}
+            onPress={() => {
+              setSelectedSet(generateEndlessQuizSet(playerLevel));
+              setQIndex(0);
+              setSelectedOption(null);
+              setCorrectCount(0);
+              setSelectedLeft(null);
+              setMatchedLefts([]);
+            }}
+          >
+            <Text style={[styles.catLabel, { color: COLORS.darkGreen }]}>INFINITE PROCEDURAL</Text>
+            <Text style={styles.setTitle}>Endless Brain Mix</Text>
+            <Text style={styles.setMeta}>
+              Fresh math, patterns & vocabulary every run • {endlessInfo.label}
+            </Text>
+          </PastelCard>
+
+          {BRAIN_QUIZ_SETS.map((qSet) => {
+            const setInfo = getMissionDisplayXp({
+              missionKeys: `quiz-${qSet.id}`,
+              baseXp: qSet.xpReward,
+              progress,
+            });
+            return (
+              <PastelCard
+                key={qSet.id}
+                backgroundColor={COLORS.softYellow}
+                borderColor="#F5E1A4"
+                onPress={() => {
+                  setSelectedSet(qSet);
+                  setQIndex(0);
+                  setSelectedOption(null);
+                  setCorrectCount(0);
+                  setSelectedLeft(null);
+                  setMatchedLefts([]);
+                }}
+              >
+                <Text style={styles.catLabel}>{qSet.category.toUpperCase()}</Text>
+                <Text style={styles.setTitle}>{qSet.title}</Text>
+                <Text style={styles.setMeta}>
+                  {qSet.questions.length} Questions • {setInfo.label}
+                </Text>
+              </PastelCard>
+            );
+          })}
         </View>
       </ScreenWrapper>
     );
@@ -83,7 +120,10 @@ export default function BrainQuizScreen({ navigation }) {
     if (selectedOption !== null) return;
     setSelectedOption(opt);
     if (opt === activeQuestion.correctAnswer) {
+      playSound('correct');
       setCorrectCount((c) => c + 1);
+    } else {
+      playSound('wrong');
     }
   };
 
@@ -91,6 +131,7 @@ export default function BrainQuizScreen({ navigation }) {
     if (!selectedLeft) return;
     const pair = activeQuestion.pairs.find((p) => p.left === selectedLeft);
     if (pair && pair.right === rightText) {
+      playSound('correct');
       const nextMatched = [...matchedLefts, selectedLeft];
       setMatchedLefts(nextMatched);
       setSelectedLeft(null);
@@ -98,6 +139,7 @@ export default function BrainQuizScreen({ navigation }) {
         setCorrectCount((c) => c + 1);
       }
     } else {
+      playSound('wrong');
       setSelectedLeft(null);
     }
   };
@@ -110,8 +152,9 @@ export default function BrainQuizScreen({ navigation }) {
       setMatchedLefts([]);
     } else {
       await awardActivityCompletion({
-        missionKey: `quiz-${selectedSet.id}`,
+        missionKey: selectedSet.isProcedural ? 'quiz-endless-mix' : `quiz-${selectedSet.id}`,
         xpAmount: selectedSet.xpReward,
+        practiceBonusXp: selectedSet.practiceBonusXp || 15,
         attribute: 'knowledge',
         attributeBoost: 10,
         title: 'Brain Quiz Complete!',

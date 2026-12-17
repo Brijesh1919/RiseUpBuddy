@@ -19,6 +19,8 @@ const SCENE_THEMES = {
   breathing: { bg: '#FFF8E1', border: '#F5E3A8' },
   focus: { bg: '#F0EBFF', border: '#D7CAFA' },
   profile: { bg: '#EAF7E3', border: '#CBE8BA' },
+  park: { bg: '#FFEAF2', border: '#FBCFE8' },
+  beach: { bg: '#E6F7FF', border: '#BAE6FD' },
 };
 
 function SceneBackdrop({ scene }) {
@@ -177,6 +179,58 @@ function SceneBackdrop({ scene }) {
         {/* Buddy's plush sitting bean-bag */}
         <Ellipse cx="170" cy="162" rx="74" ry="20" fill="#7C3AED" opacity="0.22" />
         <Ellipse cx="170" cy="158" rx="64" ry="15" fill="#A78BFA" opacity="0.45" />
+      </Svg>
+    );
+  }
+
+  if (scene === 'park') {
+    return (
+      <Svg
+        width="100%"
+        height="100%"
+        viewBox="0 0 340 200"
+        preserveAspectRatio="xMidYMid slice"
+        style={StyleSheet.absoluteFill}
+      >
+        <Defs>
+          <LinearGradient id="parkSky" x1="0" y1="0" x2="0" y2="1">
+            <Stop offset="0" stopColor="#FFF5F9" />
+            <Stop offset="1" stopColor="#FFE6F0" />
+          </LinearGradient>
+        </Defs>
+        <Rect width="340" height="200" fill="url(#parkSky)" />
+        <Circle cx="52" cy="40" r="24" fill="#FDE68A" opacity="0.85" />
+        <Path d="M0 140 Q100 112 210 132 Q285 144 340 124 L340 200 L0 200 Z" fill="#BBF7D0" />
+        <Circle cx="65" cy="112" r="26" fill="#F9A8D4" opacity="0.7" />
+        <Circle cx="86" cy="106" r="20" fill="#FBCFE8" opacity="0.8" />
+        <Rect x="72" y="128" width="8" height="24" rx="3" fill="#92400E" opacity="0.55" />
+        <Circle cx="285" cy="122" r="22" fill="#F9A8D4" opacity="0.65" />
+        <Rect x="281" y="136" width="8" height="18" rx="3" fill="#92400E" opacity="0.5" />
+        <Ellipse cx="170" cy="166" rx="84" ry="13" fill="#F472B6" opacity="0.18" />
+      </Svg>
+    );
+  }
+
+  if (scene === 'beach') {
+    return (
+      <Svg
+        width="100%"
+        height="100%"
+        viewBox="0 0 340 200"
+        preserveAspectRatio="xMidYMid slice"
+        style={StyleSheet.absoluteFill}
+      >
+        <Defs>
+          <LinearGradient id="beachSky" x1="0" y1="0" x2="0" y2="1">
+            <Stop offset="0" stopColor="#E0F2FE" />
+            <Stop offset="1" stopColor="#BAE6FD" />
+          </LinearGradient>
+        </Defs>
+        <Rect width="340" height="200" fill="url(#beachSky)" />
+        <Circle cx="284" cy="40" r="26" fill="#FCD34D" />
+        <Rect x="0" y="118" width="340" height="32" fill="#38BDF8" opacity="0.55" />
+        <Path d="M0 144 Q120 132 230 144 Q290 150 340 138 L340 200 L0 200 Z" fill="#FDE68A" />
+        <Ellipse cx="170" cy="166" rx="84" ry="13" fill="#D97706" opacity="0.18" />
       </Svg>
     );
   }

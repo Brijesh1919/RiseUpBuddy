@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import { Brain, Check, Hash, Sparkles } from 'lucide-react-native';
+import { BookOpen, Brain, Check, Flame, Hash, Sparkles, Sprout, Star, Target } from 'lucide-react-native';
 import Buddy from '../../../components/buddy/Buddy';
 import PrimaryButton from '../../../components/buttons/PrimaryButton';
 import PastelCard from '../../../components/cards/PastelCard';
@@ -9,13 +9,23 @@ import COLORS from '../../../constants/colors';
 import { RADIUS, SHADOWS, SPACING } from '../../../constants/spacing';
 import TYPOGRAPHY from '../../../constants/typography';
 import useAppStore from '../../../store/useAppStore';
+import { getMissionDisplayXp } from '../../../utils/xpCalculator';
 
-const CARD_SYMBOLS = ['🌱', '⭐', '📚', '🧠', '🔥', '🎯'];
+const CARD_ICONS = [
+  { key: 'sprout', Icon: Sprout, color: COLORS.darkGreen },
+  { key: 'star', Icon: Star, color: COLORS.yellowAccent },
+  { key: 'book', Icon: BookOpen, color: COLORS.blueAccent },
+  { key: 'brain', Icon: Brain, color: COLORS.purpleAccent },
+  { key: 'flame', Icon: Flame, color: COLORS.peachAccent },
+  { key: 'target', Icon: Target, color: COLORS.redAccent || '#E63238' },
+];
 
 function createShuffledDeck() {
-  const doubled = [...CARD_SYMBOLS, ...CARD_SYMBOLS].map((symbol, idx) => ({
+  const doubled = [...CARD_ICONS, ...CARD_ICONS].map((item, idx) => ({
     id: idx,
-    symbol,
+    symbol: item.key,
+    Icon: item.Icon,
+    color: item.color,
     matched: false,
   }));
   for (let i = doubled.length - 1; i > 0; i -= 1) {
@@ -26,7 +36,19 @@ function createShuffledDeck() {
 }
 
 export default function MemoryChallengeScreen({ navigation }) {
+  const progress = useAppStore((s) => s.progress);
   const awardActivityCompletion = useAppStore((s) => s.awardActivityCompletion);
+
+  const cardsInfo = getMissionDisplayXp({
+    missionKeys: 'memory-cards',
+    baseXp: 50,
+    progress,
+  });
+  const seqInfo = getMissionDisplayXp({
+    missionKeys: 'memory-sequence',
+    baseXp: 50,
+    progress,
+  });
 
   const [mode, setMode] = useState('menu'); // 'menu' | 'cards' | 'sequence'
   const [cards, setCards] = useState(createShuffledDeck);
@@ -91,6 +113,7 @@ export default function MemoryChallengeScreen({ navigation }) {
     await awardActivityCompletion({
       missionKey: 'memory-cards',
       xpAmount: 50,
+      practiceBonusXp: 15,
       attribute: 'focus',
       attributeBoost: 10,
       title: 'Memory Cards Cleared!',
@@ -122,6 +145,7 @@ export default function MemoryChallengeScreen({ navigation }) {
         await awardActivityCompletion({
           missionKey: 'memory-sequence',
           xpAmount: 50,
+          practiceBonusXp: 15,
           attribute: 'focus',
           attributeBoost: 10,
           title: 'Sharp Recall!',
@@ -160,7 +184,9 @@ export default function MemoryChallengeScreen({ navigation }) {
               </View>
               <View style={styles.menuBody}>
                 <Text style={styles.menuTitle}>Memory Card Pairs</Text>
-                <Text style={styles.menuDesc}>Match all 6 pairs with minimal moves • +50 XP</Text>
+                <Text style={styles.menuDesc}>
+                  Match all 6 pairs with minimal moves • {cardsInfo.label}
+                </Text>
               </View>
             </View>
           </PastelCard>
@@ -172,7 +198,9 @@ export default function MemoryChallengeScreen({ navigation }) {
               </View>
               <View style={styles.menuBody}>
                 <Text style={styles.menuTitle}>Number Sequence Recall</Text>
-                <Text style={styles.menuDesc}>Memorize & type back 5–6 digit sequences • +50 XP</Text>
+                <Text style={styles.menuDesc}>
+                  Memorize & type back 5–6 digit sequences • {seqInfo.label}
+                </Text>
               </View>
             </View>
           </PastelCard>
@@ -193,6 +221,7 @@ export default function MemoryChallengeScreen({ navigation }) {
         <View style={styles.grid}>
           {cards.map((card) => {
             const revealed = card.matched || flippedIds.includes(card.id);
+            const TileIcon = card.Icon;
             return (
               <Pressable
                 key={card.id}
@@ -203,7 +232,11 @@ export default function MemoryChallengeScreen({ navigation }) {
                   card.matched && styles.memoryTileMatched,
                 ]}
               >
-                <Text style={styles.tileText}>{revealed ? card.symbol : '?'}</Text>
+                {revealed && TileIcon ? (
+                  <TileIcon size={28} color={card.color} strokeWidth={2.4} />
+                ) : (
+                  <Text style={styles.tileText}>?</Text>
+                )}
               </Pressable>
             );
           })}
@@ -218,7 +251,7 @@ export default function MemoryChallengeScreen({ navigation }) {
               message={`Awesome! Cleared in ${attempts} moves and ${elapsedSec}s!`}
             />
             <PrimaryButton
-              title="Claim +50 XP"
+              title={`Claim ${cardsInfo.label}`}
               onPress={finishCardGame}
               icon={<Sparkles size={18} color={COLORS.white} />}
               style={styles.claimBtn}
@@ -343,7 +376,7 @@ const styles = StyleSheet.create({
   },
   memoryTile: {
     width: '31%',
-    aspectRatio: 1,
+    height: 68,
     borderRadius: RADIUS.lg,
     backgroundColor: COLORS.softGreen,
     borderWidth: 2,
@@ -366,12 +399,12 @@ const styles = StyleSheet.create({
     color: COLORS.darkGreen,
   },
   winBox: {
-    marginTop: SPACING.xl,
+    marginTop: SPACING.md,
     alignItems: 'center',
   },
   claimBtn: {
     width: '100%',
-    marginTop: SPACING.md,
+    marginTop: SPACING.sm,
   },
   seqHeader: {
     ...TYPOGRAPHY.caption,

@@ -25,6 +25,7 @@ import Svg, {
 import COLORS from '../../constants/colors';
 import { RADIUS, SHADOWS, SPACING } from '../../constants/spacing';
 import TYPOGRAPHY from '../../constants/typography';
+import { playSound } from '../../services/sound/soundEffects';
 
 const SIZE_MAP = {
   sm: 92,
@@ -81,6 +82,9 @@ export default function Buddy2D({
   size = 'md',
   message = '',
   enableTapLines = false,
+  equippedScarf = 'scarf-red',
+  equippedHat = null,
+  equippedGlasses = false,
   reducedMotionOverride = false,
   onAnimationComplete,
   style,
@@ -684,6 +688,7 @@ export default function Buddy2D({
 
   const handlePetBuddy = () => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => { });
+    playSound('giggle');
     setPetTrigger((c) => c + 1);
 
     const isExerciseAnim =
@@ -727,9 +732,17 @@ export default function Buddy2D({
     animation === 'levelUp' ||
     isShoulderRolls;
   const isTeaching = expression === 'teaching';
+  const showGlasses = isTeaching || equippedGlasses;
   const isEncouraging = expression === 'encouraging';
   const isGiggling = isPetted && !isClosedEyes && !isPushups;
   const displayMessage = petLine || message;
+
+  const scarfPalette =
+    equippedScarf === 'scarf-blue'
+      ? { fill: '#2563EB', dark: '#1D4ED8' }
+      : equippedScarf === 'scarf-gold'
+      ? { fill: '#F59E0B', dark: '#B45309' }
+      : { fill: SCARF_RED, dark: SCARF_DARK };
 
   return (
     <View style={[styles.wrapper, style]}>
@@ -988,16 +1001,16 @@ export default function Buddy2D({
                 <Ellipse cx="135" cy="192" rx="11" ry="8" fill="#DE791E" />
                 <Ellipse cx="110" cy="168" rx="26" ry="27" fill="url(#bellyGrad)" />
 
-                {/* Red Neckerchief */}
+                {/* Neckerchief */}
                 <Path
                   d="M70 124 Q110 144 150 124 Q145 140 110 146 Q75 140 70 124 Z"
-                  fill={SCARF_RED}
-                  stroke={SCARF_DARK}
+                  fill={scarfPalette.fill}
+                  stroke={scarfPalette.dark}
                   strokeWidth="2"
                 />
-                <Path d="M101 140 L90 166 L106 164 L110 144 Z" fill={SCARF_RED} stroke={SCARF_DARK} strokeWidth="1.6" />
-                <Path d="M119 140 L130 166 L114 164 L110 144 Z" fill={SCARF_RED} stroke={SCARF_DARK} strokeWidth="1.6" />
-                <Circle cx="110" cy="140" r="8.5" fill={SCARF_RED} stroke={SCARF_DARK} strokeWidth="2" />
+                <Path d="M101 140 L90 166 L106 164 L110 144 Z" fill={scarfPalette.fill} stroke={scarfPalette.dark} strokeWidth="1.6" />
+                <Path d="M119 140 L130 166 L114 164 L110 144 Z" fill={scarfPalette.fill} stroke={scarfPalette.dark} strokeWidth="1.6" />
+                <Circle cx="110" cy="140" r="8.5" fill={scarfPalette.fill} stroke={scarfPalette.dark} strokeWidth="2" />
               </Svg>
 
               {/* Layer 4: Unmistakable Puppy Head & Face (inspired by Image 3 + Image 1) */}
@@ -1114,11 +1127,39 @@ export default function Buddy2D({
                     />
                   )}
 
-                  {isTeaching && (
+                  {showGlasses && (
                     <G>
                       <Circle cx="82" cy="75" r="19" stroke="#24120B" strokeWidth="3" fill="rgba(255,255,255,0.16)" />
                       <Circle cx="138" cy="75" r="19" stroke="#24120B" strokeWidth="3" fill="rgba(255,255,255,0.16)" />
                       <Path d="M101 75 L119 75" stroke="#24120B" strokeWidth="3" />
+                    </G>
+                  )}
+
+                  {equippedHat === 'hat-cap' && (
+                    <G>
+                      <Path
+                        d="M74 36 C78 14 142 14 146 36 Z"
+                        fill={COLORS.primaryGreen}
+                        stroke={COLORS.darkGreen}
+                        strokeWidth="2.4"
+                      />
+                      <Path
+                        d="M66 36 Q110 28 158 36 Q130 42 74 38 Z"
+                        fill={COLORS.darkGreen}
+                      />
+                    </G>
+                  )}
+
+                  {equippedHat === 'hat-crown' && (
+                    <G>
+                      <Path
+                        d="M82 34 L76 14 L96 24 L110 10 L124 24 L144 14 L138 34 Z"
+                        fill="#FBBF24"
+                        stroke="#B45309"
+                        strokeWidth="2.2"
+                        strokeLinejoin="round"
+                      />
+                      <Circle cx="110" cy="24" r="3" fill={SCARF_RED} />
                     </G>
                   )}
                 </Svg>

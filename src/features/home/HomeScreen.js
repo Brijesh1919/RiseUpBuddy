@@ -18,10 +18,19 @@ import ProgressBar from '../../components/progress/ProgressBar';
 import ProgressRing from '../../components/progress/ProgressRing';
 import COLORS from '../../constants/colors';
 import { APP_CONFIG } from '../../constants/configuration';
+import {
+  getTodayFeaturedDiscovery,
+  getTodayQuizSet,
+  getTodayVocabularyPack,
+} from '../../constants/learningData';
 import { RADIUS, SPACING } from '../../constants/spacing';
 import TYPOGRAPHY from '../../constants/typography';
 import useAppStore from '../../store/useAppStore';
-import { getLevelInfo, getTimeGreeting } from '../../utils/xpCalculator';
+import {
+  getLevelInfo,
+  getMissionDisplayXp,
+  getTimeGreeting,
+} from '../../utils/xpCalculator';
 
 const WEEK_DAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 
@@ -30,7 +39,8 @@ const RECOMMENDED_ACTIVITIES = [
     key: 'WordOfDay',
     title: 'Word of the Day',
     subtitle: '5 vivid words + quick quiz',
-    xp: '+60 XP',
+    baseXp: 60,
+    getMissionKeys: () => [`vocab-${getTodayVocabularyPack().id}`],
     bg: COLORS.softBlue,
     accent: COLORS.blueAccent,
     icon: BookOpen,
@@ -39,7 +49,8 @@ const RECOMMENDED_ACTIVITIES = [
     key: 'DailyDiscoveries',
     title: 'Daily Discovery',
     subtitle: '2-min science & mindset reads',
-    xp: '+45 XP',
+    baseXp: 45,
+    getMissionKeys: () => [`discovery-${getTodayFeaturedDiscovery().id}`],
     bg: COLORS.softPurple,
     accent: COLORS.purpleAccent,
     icon: Compass,
@@ -48,7 +59,8 @@ const RECOMMENDED_ACTIVITIES = [
     key: 'BrainQuiz',
     title: 'Brain Quiz',
     subtitle: 'Interactive trivia & matching',
-    xp: '+55 XP',
+    baseXp: 55,
+    getMissionKeys: () => [`quiz-${getTodayQuizSet().id}`],
     bg: COLORS.softYellow,
     accent: COLORS.yellowAccent,
     icon: HelpCircle,
@@ -57,7 +69,8 @@ const RECOMMENDED_ACTIVITIES = [
     key: 'MemoryChallenge',
     title: 'Memory Challenge',
     subtitle: 'Card pairs & number sequences',
-    xp: '+50 XP',
+    baseXp: 50,
+    getMissionKeys: () => ['memory-cards'],
     bg: COLORS.softPeach,
     accent: COLORS.peachAccent,
     icon: Brain,
@@ -66,7 +79,8 @@ const RECOMMENDED_ACTIVITIES = [
     key: 'RevisionArena',
     title: 'Revision Arena',
     subtitle: 'Smart spaced-repetition review',
-    xp: '+35 XP',
+    baseXp: 35,
+    getMissionKeys: () => ['revision-arena'],
     bg: COLORS.softGreen,
     accent: COLORS.darkGreen,
     icon: RotateCcw,
@@ -93,7 +107,7 @@ export default function HomeScreen({ navigation }) {
       : 'Ready to discover something interesting today?';
 
   const navigateToMission = (screenName) => {
-    navigation.navigate('LearnTab', { screen: screenName, initial: false });
+    navigation.navigate(screenName);
   };
 
   return (
@@ -203,6 +217,11 @@ export default function HomeScreen({ navigation }) {
         <View style={styles.activityList}>
           {RECOMMENDED_ACTIVITIES.map((item) => {
             const IconComponent = item.icon;
+            const xpInfo = getMissionDisplayXp({
+              missionKeys: item.getMissionKeys(),
+              baseXp: item.baseXp,
+              progress,
+            });
             return (
               <PastelCard
                 key={item.key}
@@ -221,7 +240,7 @@ export default function HomeScreen({ navigation }) {
                   </View>
                   <View style={styles.xpTag}>
                     <Zap size={12} color={COLORS.darkGreen} />
-                    <Text style={styles.xpTagText}>{item.xp}</Text>
+                    <Text style={styles.xpTagText}>{xpInfo.shortLabel}</Text>
                   </View>
                 </View>
               </PastelCard>

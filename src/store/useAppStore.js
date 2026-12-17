@@ -7,6 +7,7 @@ import {
   STORAGE_KEYS,
 } from '../services/storage/localStorage';
 import { isSupabaseConfigured, supabase } from '../services/supabase/client';
+import { playSound, setSoundEffectsEnabled } from '../services/sound/soundEffects';
 import { calculateNextReview } from '../utils/spacedRepetition';
 import { getLevelInfo, getLocalDateKey } from '../utils/xpCalculator';
 
@@ -26,6 +27,8 @@ const DEFAULT_PROGRESS = {
   totalXp: 0,
   streak: 1,
   lastActiveDate: null,
+  activeDates: [],
+  dailyLog: {}, // { [YYYY-MM-DD]: { xp: number, items: string[] } }
   weeklyXp: [20, 35, 0, 45, 30, 0, 0], // Mon..Sun snapshot
   attributes: {
     knowledge: 15,
@@ -37,6 +40,9 @@ const DEFAULT_PROGRESS = {
   completedMissionKeys: [], // prevents duplicate XP rewards for same activity/day
   todayActivitiesCount: 0,
   todayDateKey: getLocalDateKey(),
+  practiceDateKey: getLocalDateKey(),
+  dailyPracticeCount: 0,
+  seenPackIds: [],
   savedWordIds: [],
   savedLessonIds: [],
   unfinishedActivity: null, // { type, id, title, stepIndex }
@@ -44,6 +50,13 @@ const DEFAULT_PROGRESS = {
   revisionCards: {}, // { [wordId]: { easeFactor, intervalDays, repetitions, nextReviewAt } }
   unlockedAchievementIds: [],
   xpTransactions: [],
+  spentXp: 0,
+  unlockedAccessories: ['scarf-red'],
+  equippedScarf: 'scarf-red',
+  equippedHat: null,
+  equippedGlasses: false,
+  unlockedScenes: ['home', 'profile'],
+  equippedHomeScene: 'home',
 };
 
 const DEFAULT_SETTINGS = {
@@ -100,13 +113,16 @@ export const useAppStore = create((set, get) => ({
         }
       }
 
+      const mergedSettings = { ...DEFAULT_SETTINGS, ...settings };
+      setSoundEffectsEnabled(mergedSettings.soundEnabled);
+
       set((state) => ({
         isHydrated: true,
         authUser: state.authUser || authUser,
         isAuthenticated: state.isAuthenticated || Boolean(authUser),
         profile: { ...DEFAULT_PROFILE, ...profile },
         progress: normalizedProgress,
-        settings: { ...DEFAULT_SETTINGS, ...settings },
+        settings: mergedSettings,
         social: { ...DEFAULT_SOCIAL, ...social },
       }));
     } catch (err) {
@@ -170,6 +186,7 @@ export const useAppStore = create((set, get) => ({
 
   updateSettings: async (updates) => {
     const nextSettings = { ...get().settings, ...updates };
+    setSoundEffectsEnabled(nextSettings.soundEnabled);
     await setStoredItem(STORAGE_KEYS.SETTINGS, nextSettings);
     set({ settings: nextSettings });
   },
@@ -224,6 +241,7 @@ export const useAppStore = create((set, get) => ({
   awardActivityCompletion: async ({
     missionKey,
     xpAmount,
+    practiceBonusXp = 0,
     attribute = 'knowledge',
     attributeBoost = 8,
     title = 'Mission Complete!',
@@ -234,9 +252,22 @@ export const useAppStore = create((set, get) => ({
     const todayKey = getLocalDateKey();
     const dedupeKey = `${missionKey}:${todayKey}`;
 
-    // Prevent duplicate full XP reward on the same day for the same mission
+    const prevPracticeCount =
+      prev.practiceDateKey === todayKey ? prev.dailyPracticeCount || 0 : 0;
+
+    // Prevent duplicate full XP reward on the same day, while always rewarding practice
+    // (+15 XP up to 5x/day, +5 XP mini-practice thereafter)
     const alreadyCompletedToday = prev.completedMissionKeys.includes(dedupeKey);
-    const earnedXp = alreadyCompletedToday ? 0 : xpAmount;
+    const hasPracticeBonus = alreadyCompletedToday && prevPracticeCount < 5;
+    const practiceAmount = practiceBonusXp > 0 ? practiceBonusXp : 15;
+    const earnedXp = !alreadyCompletedToday
+      ? xpAmount
+      : hasPracticeBonus
+      ? practiceAmount
+      : 5;
+    const nextPracticeCount = hasPracticeBonus
+      ? prevPracticeCount + 1
+      : prevPracticeCount;
 
     const oldLevel = getLevelInfo(prev.totalXp).level;
     let newTotalXp = prev.totalXp + earnedXp;
@@ -290,16 +321,37 @@ export const useAppStore = create((set, get) => ({
     const finalLevelInfo = getLevelInfo(newTotalXp);
     const leveledUp = finalLevelInfo.level > oldLevel;
 
+    const prevActiveDates = prev.activeDates || [];
+    const nextActiveDates = prevActiveDates.includes(todayKey)
+      ? prevActiveDates
+      : [...prevActiveDates, todayKey].slice(-60);
+
+    const prevDailyLog = prev.dailyLog || {};
+    const prevDayEntry = prevDailyLog[todayKey] || { xp: 0, items: [] };
+    const nextDailyLog = {
+      ...prevDailyLog,
+      [todayKey]: {
+        xp: (prevDayEntry.xp || 0) + earnedXp,
+        items: prevDayEntry.items.includes(title)
+          ? prevDayEntry.items
+          : [...prevDayEntry.items, title],
+      },
+    };
+
     const nextProgress = {
       ...prev,
       totalXp: newTotalXp,
       streak: nextStreak,
       lastActiveDate: todayKey,
+      activeDates: nextActiveDates,
+      dailyLog: nextDailyLog,
       weeklyXp: nextWeeklyXp,
       attributes: nextAttributes,
       completedMissionKeys: nextCompletedKeys,
       todayDateKey: todayKey,
       todayActivitiesCount: nextTodayCount,
+      practiceDateKey: todayKey,
+      dailyPracticeCount: nextPracticeCount,
       unfinishedActivity: null,
       unlockedAchievementIds: [
         ...prev.unlockedAchievementIds,
@@ -318,6 +370,8 @@ export const useAppStore = create((set, get) => ({
 
     await setStoredItem(STORAGE_KEYS.LEARNING_PROGRESS, nextProgress);
 
+    playSound(leveledUp ? 'levelup' : 'xp');
+
     set({
       progress: nextProgress,
       pendingReward: {
@@ -325,15 +379,88 @@ export const useAppStore = create((set, get) => ({
         leveledUp,
         newLevel: finalLevelInfo.level,
         unlockedAchievements: unlockedNow,
-        title: alreadyCompletedToday ? 'Great Practice!' : title,
+        title: alreadyCompletedToday ? 'Practice Bonus!' : title,
         subtitle: alreadyCompletedToday
-          ? 'You already earned today’s XP for this mission — extra practice still sharpens your mind!'
+          ? `Extra practice rewarded (+${earnedXp} XP)! Keep growing!`
           : subtitle,
       },
     });
   },
 
   clearPendingReward: () => set({ pendingReward: null }),
+
+  markPackSeen: async (packId) => {
+    const prev = get().progress;
+    const seen = prev.seenPackIds || [];
+    if (seen.includes(packId)) return;
+    const nextProgress = { ...prev, seenPackIds: [...seen, packId] };
+    await setStoredItem(STORAGE_KEYS.LEARNING_PROGRESS, nextProgress);
+    set({ progress: nextProgress });
+  },
+
+  unlockAndEquipAccessory: async (item) => {
+    const prev = get().progress;
+    const unlocked = prev.unlockedAccessories || ['scarf-red'];
+    const isUnlocked = unlocked.includes(item.id);
+    const availableXp = Math.max(0, (prev.totalXp || 0) - (prev.spentXp || 0));
+
+    if (!isUnlocked && availableXp < item.xpCost) {
+      return { ok: false, reason: 'insufficient_xp' };
+    }
+
+    const nextUnlocked = isUnlocked ? unlocked : [...unlocked, item.id];
+    const nextSpentXp = isUnlocked ? (prev.spentXp || 0) : (prev.spentXp || 0) + item.xpCost;
+
+    let nextScarf = prev.equippedScarf || 'scarf-red';
+    let nextHat = prev.equippedHat || null;
+    let nextGlasses = Boolean(prev.equippedGlasses);
+
+    if (item.slot === 'scarf') {
+      nextScarf = item.id;
+    } else if (item.slot === 'hat') {
+      nextHat = isUnlocked && nextHat === item.id ? null : item.id;
+    } else if (item.slot === 'glasses') {
+      nextGlasses = isUnlocked ? !nextGlasses : true;
+    }
+
+    const nextProgress = {
+      ...prev,
+      spentXp: nextSpentXp,
+      unlockedAccessories: nextUnlocked,
+      equippedScarf: nextScarf,
+      equippedHat: nextHat,
+      equippedGlasses: nextGlasses,
+    };
+    await setStoredItem(STORAGE_KEYS.LEARNING_PROGRESS, nextProgress);
+    playSound('xp');
+    set({ progress: nextProgress });
+    return { ok: true };
+  },
+
+  unlockAndEquipScene: async (sceneItem) => {
+    const prev = get().progress;
+    const unlocked = prev.unlockedScenes || ['home', 'profile'];
+    const isUnlocked = unlocked.includes(sceneItem.id);
+    const availableXp = Math.max(0, (prev.totalXp || 0) - (prev.spentXp || 0));
+
+    if (!isUnlocked && availableXp < sceneItem.xpCost) {
+      return { ok: false, reason: 'insufficient_xp' };
+    }
+
+    const nextUnlocked = isUnlocked ? unlocked : [...unlocked, sceneItem.id];
+    const nextSpentXp = isUnlocked ? (prev.spentXp || 0) : (prev.spentXp || 0) + sceneItem.xpCost;
+
+    const nextProgress = {
+      ...prev,
+      spentXp: nextSpentXp,
+      unlockedScenes: nextUnlocked,
+      equippedHomeScene: sceneItem.id,
+    };
+    await setStoredItem(STORAGE_KEYS.LEARNING_PROGRESS, nextProgress);
+    playSound('xp');
+    set({ progress: nextProgress });
+    return { ok: true };
+  },
 
   addFriend: async (person) => {
     const prev = get().social;

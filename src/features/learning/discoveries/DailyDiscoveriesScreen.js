@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Bookmark, Clock, Lightbulb } from 'lucide-react-native';
 import Buddy from '../../../components/buddy/Buddy';
@@ -9,15 +9,28 @@ import COLORS from '../../../constants/colors';
 import { DAILY_DISCOVERIES } from '../../../constants/learningData';
 import { RADIUS, SPACING } from '../../../constants/spacing';
 import TYPOGRAPHY from '../../../constants/typography';
+import { playSound } from '../../../services/sound/soundEffects';
 import useAppStore from '../../../store/useAppStore';
+import { getMissionDisplayXp } from '../../../utils/xpCalculator';
 
 export default function DailyDiscoveriesScreen({ navigation }) {
-  const savedLessonIds = useAppStore((s) => s.progress.savedLessonIds);
+  const progress = useAppStore((s) => s.progress);
+  const savedLessonIds = progress.savedLessonIds;
   const toggleSaveLesson = useAppStore((s) => s.toggleSaveLesson);
   const awardActivityCompletion = useAppStore((s) => s.awardActivityCompletion);
 
   const [selectedLesson, setSelectedLesson] = useState(null);
   const [selectedOption, setSelectedOption] = useState(null);
+  const allowLeaveRef = useRef(false);
+
+  useEffect(() => {
+    const unsubscribe = navigation.addListener('beforeRemove', (e) => {
+      if (!selectedLesson || allowLeaveRef.current) return;
+      e.preventDefault();
+      setSelectedLesson(null);
+    });
+    return unsubscribe;
+  }, [navigation, selectedLesson]);
 
   if (!selectedLesson) {
     return (
@@ -63,38 +76,44 @@ export default function DailyDiscoveriesScreen({ navigation }) {
   const isCorrect = selectedOption === q.correctIndex;
   const isSaved = savedLessonIds.includes(selectedLesson.id);
 
+  const lessonXpInfo = selectedLesson
+    ? getMissionDisplayXp({
+        missionKeys: `discovery-${selectedLesson.id}`,
+        baseXp: selectedLesson.xpReward,
+        progress,
+      })
+    : null;
+
   const handleComplete = async () => {
     await awardActivityCompletion({
       missionKey: `discovery-${selectedLesson.id}`,
       xpAmount: selectedLesson.xpReward,
+      practiceBonusXp: 15,
       attribute: 'knowledge',
       attributeBoost: 8,
       title: 'Discovery Completed!',
       subtitle: `You explored "${selectedLesson.title}".`,
     });
+    allowLeaveRef.current = true;
     setSelectedLesson(null);
     navigation.goBack();
   };
 
   return (
     <ScreenWrapper scrollable>
-      <View style={styles.readerHeader}>
-        <Pressable onPress={() => setSelectedLesson(null)}>
-          <Text style={styles.backLink}>← All Discoveries</Text>
-        </Pressable>
-        <Pressable onPress={() => toggleSaveLesson(selectedLesson.id)}>
-          <Bookmark
-            size={22}
-            color={selectedLesson.accent}
-            fill={isSaved ? selectedLesson.accent : 'transparent'}
-          />
-        </Pressable>
-      </View>
-
       <PastelCard backgroundColor={selectedLesson.color} borderColor="transparent" style={styles.heroCard}>
-        <Text style={[styles.catText, { color: selectedLesson.accent }]}>
-          {selectedLesson.category.toUpperCase()} • {selectedLesson.readMinutes} MIN READ
-        </Text>
+        <View style={styles.heroTopRow}>
+          <Text style={[styles.catText, { color: selectedLesson.accent }]}>
+            {selectedLesson.category.toUpperCase()} • {selectedLesson.readMinutes} MIN READ
+          </Text>
+          <Pressable onPress={() => toggleSaveLesson(selectedLesson.id)} accessibilityLabel="Save lesson">
+            <Bookmark
+              size={22}
+              color={selectedLesson.accent}
+              fill={isSaved ? selectedLesson.accent : 'transparent'}
+            />
+          </Pressable>
+        </View>
         <Text style={styles.heroTitle}>{selectedLesson.title}</Text>
         <Text style={styles.heroIntro}>{selectedLesson.intro}</Text>
       </PastelCard>
@@ -152,7 +171,10 @@ export default function DailyDiscoveriesScreen({ navigation }) {
                 backgroundColor={bg}
                 borderColor={border}
                 onPress={() => {
-                  if (!isAnswered) setSelectedOption(idx);
+                  if (!isAnswered) {
+                    setSelectedOption(idx);
+                    playSound(idx === q.correctIndex ? 'correct' : 'wrong');
+                  }
                 }}
               >
                 <Text style={styles.optText}>{opt}</Text>
@@ -163,7 +185,7 @@ export default function DailyDiscoveriesScreen({ navigation }) {
 
         {isAnswered && (
           <PrimaryButton
-            title={`Claim +${selectedLesson.xpReward} XP`}
+            title={`Claim ${lessonXpInfo?.label || `+${selectedLesson.xpReward} XP`}`}
             onPress={handleComplete}
             style={styles.claimBtn}
           />
@@ -222,16 +244,11 @@ const styles = StyleSheet.create({
     color: COLORS.secondaryText,
     marginTop: 4,
   },
-  readerHeader: {
+  heroTopRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginTop: SPACING.md,
-    marginBottom: SPACING.md,
-  },
-  backLink: {
-    ...TYPOGRAPHY.title,
-    color: COLORS.darkGreen,
+    marginBottom: SPACING.xs,
   },
   heroCard: {
     marginBottom: SPACING.lg,

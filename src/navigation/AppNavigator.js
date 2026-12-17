@@ -18,6 +18,7 @@ import RevisionArenaScreen from '../features/learning/revision/RevisionArenaScre
 import WordOfDayScreen from '../features/learning/vocabulary/WordOfDayScreen';
 import OnboardingScreen from '../features/onboarding/OnboardingScreen';
 import ProfileScreen from '../features/profile/ProfileScreen';
+import StreakCalendarScreen from '../features/profile/StreakCalendarScreen';
 import SettingsScreen from '../features/settings/SettingsScreen';
 import useAppStore from '../store/useAppStore';
 
@@ -46,6 +47,38 @@ const STACK_HEADER_OPTS = {
   headerTitleStyle: { fontWeight: '700' },
 };
 
+function renderMissionScreens(Stack) {
+  return (
+    <>
+      <Stack.Screen
+        name="WordOfDay"
+        component={WordOfDayScreen}
+        options={{ title: 'Word of the Day' }}
+      />
+      <Stack.Screen
+        name="DailyDiscoveries"
+        component={DailyDiscoveriesScreen}
+        options={{ title: 'Daily Discoveries' }}
+      />
+      <Stack.Screen
+        name="BrainQuiz"
+        component={BrainQuizScreen}
+        options={{ title: 'Brain Quiz' }}
+      />
+      <Stack.Screen
+        name="MemoryChallenge"
+        component={MemoryChallengeScreen}
+        options={{ title: 'Memory Challenge' }}
+      />
+      <Stack.Screen
+        name="RevisionArena"
+        component={RevisionArenaScreen}
+        options={{ title: 'Revision Arena' }}
+      />
+    </>
+  );
+}
+
 function HomeNavigator() {
   return (
     <HomeStack.Navigator screenOptions={STACK_HEADER_OPTS}>
@@ -55,6 +88,7 @@ function HomeNavigator() {
         component={NotificationsScreen}
         options={{ title: 'Notifications' }}
       />
+      {renderMissionScreens(HomeStack)}
     </HomeStack.Navigator>
   );
 }
@@ -67,31 +101,7 @@ function LearnNavigator() {
         component={LearningHubScreen}
         options={{ headerShown: false }}
       />
-      <LearnStack.Screen
-        name="WordOfDay"
-        component={WordOfDayScreen}
-        options={{ title: 'Word of the Day' }}
-      />
-      <LearnStack.Screen
-        name="DailyDiscoveries"
-        component={DailyDiscoveriesScreen}
-        options={{ title: 'Daily Discoveries' }}
-      />
-      <LearnStack.Screen
-        name="BrainQuiz"
-        component={BrainQuizScreen}
-        options={{ title: 'Brain Quiz' }}
-      />
-      <LearnStack.Screen
-        name="MemoryChallenge"
-        component={MemoryChallengeScreen}
-        options={{ title: 'Memory Challenge' }}
-      />
-      <LearnStack.Screen
-        name="RevisionArena"
-        component={RevisionArenaScreen}
-        options={{ title: 'Revision Arena' }}
-      />
+      {renderMissionScreens(LearnStack)}
     </LearnStack.Navigator>
   );
 }
@@ -109,6 +119,11 @@ function ProfileNavigator() {
         component={SettingsScreen}
         options={{ title: 'Settings' }}
       />
+      <ProfileStack.Screen
+        name="StreakCalendar"
+        component={StreakCalendarScreen}
+        options={{ title: 'Streak Calendar' }}
+      />
     </ProfileStack.Navigator>
   );
 }
@@ -123,9 +138,13 @@ function MainTabs() {
         headerShown: false,
         tabBarActiveTintColor: COLORS.primaryGreen,
         tabBarInactiveTintColor: COLORS.secondaryText,
+        tabBarAllowFontScaling: false,
         tabBarLabelStyle: {
-          fontSize: 11,
+          fontSize: 10,
           fontWeight: '700',
+        },
+        tabBarItemStyle: {
+          paddingHorizontal: 0,
         },
         tabBarStyle: {
           backgroundColor: COLORS.background,

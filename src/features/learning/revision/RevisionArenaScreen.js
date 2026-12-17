@@ -4,11 +4,13 @@ import { RotateCcw } from 'lucide-react-native';
 import Buddy from '../../../components/buddy/Buddy';
 import PrimaryButton from '../../../components/buttons/PrimaryButton';
 import PastelCard from '../../../components/cards/PastelCard';
+import SwipeFlashcard from '../../../components/cards/SwipeFlashcard';
 import ScreenWrapper from '../../../components/common/ScreenWrapper';
 import COLORS from '../../../constants/colors';
 import { VOCABULARY_PACKS } from '../../../constants/learningData';
 import { SPACING } from '../../../constants/spacing';
 import TYPOGRAPHY from '../../../constants/typography';
+import { playSound } from '../../../services/sound/soundEffects';
 import useAppStore from '../../../store/useAppStore';
 import { isCardDue } from '../../../utils/spacedRepetition';
 
@@ -31,6 +33,7 @@ export default function RevisionArenaScreen({ navigation }) {
 
   const handleRate = async (quality) => {
     if (!currentCard) return;
+    playSound(quality >= 3 ? 'correct' : 'wrong');
     await recordRevisionReview(currentCard.id, quality);
     const nextReviewed = reviewedCount + 1;
     setReviewedCount(nextReviewed);
@@ -42,6 +45,7 @@ export default function RevisionArenaScreen({ navigation }) {
       await awardActivityCompletion({
         missionKey: 'revision-arena',
         xpAmount: 35,
+        practiceBonusXp: 15,
         attribute: 'knowledge',
         attributeBoost: 6,
         title: 'Revision Complete!',
@@ -91,12 +95,18 @@ export default function RevisionArenaScreen({ navigation }) {
         />
       </View>
 
-      <PastelCard
-        backgroundColor={flipped ? COLORS.softGreen : COLORS.softBlue}
-        borderColor={flipped ? COLORS.primaryGreen : '#CFE4FA'}
-        onPress={() => setFlipped(!flipped)}
-        style={styles.flashcard}
+      <SwipeFlashcard
+        onSwipeLeft={() => handleRate(2)}
+        onSwipeRight={() => handleRate(5)}
+        leftHint="Review Again →"
+        rightHint="← Got It!"
       >
+        <PastelCard
+          backgroundColor={flipped ? COLORS.softGreen : COLORS.softBlue}
+          borderColor={flipped ? COLORS.primaryGreen : '#CFE4FA'}
+          onPress={() => setFlipped(!flipped)}
+          style={styles.flashcard}
+        >
         <Text style={styles.cardWord}>{currentCard.word}</Text>
         <Text style={styles.cardPhonetic}>{currentCard.phonetic}</Text>
 
@@ -111,7 +121,8 @@ export default function RevisionArenaScreen({ navigation }) {
             <Text style={styles.tapHintText}>Tap to reveal meaning</Text>
           </View>
         )}
-      </PastelCard>
+        </PastelCard>
+      </SwipeFlashcard>
 
       {flipped && (
         <View style={styles.ratingRow}>

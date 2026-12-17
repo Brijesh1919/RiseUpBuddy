@@ -5,16 +5,23 @@ import Buddy from '../../components/buddy/Buddy';
 import PastelCard from '../../components/cards/PastelCard';
 import ScreenWrapper from '../../components/common/ScreenWrapper';
 import COLORS from '../../constants/colors';
+import {
+  getTodayFeaturedDiscovery,
+  getTodayQuizSet,
+  getTodayVocabularyPack,
+} from '../../constants/learningData';
 import { RADIUS, SPACING } from '../../constants/spacing';
 import TYPOGRAPHY from '../../constants/typography';
 import useAppStore from '../../store/useAppStore';
+import { getMissionDisplayXp } from '../../utils/xpCalculator';
 
 const MISSIONS = [
   {
     screen: 'WordOfDay',
     title: 'Word of the Day',
     description: 'Master 5 English words with audio pronunciation & a quick quiz.',
-    xp: '60 XP',
+    baseXp: 60,
+    getMissionKeys: () => [`vocab-${getTodayVocabularyPack().id}`],
     bg: COLORS.softBlue,
     accent: COLORS.blueAccent,
     icon: BookOpen,
@@ -23,7 +30,8 @@ const MISSIONS = [
     screen: 'DailyDiscoveries',
     title: 'Daily Discoveries',
     description: '2-minute lessons in Science, Finance, Psychology, Tech & Nature.',
-    xp: '45 XP',
+    baseXp: 45,
+    getMissionKeys: () => [`discovery-${getTodayFeaturedDiscovery().id}`],
     bg: COLORS.softPurple,
     accent: COLORS.purpleAccent,
     icon: Compass,
@@ -32,7 +40,8 @@ const MISSIONS = [
     screen: 'BrainQuiz',
     title: 'Brain Quiz',
     description: 'Multiple choice, True/False, Fill-in-the-blank & Matching.',
-    xp: '55 XP',
+    baseXp: 55,
+    getMissionKeys: () => [`quiz-${getTodayQuizSet().id}`],
     bg: COLORS.softYellow,
     accent: COLORS.yellowAccent,
     icon: HelpCircle,
@@ -41,7 +50,8 @@ const MISSIONS = [
     screen: 'MemoryChallenge',
     title: 'Memory Challenge',
     description: 'Play Memory Card Pairs & Number Sequence recall games.',
-    xp: '50 XP',
+    baseXp: 50,
+    getMissionKeys: () => ['memory-cards'],
     bg: COLORS.softPeach,
     accent: COLORS.peachAccent,
     icon: Brain,
@@ -50,7 +60,8 @@ const MISSIONS = [
     screen: 'RevisionArena',
     title: 'Revision Arena',
     description: 'Spaced-repetition flashcards that adapt to your memory.',
-    xp: '35 XP',
+    baseXp: 35,
+    getMissionKeys: () => ['revision-arena'],
     bg: COLORS.softGreen,
     accent: COLORS.darkGreen,
     icon: RotateCcw,
@@ -58,8 +69,9 @@ const MISSIONS = [
 ];
 
 export default function LearningHubScreen({ navigation }) {
-  const savedWordIds = useAppStore((s) => s.progress.savedWordIds);
-  const savedLessonIds = useAppStore((s) => s.progress.savedLessonIds);
+  const progress = useAppStore((s) => s.progress);
+  const savedWordIds = progress.savedWordIds;
+  const savedLessonIds = progress.savedLessonIds;
 
   return (
     <ScreenWrapper scrollable>
@@ -80,6 +92,11 @@ export default function LearningHubScreen({ navigation }) {
       <View style={styles.list}>
         {MISSIONS.map((m) => {
           const Icon = m.icon;
+          const xpInfo = getMissionDisplayXp({
+            missionKeys: m.getMissionKeys(),
+            baseXp: m.baseXp,
+            progress,
+          });
           return (
             <PastelCard
               key={m.screen}
@@ -93,7 +110,7 @@ export default function LearningHubScreen({ navigation }) {
                 </View>
                 <View style={styles.xpBadge}>
                   <Sparkles size={12} color={m.accent} />
-                  <Text style={[styles.xpText, { color: m.accent }]}>{m.xp}</Text>
+                  <Text style={[styles.xpText, { color: m.accent }]}>{xpInfo.label}</Text>
                 </View>
               </View>
               <Text style={styles.cardTitle}>{m.title}</Text>

@@ -36,7 +36,8 @@
         {
           "color": "#75C94A"
         }
-      ]
+      ],
+      "expo-audio"
     ],
     "web": {
       "favicon": "./assets/favicon.png"

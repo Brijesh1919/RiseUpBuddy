@@ -1,13 +1,18 @@
 import React from 'react';
-import { Pressable, Share, StyleSheet, Text, View } from 'react-native';
-import { Award, Flame, Settings, Share2, Zap } from 'lucide-react-native';
+import { Alert, Pressable, Share, StyleSheet, Text, View } from 'react-native';
+import { Award, Check, Flame, Lock, Settings, Share2, Sparkles, Zap } from 'lucide-react-native';
 import Buddy from '../../components/buddy/Buddy';
 import PastelCard from '../../components/cards/PastelCard';
 import ScreenWrapper from '../../components/common/ScreenWrapper';
 import ProgressBar from '../../components/progress/ProgressBar';
+import StreakCalendar from '../../components/progress/StreakCalendar';
 import COLORS from '../../constants/colors';
 import { ATTRIBUTES } from '../../constants/configuration';
-import { ACHIEVEMENTS_CATALOG } from '../../constants/learningData';
+import {
+  ACHIEVEMENTS_CATALOG,
+  BUDDY_ACCESSORIES,
+  BUDDY_SCENES,
+} from '../../constants/learningData';
 import { RADIUS, SPACING } from '../../constants/spacing';
 import TYPOGRAPHY from '../../constants/typography';
 import useAppStore from '../../store/useAppStore';
@@ -16,7 +21,24 @@ import { getLevelInfo } from '../../utils/xpCalculator';
 export default function ProfileScreen({ navigation }) {
   const profile = useAppStore((s) => s.profile);
   const progress = useAppStore((s) => s.progress);
+  const unlockAndEquipAccessory = useAppStore((s) => s.unlockAndEquipAccessory);
+  const unlockAndEquipScene = useAppStore((s) => s.unlockAndEquipScene);
   const levelInfo = getLevelInfo(progress.totalXp);
+  const availableXp = Math.max(0, (progress.totalXp || 0) - (progress.spentXp || 0));
+
+  const handleAccessoryPress = async (item) => {
+    const res = await unlockAndEquipAccessory(item);
+    if (!res?.ok) {
+      Alert.alert('Need More XP', `Earn ${item.xpCost - availableXp} more XP to unlock ${item.label}!`);
+    }
+  };
+
+  const handleScenePress = async (sceneItem) => {
+    const res = await unlockAndEquipScene(sceneItem);
+    if (!res?.ok) {
+      Alert.alert('Need More XP', `Earn ${sceneItem.xpCost - availableXp} more XP to unlock ${sceneItem.label}!`);
+    }
+  };
 
   const handleShare = async () => {
     try {
@@ -102,6 +124,85 @@ export default function ProfileScreen({ navigation }) {
           })}
         </View>
       </PastelCard>
+
+      {/* 14-Day Streak Calendar */}
+      <StreakCalendar
+        activeDates={progress.activeDates}
+        streak={progress.streak}
+        lastActiveDate={progress.lastActiveDate}
+        onPress={() => navigation.navigate('StreakCalendar')}
+      />
+
+      {/* Buddy Wardrobe & Scenes */}
+      <View style={styles.wardrobeHeader}>
+        <Text style={styles.sectionTitle}>Buddy Wardrobe & Scenes</Text>
+        <View style={styles.walletPill}>
+          <Sparkles size={13} color={COLORS.darkGreen} />
+          <Text style={styles.walletText}>{availableXp} XP</Text>
+        </View>
+      </View>
+
+      <Text style={styles.subLabel}>Accessories</Text>
+      <View style={styles.wardrobeGrid}>
+        {BUDDY_ACCESSORIES.map((item) => {
+          const unlocked = (progress.unlockedAccessories || ['scarf-red']).includes(item.id);
+          const equipped =
+            (item.slot === 'scarf' && (progress.equippedScarf || 'scarf-red') === item.id) ||
+            (item.slot === 'hat' && progress.equippedHat === item.id) ||
+            (item.slot === 'glasses' && Boolean(progress.equippedGlasses));
+          return (
+            <PastelCard
+              key={item.id}
+              backgroundColor={equipped ? COLORS.softGreen : COLORS.white}
+              borderColor={equipped ? COLORS.primaryGreen : COLORS.border}
+              onPress={() => handleAccessoryPress(item)}
+              style={styles.wardrobeCard}
+            >
+              <View style={styles.wardrobeTop}>
+                <View style={[styles.swatchDot, { backgroundColor: item.color }]} />
+                {equipped ? (
+                  <Check size={15} color={COLORS.darkGreen} />
+                ) : !unlocked ? (
+                  <Lock size={14} color={COLORS.mutedText} />
+                ) : null}
+              </View>
+              <Text style={styles.wardrobeLabel}>{item.label}</Text>
+              <Text style={styles.wardrobeMeta}>
+                {equipped ? 'Equipped' : unlocked ? 'Tap to wear' : `${item.xpCost} XP`}
+              </Text>
+            </PastelCard>
+          );
+        })}
+      </View>
+
+      <Text style={styles.subLabel}>Home Background Scene</Text>
+      <View style={styles.wardrobeGrid}>
+        {BUDDY_SCENES.map((sc) => {
+          const unlocked = (progress.unlockedScenes || ['home', 'profile']).includes(sc.id);
+          const equipped = (progress.equippedHomeScene || 'home') === sc.id;
+          return (
+            <PastelCard
+              key={sc.id}
+              backgroundColor={equipped ? COLORS.softGreen : sc.bg}
+              borderColor={equipped ? COLORS.primaryGreen : COLORS.border}
+              onPress={() => handleScenePress(sc)}
+              style={styles.wardrobeCard}
+            >
+              <View style={styles.wardrobeTop}>
+                <Text style={styles.wardrobeLabel}>{sc.label}</Text>
+                {equipped ? (
+                  <Check size={15} color={COLORS.darkGreen} />
+                ) : !unlocked ? (
+                  <Lock size={14} color={COLORS.mutedText} />
+                ) : null}
+              </View>
+              <Text style={styles.wardrobeMeta}>
+                {equipped ? 'Active on Home' : unlocked ? 'Tap to apply' : `${sc.xpCost} XP`}
+              </Text>
+            </PastelCard>
+          );
+        })}
+      </View>
 
       {/* Achievements */}
       <Text style={styles.sectionTitle}>Achievements</Text>
@@ -231,5 +332,63 @@ const styles = StyleSheet.create({
     ...TYPOGRAPHY.small,
     color: COLORS.secondaryText,
     fontWeight: '400',
+  },
+  wardrobeHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginTop: SPACING.xxl,
+    marginBottom: SPACING.sm,
+  },
+  walletPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    backgroundColor: COLORS.softGreen,
+    paddingHorizontal: SPACING.sm,
+    paddingVertical: 4,
+    borderRadius: RADIUS.full,
+  },
+  walletText: {
+    ...TYPOGRAPHY.small,
+    color: COLORS.darkGreen,
+    fontWeight: '800',
+  },
+  subLabel: {
+    ...TYPOGRAPHY.caption,
+    color: COLORS.secondaryText,
+    fontWeight: '700',
+    marginTop: SPACING.sm,
+    marginBottom: SPACING.sm,
+  },
+  wardrobeGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    gap: SPACING.sm,
+  },
+  wardrobeCard: {
+    width: '48.5%',
+    padding: SPACING.md,
+    gap: 4,
+  },
+  wardrobeTop: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  swatchDot: {
+    width: 14,
+    height: 14,
+    borderRadius: 7,
+  },
+  wardrobeLabel: {
+    ...TYPOGRAPHY.title,
+    fontSize: 13,
+    color: COLORS.primaryText,
+  },
+  wardrobeMeta: {
+    ...TYPOGRAPHY.small,
+    color: COLORS.secondaryText,
   },
 });

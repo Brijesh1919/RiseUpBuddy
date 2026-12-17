@@ -115,6 +115,180 @@ export const VOCABULARY_PACKS = [
       },
     ],
   },
+  {
+    id: 'pack-day-3',
+    title: 'Curious Explorer',
+    subtitle: 'Words for creativity, insight & wonder',
+    xpReward: 60,
+    words: [
+      {
+        id: 'w-ingenious',
+        word: 'Ingenious',
+        phonetic: '/ɪnˈdʒiː.ni.əs/',
+        partOfSpeech: 'adjective',
+        meaning: 'Clever, original, and inventive in solving a problem.',
+        example: 'Her ingenious use of color-coded tabs cut her study review time in half.',
+        synonyms: ['inventive', 'clever', 'resourceful'],
+        antonyms: ['unimaginative', 'clumsy'],
+      },
+      {
+        id: 'w-ubiquitous',
+        word: 'Ubiquitous',
+        phonetic: '/juːˈbɪk.wɪ.təs/',
+        partOfSpeech: 'adjective',
+        meaning: 'Present, appearing, or found almost everywhere.',
+        example: 'Reusable water bottles have become ubiquitous on campus and in gyms.',
+        synonyms: ['omnipresent', 'widespread', 'pervasive'],
+        antonyms: ['rare', 'scarce'],
+      },
+      {
+        id: 'w-candid',
+        word: 'Candid',
+        phonetic: '/ˈkæn.dɪd/',
+        partOfSpeech: 'adjective',
+        meaning: 'Truthful, straightforward, and open in speech.',
+        example: 'A candid conversation with a mentor helped him spot his blind spots.',
+        synonyms: ['frank', 'honest', 'direct'],
+        antonyms: ['evasive', 'guarded'],
+      },
+      {
+        id: 'w-synergy',
+        word: 'Synergy',
+        phonetic: '/ˈsɪn.ə.dʒi/',
+        partOfSpeech: 'noun',
+        meaning: 'Combined effort producing a greater result than the sum of separate parts.',
+        example: 'Good sleep and morning exercise create a natural synergy for focus.',
+        synonyms: ['teamwork', 'harmony', 'collaboration'],
+        antonyms: ['conflict', 'isolation'],
+      },
+      {
+        id: 'w-zenith',
+        word: 'Zenith',
+        phonetic: '/ˈzen.ɪθ/',
+        partOfSpeech: 'noun',
+        meaning: 'The highest point or peak of achievement or energy.',
+        example: 'Her concentration reached its zenith during the quiet early-morning hour.',
+        synonyms: ['peak', 'summit', 'pinnacle'],
+        antonyms: ['nadir', 'bottom'],
+      },
+    ],
+  },
+  {
+    id: 'pack-day-4',
+    title: 'Calm & Confident',
+    subtitle: 'Words for poise, balance & leadership',
+    xpReward: 60,
+    words: [
+      {
+        id: 'w-poise',
+        word: 'Poise',
+        phonetic: '/pɔɪz/',
+        partOfSpeech: 'noun',
+        meaning: 'Graceful and confident composure under pressure.',
+        example: 'She answered the tough interview question with remarkable poise.',
+        synonyms: ['composure', 'grace', 'assurance'],
+        antonyms: ['nervousness', 'panic'],
+      },
+      {
+        id: 'w-empathy',
+        word: 'Empathy',
+        phonetic: '/ˈem.pə.θi/',
+        partOfSpeech: 'noun',
+        meaning: 'The ability to understand and share the feelings of another person.',
+        example: 'Listening without interrupting is one of the simplest ways to practice empathy.',
+        synonyms: ['compassion', 'understanding', 'warmth'],
+        antonyms: ['indifference', 'apathy'],
+      },
+      {
+        id: 'w-diligent',
+        word: 'Diligent',
+        phonetic: '/ˈdɪl.ɪ.dʒənt/',
+        partOfSpeech: 'adjective',
+        meaning: 'Showing steady, careful, and persistent effort in work.',
+        example: 'Diligent 15-minute daily practice beats cramming for hours once a month.',
+        synonyms: ['industrious', 'attentive', 'dedicated'],
+        antonyms: ['negligent', 'careless'],
+      },
+      {
+        id: 'w-brevity',
+        word: 'Brevity',
+        phonetic: '/ˈbrev.ə.ti/',
+        partOfSpeech: 'noun',
+        meaning: 'Concise and exact use of words in writing or speech.',
+        example: 'The brevity of her summary made the main idea unforgettable.',
+        synonyms: ['conciseness', 'shortness', 'crispness'],
+        antonyms: ['verbosity', 'lengthiness'],
+      },
+      {
+        id: 'w-thrive',
+        word: 'Thrive',
+        phonetic: '/θraɪv/',
+        partOfSpeech: 'verb',
+        meaning: 'To grow vigorously, prosper, or flourish.',
+        example: 'Curiosity helps learners thrive even when tackling unfamiliar topics.',
+        synonyms: ['flourish', 'prosper', 'bloom'],
+        antonyms: ['wither', 'decline'],
+      },
+    ],
+  },
+  {
+    id: 'pack-day-5',
+    title: 'Precision & Craft',
+    subtitle: 'Words for deep work & clear decisions',
+    xpReward: 60,
+    words: [
+      {
+        id: 'w-astute',
+        word: 'Astute',
+        phonetic: '/əˈstjuːt/',
+        partOfSpeech: 'adjective',
+        meaning: 'Having an ability to accurately assess situations and spot key details.',
+        example: 'An astute observer notices patterns before others even see the clues.',
+        synonyms: ['shrewd', 'sharp', 'perceptive'],
+        antonyms: ['naive', 'oblivious'],
+      },
+      {
+        id: 'w-coherent',
+        word: 'Coherent',
+        phonetic: '/kəʊˈhɪə.rənt/',
+        partOfSpeech: 'adjective',
+        meaning: 'Logical, consistent, and clearly connected.',
+        example: 'Outlining three bullet points first keeps your essay coherent.',
+        synonyms: ['logical', 'unified', 'clear'],
+        antonyms: ['rambling', 'disjointed'],
+      },
+      {
+        id: 'w-versatile',
+        word: 'Versatile',
+        phonetic: '/ˈvɜː.sə.taɪl/',
+        partOfSpeech: 'adjective',
+        meaning: 'Able to adapt or be used effectively for many different tasks.',
+        example: 'Python is a versatile language used in web apps, automation, and AI.',
+        synonyms: ['adaptable', 'flexible', 'multifaceted'],
+        antonyms: ['rigid', 'limited'],
+      },
+      {
+        id: 'w-bolster',
+        word: 'Bolster',
+        phonetic: '/ˈbəʊl.stər/',
+        partOfSpeech: 'verb',
+        meaning: 'To support, strengthen, or reinforce.',
+        example: 'A quick morning walk can bolster both mood and memory.',
+        synonyms: ['strengthen', 'reinforce', 'boost'],
+        antonyms: ['undermine', 'weaken'],
+      },
+      {
+        id: 'w-clarity',
+        word: 'Clarity',
+        phonetic: '/ˈklær.ə.ti/',
+        partOfSpeech: 'noun',
+        meaning: 'The quality of being clear, transparent, and easy to perceive.',
+        example: 'Writing down your top goal brings instant clarity to your day.',
+        synonyms: ['lucidity', 'precision', 'clearness'],
+        antonyms: ['ambiguity', 'fog'],
+      },
+    ],
+  },
 ];
 
 export const DAILY_DISCOVERIES = [
@@ -246,6 +420,54 @@ export const DAILY_DISCOVERIES = [
       explanation: 'Mycorrhizal fungi form symbiotic networks linking tree roots.',
     },
   },
+  {
+    id: 'disc-6',
+    category: 'Space',
+    readMinutes: 2,
+    xpReward: 45,
+    color: '#E6F3FF',
+    accent: '#2563EB',
+    title: 'Why Neutron Stars Spin Hundreds of Times a Second',
+    intro: 'When a giant star collapses, conservation of angular momentum turns it into a cosmic lighthouse.',
+    explanation:
+      'Just as an ice skater spins faster when pulling their arms inward, a massive star’s core spins dramatically faster when gravity crushes it down to the width of a city. Some neutron stars—called pulsars—rotate over 700 times per second.',
+    interestingFact: 'A single sugar-cube-sized scoop of neutron star material would weigh roughly a billion tons on Earth.',
+    takeaways: [
+      'Shrinking radius dramatically increases spin speed (angular momentum).',
+      'Pulsars sweep beams of radio waves like rotating lighthouses.',
+      'Extreme physics in space follows the same laws as everyday motion.',
+    ],
+    question: {
+      prompt: 'Why does a collapsing star spin faster as it shrinks?',
+      options: ['Conservation of angular momentum', 'Solar wind push', 'Dark matter friction'],
+      correctIndex: 0,
+      explanation: 'Angular momentum is conserved, so shrinking radius increases rotation speed.',
+    },
+  },
+  {
+    id: 'disc-7',
+    category: 'Finance',
+    readMinutes: 2,
+    xpReward: 45,
+    color: '#FFF3CC',
+    accent: '#D97706',
+    title: 'The Power of Paying Yourself First',
+    intro: 'Saving what is left after spending rarely works—reversing the order changes everything.',
+    explanation:
+      'Behavioral economists found that automating a small transfer to savings the moment income arrives removes willpower from the equation. Even 5–10% set aside first builds an emergency cushion and compounds quietly over time.',
+    interestingFact: 'Automating savings increases long-term follow-through by more than 3x compared to manual end-of-month transfers.',
+    takeaways: [
+      'Save first, spend what remains—not the other way around.',
+      'Automation removes daily decision fatigue.',
+      'Small consistent contributions beat occasional large deposits.',
+    ],
+    question: {
+      prompt: 'What does "paying yourself first" mean?',
+      options: ['Buying treats before bills', 'Moving savings aside before spending', 'Avoiding budgets completely'],
+      correctIndex: 1,
+      explanation: 'Setting aside savings first ensures consistent progress before discretionary spending.',
+    },
+  },
 ];
 
 export const BRAIN_QUIZ_SETS = [
@@ -324,6 +546,116 @@ export const BRAIN_QUIZ_SETS = [
       },
     ],
   },
+  {
+    id: 'quiz-tech-3',
+    title: 'Tech & Space Explorer',
+    category: 'Technology & Space',
+    xpReward: 55,
+    questions: [
+      {
+        id: 'q8',
+        type: 'mcq',
+        prompt: 'What does HTTP stand for on the web?',
+        options: [
+          'HyperText Transfer Protocol',
+          'High Tech Transmission Path',
+          'Hybrid Text Terminal Process',
+          'Host Transfer Text Program',
+        ],
+        correctAnswer: 'HyperText Transfer Protocol',
+        explanation: 'HTTP is the foundation protocol used to transfer web pages and data.',
+      },
+      {
+        id: 'q9',
+        type: 'true_false',
+        prompt: 'True or False: Light from the Sun takes about 8 minutes to reach Earth.',
+        options: ['True', 'False'],
+        correctAnswer: 'True',
+        explanation: 'At ~300,000 km/s, sunlight travels 150 million km in roughly 8 minutes and 20 seconds.',
+      },
+      {
+        id: 'q10',
+        type: 'fill_blank',
+        prompt: 'One byte is made up of ____ binary bits.',
+        options: ['4', '8', '16', '32'],
+        correctAnswer: '8',
+        explanation: '8 bits form 1 byte, representing 256 possible values.',
+      },
+    ],
+  },
+  {
+    id: 'quiz-habits-4',
+    title: 'Focus & Habits Mastery',
+    category: 'Productivity & Wellness',
+    xpReward: 55,
+    questions: [
+      {
+        id: 'q11',
+        type: 'mcq',
+        prompt: 'In the Pomodoro technique, how long is a classic focus sprint?',
+        options: ['10 minutes', '25 minutes', '60 minutes', '90 minutes'],
+        correctAnswer: '25 minutes',
+        explanation: 'A standard Pomodoro sprint is 25 minutes of focused work followed by a 5-minute break.',
+      },
+      {
+        id: 'q12',
+        type: 'true_false',
+        prompt: 'True or False: Slow, steady breathing activates the body’s relaxation response.',
+        options: ['True', 'False'],
+        correctAnswer: 'True',
+        explanation: 'Slow exhalations stimulate the vagus nerve and lower stress arousal.',
+      },
+      {
+        id: 'q13',
+        type: 'matching',
+        prompt: 'Match each habit concept to its benefit:',
+        pairs: [
+          { left: '2-Minute Rule', right: 'Lowers starting friction' },
+          { left: 'Box Breathing', right: 'Calms nervous system' },
+          { left: 'Spaced Review', right: 'Strengthens long-term recall' },
+        ],
+        explanation: 'Small, repeatable systems beat bursts of willpower.',
+      },
+    ],
+  },
+];
+
+/**
+ * Returns a deterministic day-of-year index so daily packs rotate automatically each day.
+ */
+export function getDailyRotationIndex(totalItems, date = new Date()) {
+  if (!totalItems) return 0;
+  const startOfYear = new Date(date.getFullYear(), 0, 0);
+  const diffDays = Math.floor((date - startOfYear) / 86400000);
+  return diffDays % totalItems;
+}
+
+export function getTodayVocabularyPack(date = new Date()) {
+  return VOCABULARY_PACKS[getDailyRotationIndex(VOCABULARY_PACKS.length, date)];
+}
+
+export function getTodayFeaturedDiscovery(date = new Date()) {
+  return DAILY_DISCOVERIES[getDailyRotationIndex(DAILY_DISCOVERIES.length, date)];
+}
+
+export function getTodayQuizSet(date = new Date()) {
+  return BRAIN_QUIZ_SETS[getDailyRotationIndex(BRAIN_QUIZ_SETS.length, date)];
+}
+
+export const BUDDY_ACCESSORIES = [
+  { id: 'scarf-red', slot: 'scarf', label: 'Classic Red Scarf', xpCost: 0, color: '#E63238', dark: '#B81C22' },
+  { id: 'scarf-blue', slot: 'scarf', label: 'Sky Blue Scarf', xpCost: 50, color: '#2563EB', dark: '#1D4ED8' },
+  { id: 'scarf-gold', slot: 'scarf', label: 'Gold Scarf', xpCost: 100, color: '#F59E0B', dark: '#B45309' },
+  { id: 'glasses-round', slot: 'glasses', label: 'Scholar Glasses', xpCost: 75, color: '#7C3AED', dark: '#5B21B6' },
+  { id: 'hat-cap', slot: 'hat', label: 'Sporty Cap', xpCost: 120, color: '#75C94A', dark: '#3D8736' },
+  { id: 'hat-crown', slot: 'hat', label: 'Star Crown', xpCost: 200, color: '#F59E0B', dark: '#D97706' },
+];
+
+export const BUDDY_SCENES = [
+  { id: 'home', label: 'Sunny Meadow', xpCost: 0, bg: '#EAF7E3' },
+  { id: 'profile', label: 'Cozy Room', xpCost: 0, bg: '#F0EBFF' },
+  { id: 'park', label: 'Blossom Park', xpCost: 90, bg: '#FFEAF2' },
+  { id: 'beach', label: 'Sunny Beach', xpCost: 150, bg: '#E6F7FF' },
 ];
 
 export const DAILY_CHALLENGES = [

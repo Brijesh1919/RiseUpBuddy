@@ -43,3 +43,39 @@ export function getTimeGreeting() {
   if (hour < 17) return 'Good afternoon';
   return 'Good evening';
 }
+
+/**
+ * Computes the exact XP a user will earn right now for a mission,
+ * matching awardActivityCompletion (full XP first time today, +15 XP up to 5x, +5 XP after).
+ */
+export function getMissionDisplayXp({
+  missionKeys = [],
+  baseXp,
+  practiceBonusXp = 15,
+  miniPracticeXp = 5,
+  progress,
+}) {
+  const todayKey = getLocalDateKey();
+  const completedKeys = progress?.completedMissionKeys || [];
+  const keys = Array.isArray(missionKeys) ? missionKeys : [missionKeys];
+  const doneToday = keys.some((k) => completedKeys.includes(`${k}:${todayKey}`));
+
+  if (!doneToday) {
+    return {
+      xp: baseXp,
+      isPractice: false,
+      label: `+${baseXp} XP`,
+      shortLabel: `+${baseXp} XP`,
+    };
+  }
+
+  const practiceCount =
+    progress?.practiceDateKey === todayKey ? progress?.dailyPracticeCount || 0 : 0;
+  const xp = practiceCount < 5 ? practiceBonusXp : miniPracticeXp;
+  return {
+    xp,
+    isPractice: true,
+    label: `+${xp} XP • Practice`,
+    shortLabel: `+${xp} XP`,
+  };
+}

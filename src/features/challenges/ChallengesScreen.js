@@ -11,6 +11,7 @@ import { DAILY_CHALLENGES } from '../../constants/learningData';
 import { RADIUS, SPACING } from '../../constants/spacing';
 import TYPOGRAPHY from '../../constants/typography';
 import useAppStore from '../../store/useAppStore';
+import { getMissionDisplayXp } from '../../utils/xpCalculator';
 
 const CATEGORY_ICONS = {
   Fitness: Dumbbell,
@@ -20,6 +21,7 @@ const CATEGORY_ICONS = {
 };
 
 export default function ChallengesScreen() {
+  const progress = useAppStore((s) => s.progress);
   const awardActivityCompletion = useAppStore((s) => s.awardActivityCompletion);
   const [activeChallenge, setActiveChallenge] = useState(null);
 
@@ -101,6 +103,7 @@ export default function ChallengesScreen() {
     await awardActivityCompletion({
       missionKey: `challenge-${activeChallenge.id}`,
       xpAmount: activeChallenge.xpReward,
+      practiceBonusXp: 15,
       attribute: activeChallenge.attribute,
       attributeBoost: 10,
       title: `${activeChallenge.category} Complete!`,
@@ -129,6 +132,11 @@ export default function ChallengesScreen() {
         <View style={styles.list}>
           {DAILY_CHALLENGES.map((chal) => {
             const Icon = CATEGORY_ICONS[chal.category] || Target;
+            const chalXpInfo = getMissionDisplayXp({
+              missionKeys: `challenge-${chal.id}`,
+              baseXp: chal.xpReward,
+              progress,
+            });
             return (
               <PastelCard
                 key={chal.id}
@@ -142,7 +150,7 @@ export default function ChallengesScreen() {
                   </View>
                   <View style={styles.cardBody}>
                     <Text style={[styles.catLabel, { color: chal.accent }]}>
-                      {chal.category.toUpperCase()} • +{chal.xpReward} XP
+                      {chal.category.toUpperCase()} • {chalXpInfo.label}
                     </Text>
                     <Text style={styles.cardTitle}>{chal.title}</Text>
                     <Text style={styles.cardSub}>{chal.subtitle}</Text>
@@ -350,7 +358,13 @@ export default function ChallengesScreen() {
 
       {canClaim && (
         <PrimaryButton
-          title={`Complete & Claim +${activeChallenge.xpReward} XP`}
+          title={`Complete & Claim ${
+            getMissionDisplayXp({
+              missionKeys: `challenge-${activeChallenge.id}`,
+              baseXp: activeChallenge.xpReward,
+              progress,
+            }).label
+          }`}
           onPress={completeChallenge}
           style={styles.claimBtn}
         />

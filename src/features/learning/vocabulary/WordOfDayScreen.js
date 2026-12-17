@@ -5,22 +5,35 @@ import { Bookmark, CheckCircle2, Volume2 } from 'lucide-react-native';
 import Buddy from '../../../components/buddy/Buddy';
 import PrimaryButton from '../../../components/buttons/PrimaryButton';
 import PastelCard from '../../../components/cards/PastelCard';
+import SwipeFlashcard from '../../../components/cards/SwipeFlashcard';
 import ScreenWrapper from '../../../components/common/ScreenWrapper';
 import ProgressBar from '../../../components/progress/ProgressBar';
 import COLORS from '../../../constants/colors';
-import { VOCABULARY_PACKS } from '../../../constants/learningData';
+import { getTodayVocabularyPack, VOCABULARY_PACKS } from '../../../constants/learningData';
 import { RADIUS, SPACING } from '../../../constants/spacing';
 import TYPOGRAPHY from '../../../constants/typography';
+import { playSound } from '../../../services/sound/soundEffects';
 import useAppStore from '../../../store/useAppStore';
 
 export default function WordOfDayScreen({ navigation }) {
   const savedWordIds = useAppStore((s) => s.progress.savedWordIds);
+  const seenPackIds = useAppStore((s) => s.progress.seenPackIds);
   const soundEnabled = useAppStore((s) => s.settings.soundEnabled);
   const toggleSaveWord = useAppStore((s) => s.toggleSaveWord);
+  const markPackSeen = useAppStore((s) => s.markPackSeen);
   const setUnfinishedActivity = useAppStore((s) => s.setUnfinishedActivity);
   const awardActivityCompletion = useAppStore((s) => s.awardActivityCompletion);
 
-  const pack = VOCABULARY_PACKS[0];
+  const initialPackIndex = useMemo(() => {
+    const unseenIdx = VOCABULARY_PACKS.findIndex((p) => !(seenPackIds || []).includes(p.id));
+    if (unseenIdx !== -1) return unseenIdx;
+    const todayPack = getTodayVocabularyPack();
+    const todayIdx = VOCABULARY_PACKS.findIndex((p) => p.id === todayPack.id);
+    return todayIdx !== -1 ? todayIdx : 0;
+  }, [seenPackIds]);
+
+  const [packIndex, setPackIndex] = useState(initialPackIndex);
+  const pack = VOCABULARY_PACKS[packIndex] || VOCABULARY_PACKS[0];
   const words = pack.words;
 
   const [phase, setPhase] = useState('study'); // 'study' | 'quiz'
@@ -107,8 +120,20 @@ export default function WordOfDayScreen({ navigation }) {
     if (selectedOption !== null) return;
     setSelectedOption(option);
     if (option === quizQuestions[quizIndex].correctMeaning) {
+      playSound('correct');
       setQuizCorrectCount((c) => c + 1);
+    } else {
+      playSound('wrong');
     }
+  };
+
+  const handleNextPack = () => {
+    setPhase('study');
+    setWordIndex(0);
+    setQuizIndex(0);
+    setSelectedOption(null);
+    setQuizCorrectCount(0);
+    setPackIndex((prev) => (prev + 1) % VOCABULARY_PACKS.length);
   };
 
   const handleNextQuiz = async () => {
@@ -116,13 +141,15 @@ export default function WordOfDayScreen({ navigation }) {
       setSelectedOption(null);
       setQuizIndex(quizIndex + 1);
     } else {
+      await markPackSeen(pack.id);
       await awardActivityCompletion({
         missionKey: `vocab-${pack.id}`,
         xpAmount: pack.xpReward,
+        practiceBonusXp: 15,
         attribute: 'knowledge',
         attributeBoost: 10,
         title: '5 Words Mastered!',
-        subtitle: `You scored ${quizCorrectCount}/${quizQuestions.length} on the Word Quiz!`,
+        subtitle: `You scored ${quizCorrectCount}/${quizQuestions.length} on ${pack.title}!`,
         achievementHint: 'ach-word-collector',
       });
       if (navigation.canGoBack()) {
@@ -202,9 +229,14 @@ export default function WordOfDayScreen({ navigation }) {
 
   return (
     <ScreenWrapper scrollable>
-      <Text style={styles.progressLabel}>
-        Word {wordIndex + 1} of {words.length} • {pack.title}
-      </Text>
+      <View style={styles.topHeaderRow}>
+        <Text style={styles.progressLabel}>
+          Word {wordIndex + 1} of {words.length} • {pack.title}
+        </Text>
+        <Pressable onPress={handleNextPack} style={styles.switchPackBtn}>
+          <Text style={styles.switchPackText}>Next Pack →</Text>
+        </Pressable>
+      </View>
       <ProgressBar progress={(wordIndex + 1) / words.length} style={styles.bar} />
 
       <View style={styles.buddyCenter}>
@@ -221,7 +253,13 @@ export default function WordOfDayScreen({ navigation }) {
         />
       </View>
 
-      <PastelCard backgroundColor={COLORS.softBlue} borderColor="#CFE4FA" style={styles.wordCard}>
+      <SwipeFlashcard
+        onSwipeLeft={handleNextWord}
+        onSwipeRight={wordIndex > 0 ? () => setWordIndex(wordIndex - 1) : null}
+        leftHint={wordIndex === words.length - 1 ? 'Start Quiz →' : 'Next Word →'}
+        rightHint="← Previous"
+      >
+        <PastelCard backgroundColor={COLORS.softBlue} borderColor="#CFE4FA" style={styles.wordCard}>
         <View style={styles.wordTopRow}>
           <View style={styles.posPill}>
             <Text style={styles.posText}>{currentWord.partOfSpeech}</Text>
@@ -269,8 +307,9 @@ export default function WordOfDayScreen({ navigation }) {
             <Text style={styles.chipHeader}>Antonyms</Text>
             <Text style={styles.chipBody}>{currentWord.antonyms.join(', ')}</Text>
           </View>
-        </View>
-      </PastelCard>
+          </View>
+        </PastelCard>
+      </SwipeFlashcard>
 
       <View style={styles.navRow}>
         {wordIndex > 0 && (
@@ -293,10 +332,28 @@ export default function WordOfDayScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
+  topHeaderRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginTop: SPACING.md,
+    gap: SPACING.sm,
+  },
   progressLabel: {
     ...TYPOGRAPHY.caption,
     color: COLORS.secondaryText,
-    marginTop: SPACING.md,
+    flex: 1,
+  },
+  switchPackBtn: {
+    backgroundColor: COLORS.softGreen,
+    paddingHorizontal: SPACING.sm,
+    paddingVertical: 5,
+    borderRadius: RADIUS.full,
+  },
+  switchPackText: {
+    ...TYPOGRAPHY.small,
+    color: COLORS.darkGreen,
+    fontWeight: '800',
   },
   bar: {
     marginTop: SPACING.sm,

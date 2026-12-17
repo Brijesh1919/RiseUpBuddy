@@ -1,17 +1,31 @@
 import React from 'react';
+import useAppStore from '../../store/useAppStore';
 import Buddy2D from './Buddy2D';
 import BuddySceneCard from './BuddySceneCard';
 
-const CASUAL_SCENES = new Set(['home', 'profile', 'social']);
+const CASUAL_SCENES = new Set(['home', 'profile', 'social', 'park', 'beach']);
 
 export default function Buddy({ scene = null, cardStyle, ...props }) {
+  const equippedScarf = useAppStore((s) => s.progress.equippedScarf);
+  const equippedHat = useAppStore((s) => s.progress.equippedHat);
+  const equippedGlasses = useAppStore((s) => s.progress.equippedGlasses);
+  const equippedHomeScene = useAppStore((s) => s.progress.equippedHomeScene);
+
+  const resolvedScene = scene === 'home' && equippedHomeScene ? equippedHomeScene : scene;
+
   const character = (
-    <Buddy2D enableTapLines={CASUAL_SCENES.has(scene)} {...props} />
+    <Buddy2D
+      enableTapLines={CASUAL_SCENES.has(resolvedScene)}
+      equippedScarf={equippedScarf}
+      equippedHat={equippedHat}
+      equippedGlasses={equippedGlasses}
+      {...props}
+    />
   );
 
-  if (scene) {
+  if (resolvedScene) {
     return (
-      <BuddySceneCard scene={scene} style={cardStyle}>
+      <BuddySceneCard scene={resolvedScene} style={cardStyle}>
         {character}
       </BuddySceneCard>
     );
