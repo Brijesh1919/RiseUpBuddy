@@ -643,12 +643,28 @@ export function getTodayQuizSet(date = new Date()) {
 }
 
 export const BUDDY_ACCESSORIES = [
-  { id: 'scarf-red', slot: 'scarf', label: 'Classic Red Scarf', xpCost: 0, color: '#E63238', dark: '#B81C22' },
-  { id: 'scarf-blue', slot: 'scarf', label: 'Sky Blue Scarf', xpCost: 50, color: '#2563EB', dark: '#1D4ED8' },
-  { id: 'scarf-gold', slot: 'scarf', label: 'Gold Scarf', xpCost: 100, color: '#F59E0B', dark: '#B45309' },
-  { id: 'glasses-round', slot: 'glasses', label: 'Scholar Glasses', xpCost: 75, color: '#7C3AED', dark: '#5B21B6' },
+  // Hats & Caps
+  { id: 'hat-beanie', slot: 'hat', label: 'Cozy Beanie', xpCost: 90, color: '#EC4899', dark: '#BE185D' },
   { id: 'hat-cap', slot: 'hat', label: 'Sporty Cap', xpCost: 120, color: '#75C94A', dark: '#3D8736' },
+  { id: 'hat-grad', slot: 'hat', label: 'Scholar Cap', xpCost: 160, color: '#334155', dark: '#1E293B' },
   { id: 'hat-crown', slot: 'hat', label: 'Star Crown', xpCost: 200, color: '#F59E0B', dark: '#D97706' },
+
+  // Glasses & Goggles
+  { id: 'glasses-round', slot: 'glasses', label: 'Scholar Specs', xpCost: 75, color: '#7C3AED', dark: '#5B21B6' },
+  { id: 'glasses-cool', slot: 'glasses', label: 'Cool Shades', xpCost: 110, color: '#1E293B', dark: '#0F172A' },
+  { id: 'glasses-goggles', slot: 'glasses', label: 'Explorer Goggles', xpCost: 140, color: '#0EA5E9', dark: '#0369A1' },
+
+  // Clothes / Outfits
+  { id: 'outfit-hoodie', slot: 'outfit', label: 'Mint Hoodie', xpCost: 100, color: '#34D399', dark: '#059669' },
+  { id: 'outfit-vest', slot: 'outfit', label: 'Explorer Vest', xpCost: 130, color: '#D97706', dark: '#92400E' },
+  { id: 'outfit-varsity', slot: 'outfit', label: 'Varsity Jacket', xpCost: 150, color: '#2563EB', dark: '#1E40AF' },
+  { id: 'outfit-cape', slot: 'outfit', label: 'Hero Cape', xpCost: 180, color: '#EF4444', dark: '#B91C1C' },
+
+  // Scarves
+  { id: 'scarf-red', slot: 'scarf', label: 'Classic Red', xpCost: 0, color: '#E63238', dark: '#B81C22' },
+  { id: 'scarf-blue', slot: 'scarf', label: 'Sky Blue', xpCost: 50, color: '#2563EB', dark: '#1D4ED8' },
+  { id: 'scarf-emerald', slot: 'scarf', label: 'Emerald Green', xpCost: 80, color: '#10B981', dark: '#047857' },
+  { id: 'scarf-gold', slot: 'scarf', label: 'Golden Scarf', xpCost: 100, color: '#F59E0B', dark: '#B45309' },
 ];
 
 export const BUDDY_SCENES = [
@@ -656,6 +672,7 @@ export const BUDDY_SCENES = [
   { id: 'profile', label: 'Cozy Room', xpCost: 0, bg: '#F0EBFF' },
   { id: 'park', label: 'Blossom Park', xpCost: 90, bg: '#FFEAF2' },
   { id: 'beach', label: 'Sunny Beach', xpCost: 150, bg: '#E6F7FF' },
+  { id: 'night', label: 'Starry Night', xpCost: 180, bg: '#E0E7FF' },
 ];
 
 export const DAILY_CHALLENGES = [

@@ -21,6 +21,7 @@ const SCENE_THEMES = {
   profile: { bg: '#EAF7E3', border: '#CBE8BA' },
   park: { bg: '#FFEAF2', border: '#FBCFE8' },
   beach: { bg: '#E6F7FF', border: '#BAE6FD' },
+  night: { bg: '#E0E7FF', border: '#A5B4FC' },
 };
 
 function SceneBackdrop({ scene }) {
@@ -231,6 +232,38 @@ function SceneBackdrop({ scene }) {
         <Rect x="0" y="118" width="340" height="32" fill="#38BDF8" opacity="0.55" />
         <Path d="M0 144 Q120 132 230 144 Q290 150 340 138 L340 200 L0 200 Z" fill="#FDE68A" />
         <Ellipse cx="170" cy="166" rx="84" ry="13" fill="#D97706" opacity="0.18" />
+      </Svg>
+    );
+  }
+
+  if (scene === 'night') {
+    return (
+      <Svg
+        width="100%"
+        height="100%"
+        viewBox="0 0 340 200"
+        preserveAspectRatio="xMidYMid slice"
+        style={StyleSheet.absoluteFill}
+      >
+        <Defs>
+          <LinearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
+            <Stop offset="0" stopColor="#312E81" />
+            <Stop offset="1" stopColor="#4F46E5" />
+          </LinearGradient>
+        </Defs>
+        <Rect width="340" height="200" fill="url(#nightSky)" />
+        {/* Twinkling stars */}
+        <Circle cx="46" cy="34" r="2.2" fill="#FDE68A" />
+        <Circle cx="92" cy="58" r="1.8" fill="#FFFFFF" opacity="0.85" />
+        <Circle cx="138" cy="28" r="2.4" fill="#FDE68A" />
+        <Circle cx="212" cy="44" r="1.7" fill="#FFFFFF" opacity="0.9" />
+        <Circle cx="305" cy="72" r="2.1" fill="#FDE68A" />
+        {/* Crescent Moon */}
+        <Circle cx="276" cy="40" r="20" fill="#FDE68A" />
+        <Circle cx="284" cy="36" r="17" fill="#3730A3" />
+        {/* Rolling night hills */}
+        <Path d="M0 144 Q90 124 185 142 Q265 154 340 134 L340 200 L0 200 Z" fill="#1E1B4B" />
+        <Ellipse cx="170" cy="166" rx="84" ry="13" fill="#818CF8" opacity="0.25" />
       </Svg>
     );
   }

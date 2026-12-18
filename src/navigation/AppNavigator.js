@@ -17,6 +17,7 @@ import BrainQuizScreen from '../features/learning/quizzes/BrainQuizScreen';
 import RevisionArenaScreen from '../features/learning/revision/RevisionArenaScreen';
 import WordOfDayScreen from '../features/learning/vocabulary/WordOfDayScreen';
 import OnboardingScreen from '../features/onboarding/OnboardingScreen';
+import CustomizeBuddyScreen from '../features/profile/CustomizeBuddyScreen';
 import ProfileScreen from '../features/profile/ProfileScreen';
 import StreakCalendarScreen from '../features/profile/StreakCalendarScreen';
 import SettingsScreen from '../features/settings/SettingsScreen';
@@ -123,6 +124,11 @@ function ProfileNavigator() {
         name="StreakCalendar"
         component={StreakCalendarScreen}
         options={{ title: 'Streak Calendar' }}
+      />
+      <ProfileStack.Screen
+        name="CustomizeBuddy"
+        component={CustomizeBuddyScreen}
+        options={{ title: 'Style Your Buddy' }}
       />
     </ProfileStack.Navigator>
   );

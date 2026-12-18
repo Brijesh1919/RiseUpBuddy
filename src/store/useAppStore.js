@@ -54,7 +54,8 @@ const DEFAULT_PROGRESS = {
   unlockedAccessories: ['scarf-red'],
   equippedScarf: 'scarf-red',
   equippedHat: null,
-  equippedGlasses: false,
+  equippedGlasses: null,
+  equippedOutfit: null,
   unlockedScenes: ['home', 'profile'],
   equippedHomeScene: 'home',
 };
@@ -411,16 +412,20 @@ export const useAppStore = create((set, get) => ({
     const nextUnlocked = isUnlocked ? unlocked : [...unlocked, item.id];
     const nextSpentXp = isUnlocked ? (prev.spentXp || 0) : (prev.spentXp || 0) + item.xpCost;
 
-    let nextScarf = prev.equippedScarf || 'scarf-red';
+    let nextScarf = prev.equippedScarf === undefined ? 'scarf-red' : prev.equippedScarf;
     let nextHat = prev.equippedHat || null;
-    let nextGlasses = Boolean(prev.equippedGlasses);
+    let nextGlasses =
+      prev.equippedGlasses === true ? 'glasses-round' : prev.equippedGlasses || null;
+    let nextOutfit = prev.equippedOutfit || null;
 
     if (item.slot === 'scarf') {
-      nextScarf = item.id;
+      nextScarf = isUnlocked && nextScarf === item.id ? null : item.id;
     } else if (item.slot === 'hat') {
       nextHat = isUnlocked && nextHat === item.id ? null : item.id;
     } else if (item.slot === 'glasses') {
-      nextGlasses = isUnlocked ? !nextGlasses : true;
+      nextGlasses = isUnlocked && nextGlasses === item.id ? null : item.id;
+    } else if (item.slot === 'outfit') {
+      nextOutfit = isUnlocked && nextOutfit === item.id ? null : item.id;
     }
 
     const nextProgress = {
@@ -430,11 +435,25 @@ export const useAppStore = create((set, get) => ({
       equippedScarf: nextScarf,
       equippedHat: nextHat,
       equippedGlasses: nextGlasses,
+      equippedOutfit: nextOutfit,
     };
     await setStoredItem(STORAGE_KEYS.LEARNING_PROGRESS, nextProgress);
     playSound('xp');
     set({ progress: nextProgress });
     return { ok: true };
+  },
+
+  unequipAccessorySlot: async (slot) => {
+    const prev = get().progress;
+    const nextProgress = {
+      ...prev,
+      ...(slot === 'scarf' ? { equippedScarf: null } : {}),
+      ...(slot === 'hat' ? { equippedHat: null } : {}),
+      ...(slot === 'glasses' ? { equippedGlasses: null } : {}),
+      ...(slot === 'outfit' ? { equippedOutfit: null } : {}),
+    };
+    await setStoredItem(STORAGE_KEYS.LEARNING_PROGRESS, nextProgress);
+    set({ progress: nextProgress });
   },
 
   unlockAndEquipScene: async (sceneItem) => {

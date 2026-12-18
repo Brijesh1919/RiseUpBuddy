@@ -84,7 +84,8 @@ export default function Buddy2D({
   enableTapLines = false,
   equippedScarf = 'scarf-red',
   equippedHat = null,
-  equippedGlasses = false,
+  equippedGlasses = null,
+  equippedOutfit = null,
   reducedMotionOverride = false,
   onAnimationComplete,
   style,
@@ -732,7 +733,11 @@ export default function Buddy2D({
     animation === 'levelUp' ||
     isShoulderRolls;
   const isTeaching = expression === 'teaching';
-  const showGlasses = isTeaching || equippedGlasses;
+  const resolvedGlasses =
+    equippedGlasses === true
+      ? 'glasses-round'
+      : equippedGlasses || (isTeaching ? 'glasses-round' : null);
+  const showGlasses = Boolean(resolvedGlasses);
   const isEncouraging = expression === 'encouraging';
   const isGiggling = isPetted && !isClosedEyes && !isPushups;
   const displayMessage = petLine || message;
@@ -742,6 +747,8 @@ export default function Buddy2D({
       ? { fill: '#2563EB', dark: '#1D4ED8' }
       : equippedScarf === 'scarf-gold'
       ? { fill: '#F59E0B', dark: '#B45309' }
+      : equippedScarf === 'scarf-emerald'
+      ? { fill: '#10B981', dark: '#047857' }
       : { fill: SCARF_RED, dark: SCARF_DARK };
 
   return (
@@ -1001,16 +1008,86 @@ export default function Buddy2D({
                 <Ellipse cx="135" cy="192" rx="11" ry="8" fill="#DE791E" />
                 <Ellipse cx="110" cy="168" rx="26" ry="27" fill="url(#bellyGrad)" />
 
+                {/* Clothes / Outfits */}
+                {equippedOutfit === 'outfit-cape' && (
+                  <G>
+                    <Path
+                      d="M66 132 L48 198 Q110 212 172 198 L154 132 Z"
+                      fill="#EF4444"
+                      stroke="#B91C1C"
+                      strokeWidth="2"
+                      opacity="0.9"
+                    />
+                    <Path
+                      d="M70 130 C62 168 68 202 110 202 C152 202 158 168 150 130 Z"
+                      fill="url(#torsoGrad)"
+                      stroke={FUR_OUTLINE}
+                      strokeWidth="2.5"
+                    />
+                    <Ellipse cx="110" cy="168" rx="26" ry="27" fill="url(#bellyGrad)" />
+                  </G>
+                )}
+
+                {equippedOutfit === 'outfit-hoodie' && (
+                  <G>
+                    <Path
+                      d="M68 132 C62 168 68 202 110 202 C152 202 158 168 152 132 Q110 144 68 132 Z"
+                      fill="#34D399"
+                      stroke="#059669"
+                      strokeWidth="2.3"
+                    />
+                    <Path d="M88 172 L132 172 L128 192 Q110 196 92 192 Z" fill="#10B981" stroke="#059669" strokeWidth="1.6" />
+                    <Path d="M102 142 L102 158 M118 142 L118 158" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" />
+                  </G>
+                )}
+
+                {equippedOutfit === 'outfit-varsity' && (
+                  <G>
+                    <Path
+                      d="M68 132 C62 168 68 202 110 202 C152 202 158 168 152 132 Z"
+                      fill="#2563EB"
+                      stroke="#1E40AF"
+                      strokeWidth="2.3"
+                    />
+                    <Path d="M110 136 L110 201" stroke="#FFFFFF" strokeWidth="2.4" />
+                    <Circle cx="128" cy="158" r="7" fill="#FDE68A" />
+                    <Path d="M74 192 Q110 200 146 192" stroke="#FFFFFF" strokeWidth="3" fill="none" />
+                  </G>
+                )}
+
+                {equippedOutfit === 'outfit-vest' && (
+                  <G>
+                    <Path
+                      d="M68 132 C64 166 68 196 96 200 L96 138 Z"
+                      fill="#D97706"
+                      stroke="#92400E"
+                      strokeWidth="2"
+                    />
+                    <Path
+                      d="M152 132 C156 166 152 196 124 200 L124 138 Z"
+                      fill="#D97706"
+                      stroke="#92400E"
+                      strokeWidth="2"
+                    />
+                    <Rect x="74" y="168" width="14" height="12" rx="2" fill="#B45309" />
+                    <Rect x="132" y="168" width="14" height="12" rx="2" fill="#B45309" />
+                  </G>
+                )}
+
                 {/* Neckerchief */}
-                <Path
-                  d="M70 124 Q110 144 150 124 Q145 140 110 146 Q75 140 70 124 Z"
-                  fill={scarfPalette.fill}
-                  stroke={scarfPalette.dark}
-                  strokeWidth="2"
-                />
-                <Path d="M101 140 L90 166 L106 164 L110 144 Z" fill={scarfPalette.fill} stroke={scarfPalette.dark} strokeWidth="1.6" />
-                <Path d="M119 140 L130 166 L114 164 L110 144 Z" fill={scarfPalette.fill} stroke={scarfPalette.dark} strokeWidth="1.6" />
-                <Circle cx="110" cy="140" r="8.5" fill={scarfPalette.fill} stroke={scarfPalette.dark} strokeWidth="2" />
+                {Boolean(equippedScarf) && (
+                  <G>
+                    <Path
+                      d="M70 124 Q110 144 150 124 Q145 140 110 146 Q75 140 70 124 Z"
+                      fill={scarfPalette.fill}
+                      stroke={scarfPalette.dark}
+                      strokeWidth="2"
+                    />
+                    <Path d="M101 140 L90 166 L106 164 L110 144 Z" fill={scarfPalette.fill} stroke={scarfPalette.dark} strokeWidth="1.6" />
+                    <Path d="M119 140 L130 166 L114 164 L110 144 Z" fill={scarfPalette.fill} stroke={scarfPalette.dark} strokeWidth="1.6" />
+                    <Circle cx="110" cy="140" r="8.5" fill={scarfPalette.fill} stroke={scarfPalette.dark} strokeWidth="2" />
+                  </G>
+                )}
               </Svg>
 
               {/* Layer 4: Unmistakable Puppy Head & Face (inspired by Image 3 + Image 1) */}
@@ -1127,11 +1204,57 @@ export default function Buddy2D({
                     />
                   )}
 
-                  {showGlasses && (
+                  {showGlasses && resolvedGlasses === 'glasses-round' && (
                     <G>
                       <Circle cx="82" cy="75" r="19" stroke="#24120B" strokeWidth="3" fill="rgba(255,255,255,0.16)" />
                       <Circle cx="138" cy="75" r="19" stroke="#24120B" strokeWidth="3" fill="rgba(255,255,255,0.16)" />
                       <Path d="M101 75 L119 75" stroke="#24120B" strokeWidth="3" />
+                    </G>
+                  )}
+
+                  {showGlasses && resolvedGlasses === 'glasses-cool' && (
+                    <G>
+                      <Rect x="62" y="61" width="40" height="26" rx="8" fill="#1E293B" stroke="#0F172A" strokeWidth="2.5" />
+                      <Rect x="118" y="61" width="40" height="26" rx="8" fill="#1E293B" stroke="#0F172A" strokeWidth="2.5" />
+                      <Path d="M102 72 L118 72" stroke="#0F172A" strokeWidth="3.5" />
+                      <Path d="M68 67 L78 79" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" opacity="0.45" />
+                      <Path d="M124 67 L134 79" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" opacity="0.45" />
+                    </G>
+                  )}
+
+                  {showGlasses && resolvedGlasses === 'glasses-goggles' && (
+                    <G>
+                      <Path d="M54 73 L63 73 M157 73 L166 73" stroke="#0369A1" strokeWidth="4" />
+                      <Rect x="61" y="57" width="42" height="32" rx="14" fill="rgba(56, 189, 248, 0.35)" stroke="#0284C7" strokeWidth="3.5" />
+                      <Rect x="117" y="57" width="42" height="32" rx="14" fill="rgba(56, 189, 248, 0.35)" stroke="#0284C7" strokeWidth="3.5" />
+                      <Path d="M103 72 L117 72" stroke="#0284C7" strokeWidth="3.5" />
+                    </G>
+                  )}
+
+                  {equippedHat === 'hat-beanie' && (
+                    <G>
+                      <Path
+                        d="M72 37 C74 12 146 12 148 37 Z"
+                        fill="#EC4899"
+                        stroke="#BE185D"
+                        strokeWidth="2.3"
+                      />
+                      <Rect x="69" y="31" width="82" height="10" rx="5" fill="#DB2777" stroke="#BE185D" strokeWidth="2" />
+                      <Circle cx="110" cy="12" r="7" fill="#FBCFE8" stroke="#BE185D" strokeWidth="1.8" />
+                    </G>
+                  )}
+
+                  {equippedHat === 'hat-grad' && (
+                    <G>
+                      <Rect x="84" y="24" width="52" height="14" rx="3" fill="#334155" stroke="#1E293B" strokeWidth="2" />
+                      <Path
+                        d="M62 24 L110 12 L158 24 L110 34 Z"
+                        fill="#1E293B"
+                        stroke="#0F172A"
+                        strokeWidth="2"
+                      />
+                      <Path d="M148 25 L154 44" stroke="#F59E0B" strokeWidth="2.5" strokeLinecap="round" />
+                      <Circle cx="154" cy="46" r="3" fill="#F59E0B" />
                     </G>
                   )}
 
