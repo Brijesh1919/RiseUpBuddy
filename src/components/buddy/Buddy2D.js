@@ -746,10 +746,10 @@ export default function Buddy2D({
     equippedScarf === 'scarf-blue'
       ? { fill: '#2563EB', dark: '#1D4ED8' }
       : equippedScarf === 'scarf-gold'
-      ? { fill: '#F59E0B', dark: '#B45309' }
-      : equippedScarf === 'scarf-emerald'
-      ? { fill: '#10B981', dark: '#047857' }
-      : { fill: SCARF_RED, dark: SCARF_DARK };
+        ? { fill: '#F59E0B', dark: '#B45309' }
+        : equippedScarf === 'scarf-emerald'
+          ? { fill: '#10B981', dark: '#047857' }
+          : { fill: SCARF_RED, dark: SCARF_DARK };
 
   return (
     <View style={[styles.wrapper, style]}>
